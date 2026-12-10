@@ -73,7 +73,7 @@ struct ProtectWidgetView: View {
 
         default:
             VStack(alignment: .leading, spacing: 8) {
-                Text("HUMANANSWER")
+                Text("SCAMMEDNOT")
                     .font(.system(size: 11, weight: .bold))
                     .tracking(1.4)
                     .foregroundStyle(WG.gold)

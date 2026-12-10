@@ -86,7 +86,7 @@ struct CaretakerHomeView: View {
     private var header: some View {
         HStack {
             VStack(alignment: .leading, spacing: 3) {
-                Text("HUMANANSWER")
+                Text("SCAMMEDNOT")
                     .font(SR.font(11, .semibold))
                     .tracking(3.0)
                     .foregroundStyle(SR.gold)

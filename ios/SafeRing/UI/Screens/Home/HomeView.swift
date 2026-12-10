@@ -90,7 +90,7 @@ struct HomeView: View {
         HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("SCAMMEDNOT")
-                    .font(SR.font(11, .semibold))
+                    .font(SR.font(16, .bold))
                     .tracking(3.0)
                     .foregroundStyle(SR.gold)
                 Text("Protection")
@@ -113,7 +113,7 @@ struct HomeView: View {
                     Image(systemName: "bell.fill")
                         .font(.system(size: 30, weight: .medium))
                     Text("HELP")
-                        .font(SR.font(36, .semibold))
+                        .font(SR.font(44, .bold))
                         .tracking(3)
                     Text("Text \(person)")
                         .font(SR.font(17, .regular))

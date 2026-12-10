@@ -184,7 +184,7 @@ final class ScammedNotSmokeUITests: XCTestCase {
     }
     func testHomeHelpReachable() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["-hasCompletedOnboarding", "1"]
+        app.launchArguments = ["-uitest-seed", "1"]
         app.launch()
         let help = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'HELP'")).firstMatch
         XCTAssertTrue(help.waitForExistence(timeout: 8), "HELP button not reachable on Home")

@@ -2,7 +2,7 @@ import UIKit
 import IdentityLookup
 import IdentityLookupUI
 
-/// SMS/Call Reporting UI — Settings → SMS/Call Reporting → HumanAnswer.
+/// SMS/Call Reporting UI — Settings → SMS/Call Reporting → ScammedNot.
 /// Delivers full message body + sender to network report destination (user initiated).
 final class UnwantedCommunicationViewController: ILClassificationUIExtensionViewController {
 
@@ -20,7 +20,7 @@ final class UnwantedCommunicationViewController: ILClassificationUIExtensionView
         titleLabel.font = .preferredFont(forTextStyle: .title2)
         titleLabel.textColor = UIColor(red: 0.16, green: 0.15, blue: 0.14, alpha: 1)
         titleLabel.numberOfLines = 0
-        titleLabel.text = "HumanAnswer"
+        titleLabel.text = "ScammedNot"
 
         detailLabel.font = .preferredFont(forTextStyle: .body)
         detailLabel.textColor = UIColor(red: 0.35, green: 0.34, blue: 0.32, alpha: 1)
@@ -87,7 +87,7 @@ final class UnwantedCommunicationViewController: ILClassificationUIExtensionView
         let response = ILClassificationResponse(action: selectedAction)
         var info = buildUserInfo(request: request, action: selectedAction)
         response.userInfo = info
-        response.userString = "HumanAnswer: \(actionName(selectedAction))"
+        response.userString = "ScammedNot: \(actionName(selectedAction))"
         persistLocal(info: info, request: request)
         return response
     }
@@ -202,7 +202,7 @@ final class UnwantedCommunicationViewController: ILClassificationUIExtensionView
             list = arr
         }
         list.removeAll { ($0["phoneDigits"] as? String) == e164 }
-        list.append(["phoneDigits": e164, "block": true, "label": "HumanAnswer block"])
+        list.append(["phoneDigits": e164, "block": true, "label": "ScammedNot block"])
         if let out = try? JSONSerialization.data(withJSONObject: list, options: [.prettyPrinted]) {
             try? out.write(to: manualURL, options: .atomic)
         }
