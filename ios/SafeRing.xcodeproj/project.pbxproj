@@ -726,6 +726,10 @@
 				</array>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
 				<string>online.db1k.safering.ios.uitests</string>
+				<key>PRODUCT_MODULE_NAME</key>
+				<string>SafeRingUITests</string>
+				<key>PRODUCT_NAME</key>
+				<string>SafeRingUITests</string>
 				<key>SDKROOT</key>
 				<string>iphoneos</string>
 				<key>SWIFT_INSTALL_OBJC_HEADER</key>
@@ -1851,6 +1855,10 @@
 				</array>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
 				<string>online.db1k.safering.ios.uitests</string>
+				<key>PRODUCT_MODULE_NAME</key>
+				<string>SafeRingUITests</string>
+				<key>PRODUCT_NAME</key>
+				<string>SafeRingUITests</string>
 				<key>SDKROOT</key>
 				<string>iphoneos</string>
 				<key>SWIFT_INSTALL_OBJC_HEADER</key>
