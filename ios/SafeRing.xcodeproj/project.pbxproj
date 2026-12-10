@@ -548,7 +548,7 @@
 				<key>COPY_PHASE_STRIP</key>
 				<string>NO</string>
 				<key>CURRENT_PROJECT_VERSION</key>
-				<string>196</string>
+				<string>197</string>
 				<key>DEBUG_INFORMATION_FORMAT</key>
 				<string>dwarf</string>
 				<key>DEVELOPMENT_TEAM</key>
@@ -1061,7 +1061,7 @@
 				<key>CODE_SIGN_STYLE</key>
 				<string>Automatic</string>
 				<key>CURRENT_PROJECT_VERSION</key>
-				<string>196</string>
+				<string>197</string>
 				<key>DEVELOPMENT_TEAM</key>
 				<string>53DRV2V873</string>
 				<key>GENERATE_INFOPLIST_FILE</key>
@@ -1116,10 +1116,12 @@
 			<dict>
 				<key>CODE_SIGN_ENTITLEMENTS</key>
 				<string>MessageFilterExtension/MessageFilterExtension.entitlements</string>
+				<key>CODE_SIGN_IDENTITY</key>
+				<string>Apple Distribution</string>
 				<key>CODE_SIGN_STYLE</key>
-				<string>Automatic</string>
+				<string>Manual</string>
 				<key>CURRENT_PROJECT_VERSION</key>
-				<string>196</string>
+				<string>197</string>
 				<key>DEVELOPMENT_TEAM</key>
 				<string>53DRV2V873</string>
 				<key>GENERATE_INFOPLIST_FILE</key>
@@ -1140,6 +1142,8 @@
 				<string>online.db1k.safering.ios.MessageFilterExtension</string>
 				<key>PRODUCT_NAME</key>
 				<string>$(TARGET_NAME)</string>
+				<key>PROVISIONING_PROFILE_SPECIFIER</key>
+				<string>ScammedNot TF MessageFilter 20261210</string>
 				<key>SDKROOT</key>
 				<string>iphoneos</string>
 				<key>SKIP_INSTALL</key>
@@ -1301,6 +1305,7 @@
 			<key>files</key>
 			<array>
 				<string>D8192A3B4C5D6E7F8091A2B3</string>
+				<string>B197180207572E9842EBBB7C</string>
 			</array>
 			<key>isa</key>
 			<string>PBXCopyFilesBuildPhase</string>
@@ -2514,6 +2519,20 @@
 			<key>remoteInfo</key>
 			<string>SafeRing</string>
 		</dict>
+		<key>B197180207572E9842EBBB7C</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A5E6F708192A3B4C5D6E7F80</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+			<key>settings</key>
+			<dict>
+				<key>ATTRIBUTES</key>
+				<array>
+					<string>RemoveHeadersOnCopy</string>
+				</array>
+			</dict>
+		</dict>
 		<key>B1E25001F11E5702E5000001</key>
 		<dict>
 			<key>isa</key>
@@ -2661,7 +2680,7 @@
 				<key>COPY_PHASE_STRIP</key>
 				<string>NO</string>
 				<key>CURRENT_PROJECT_VERSION</key>
-				<string>196</string>
+				<string>197</string>
 				<key>DEBUG_INFORMATION_FORMAT</key>
 				<string>dwarf-with-dsym</string>
 				<key>DEVELOPMENT_TEAM</key>
@@ -3065,6 +3084,13 @@
 			<string>E37D3E309772AC5CB45E4C87</string>
 			<key>productType</key>
 			<string>com.apple.product-type.app-extension</string>
+		</dict>
+		<key>D197BDC34189C35742E88B4C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXTargetDependency</string>
+			<key>target</key>
+			<string>FA3B4C5D6E7F8091A2B3C4D5</string>
 		</dict>
 		<key>D24C5956F2C6FE5876BCC46E</key>
 		<dict>
@@ -3729,6 +3755,7 @@
 			<key>dependencies</key>
 			<array>
 				<string>2D6E7F8091A2B3C4D5E6F708</string>
+				<string>D197BDC34189C35742E88B4C</string>
 			</array>
 			<key>isa</key>
 			<string>PBXNativeTarget</string>
