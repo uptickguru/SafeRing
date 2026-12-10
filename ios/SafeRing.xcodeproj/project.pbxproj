@@ -55,6 +55,8 @@
 				</array>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
 				<string>online.db1k.safering.ios.LiveCallerIDLookupHandler</string>
+				<key>PRODUCT_NAME</key>
+				<string>LiveCallerIDLookupHandler</string>
 				<key>SDKROOT</key>
 				<string>iphoneos</string>
 				<key>TARGETED_DEVICE_FAMILY</key>
@@ -81,6 +83,8 @@
 				</array>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
 				<string>online.db1k.safering.ios.LiveCallerIDLookupHandler</string>
+				<key>PRODUCT_NAME</key>
+				<string>LiveCallerIDLookupHandler</string>
 				<key>SDKROOT</key>
 				<string>iphoneos</string>
 				<key>TARGETED_DEVICE_FAMILY</key>
@@ -2546,6 +2550,8 @@
 				</array>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
 				<string>online.db1k.safering.ios.CallDirectoryHandler</string>
+				<key>PRODUCT_NAME</key>
+				<string>CallDirectoryHandler</string>
 				<key>SDKROOT</key>
 				<string>iphoneos</string>
 				<key>TARGETED_DEVICE_FAMILY</key>
@@ -3119,6 +3125,8 @@
 				</array>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
 				<string>online.db1k.safering.ios.CallDirectoryHandler</string>
+				<key>PRODUCT_NAME</key>
+				<string>CallDirectoryHandler</string>
 				<key>SDKROOT</key>
 				<string>iphoneos</string>
 				<key>TARGETED_DEVICE_FAMILY</key>
