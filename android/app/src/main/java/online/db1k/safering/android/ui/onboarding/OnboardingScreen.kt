@@ -23,6 +23,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import online.db1k.safering.android.service.AppModeStore
 import online.db1k.safering.android.service.HouseholdStore
 
 private val Green = Color(0xFF2E7D32)
@@ -35,6 +36,7 @@ private val Green = Color(0xFF2E7D32)
 fun OnboardingScreen(onFinished: () -> Unit) {
     val context = LocalContext.current
     val household = remember { HouseholdStore.get(context) }
+    val mode = remember { AppModeStore.get(context) }
     var step by remember { mutableIntStateOf(0) }
     var owner by remember { mutableStateOf(household.ownerDisplayName) }
     var trustedName by remember { mutableStateOf(household.trustedContactName) }
@@ -47,7 +49,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
         ActivityResultContracts.RequestMultiplePermissions()
     ) { }
 
-    val total = 4
+    val total = 6
 
     Column(
         modifier = Modifier
@@ -83,8 +85,13 @@ fun OnboardingScreen(onFinished: () -> Unit) {
         ) {
             when (step) {
                 0 -> WelcomePane()
-                1 -> NamePane(owner) { owner = it }
-                2 -> PersonPane(
+                1 -> RolePane(selected = mode.role, onSelect = {
+                    mode.role = it
+                    mode.suggestDensityForCurrentRole()
+                })
+                2 -> DensityPane(selected = mode.displayDensity, role = mode.role, onSelect = { mode.displayDensity = it })
+                3 -> NamePane(owner) { owner = it }
+                4 -> PersonPane(
                     name = trustedName,
                     number = trustedNumber,
                     onName = { trustedName = it },
@@ -116,20 +123,38 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                 when (step) {
                     0 -> step = 1
                     1 -> {
+                        mode.suggestDensityForCurrentRole()
+                        step = 2
+                    }
+                    2 -> step = 3 // density already set
+                    3 -> {
                         if (owner.trim().length < 2) {
                             error = "Type your name."
                         } else {
                             household.ownerDisplayName = owner.trim()
-                            step = 2
+                            if (mode.isSolo) {
+                                // Just me: skip trusted person + password
+                                val needed = buildList {
+                                    add(Manifest.permission.READ_CONTACTS)
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                        add(Manifest.permission.POST_NOTIFICATIONS)
+                                    }
+                                }
+                                runtimePermissions.launch(needed.toTypedArray())
+                                household.hasCompletedOnboarding = true
+                                onFinished()
+                            } else {
+                                step = 4
+                            }
                         }
                     }
-                    2 -> {
+                    4 -> {
                         if (HouseholdStore.normalizeToE164(trustedNumber).filter { it.isDigit() }.length < 10) {
                             error = "Enter a real phone number."
                         } else {
                             household.trustedContactName = trustedName.ifBlank { "My person" }
                             household.trustedContactNumber = trustedNumber
-                            step = 3
+                            step = 5
                         }
                     }
                     else -> {
@@ -159,7 +184,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                 .height(64.dp)
         ) {
             Text(
-                if (step == total - 1) "Start" else "Next",
+                if (step == total - 1 || (mode.isSolo && step == 3)) "Start" else "Next",
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -180,10 +205,10 @@ private fun WelcomePane() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("SafeRing", fontSize = 40.sp, fontWeight = FontWeight.Black)
+        Text("GMG Shield", fontSize = 40.sp, fontWeight = FontWeight.Black)
         Spacer(Modifier.height(16.dp))
         Text(
-            "Texts someone you trust\nwhen something feels wrong.",
+            "Screens junk calls and texts.\nAdd a person only if you want HELP.",
             fontSize = 24.sp,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center,
@@ -290,5 +315,68 @@ private fun PasswordPane(
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
+    }
+}
+
+
+
+@Composable
+private fun DensityPane(
+    selected: AppModeStore.DisplayDensity,
+    role: AppModeStore.Role,
+    onSelect: (AppModeStore.DisplayDensity) -> Unit
+) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.Start) {
+        Text("How should this phone look?", fontSize = 26.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "Pick what feels easiest. Change anytime in Settings. Free — not a paid upgrade.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 18.sp
+        )
+        Spacer(Modifier.height(16.dp))
+        AppModeStore.DisplayDensity.entries.forEach { d ->
+            val suggested = (role == AppModeStore.Role.SENIOR && d == AppModeStore.DisplayDensity.EASY) ||
+                (role == AppModeStore.Role.CARETAKER || role == AppModeStore.Role.SOLO) && d == AppModeStore.DisplayDensity.STANDARD
+            val label = buildString {
+                append(d.title)
+                if (selected == d) append("  ✓")
+                if (suggested) append("  · Suggested")
+            }
+            OutlinedButton(
+                onClick = { onSelect(d) },
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+            ) {
+                Column(Modifier.fillMaxWidth()) {
+                    Text(label, fontWeight = FontWeight.SemiBold, fontSize = 20.sp)
+                    Text(d.subtitle, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RolePane(selected: AppModeStore.Role, onSelect: (AppModeStore.Role) -> Unit) {
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.Start) {
+        Text("Who is this phone for?", fontSize = 26.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "You can switch later in Settings. Free includes Protect and one trusted contact.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 18.sp
+        )
+        Spacer(Modifier.height(16.dp))
+        AppModeStore.Role.entries.forEach { r ->
+            OutlinedButton(
+                onClick = { onSelect(r) },
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+            ) {
+                Column(Modifier.fillMaxWidth()) {
+                    Text(r.title + if (selected == r) "  ✓" else "", fontWeight = FontWeight.SemiBold, fontSize = 20.sp)
+                    Text(r.subtitle, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
     }
 }

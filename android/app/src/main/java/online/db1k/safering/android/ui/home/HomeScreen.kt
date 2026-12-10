@@ -1,6 +1,7 @@
 package online.db1k.safering.android.ui.home
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -54,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import online.db1k.safering.android.service.HelpReason
 import online.db1k.safering.android.service.HelpSignaler
+import online.db1k.safering.android.service.AppModeStore
 import online.db1k.safering.android.service.HouseholdStore
 import online.db1k.safering.android.service.PhoneRoles
 import online.db1k.safering.android.service.TripwireNotifier
@@ -77,6 +79,7 @@ fun HomeScreen(
 ) {
     val context = LocalContext.current
     val household = remember { HouseholdStore.get(context) }
+    val mode = remember { AppModeStore.get(context) }
     val signaler = remember { HelpSignaler(context, household) }
     var showPassword by remember { mutableStateOf(false) }
     var tick by remember { mutableIntStateOf(0) }
@@ -122,7 +125,7 @@ fun HomeScreen(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "SAFERING",
+                    text = "GMG SHIELD",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 2.sp,
@@ -138,30 +141,79 @@ fun HomeScreen(
             StatusChip(text = statusLine, ok = statusOk)
         }
 
+        if (mode.isFree) {
+            Text(
+                "Free · Protect + 1 trusted contact",
+                color = SoftGold,
+                fontWeight = FontWeight.Medium,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+        }
+
         Divider(
             modifier = Modifier.padding(vertical = 12.dp),
             thickness = 1.dp,
             color = Color.Black.copy(alpha = 0.08f)
         )
 
-        Button(
-            onClick = { signaler.send(HelpReason.MONEY); tick++ },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = HelpBurgundy,
-                contentColor = Color.White
-            ),
-            shape = RoundedCornerShape(20.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .defaultMinSize(minHeight = 160.dp)
-                .shadow(8.dp, RoundedCornerShape(20.dp), ambientColor = Color.Black.copy(0.08f))
-                .testTag("home_help")
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("HELP", fontSize = 36.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 3.sp)
-                Spacer(Modifier.height(10.dp))
-                Text("Text $person", fontSize = 17.sp, fontWeight = FontWeight.Normal)
+        if (!mode.isEasyHome) {
+            Text(
+                "${mode.displayDensity.title} · ${mode.role.title}",
+                color = Mute,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+            Button(
+                onClick = {
+                    context.startActivity(Intent(context, ProtectCallActivity::class.java))
+                    tick++
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = CallSage, contentColor = Color.White),
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth().height(52.dp)
+            ) {
+                Text("Protect Call", fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            }
+            Spacer(Modifier.height(10.dp))
+        }
+
+        if (mode.isEasyHome) {
+            Button(
+                onClick = { signaler.send(HelpReason.MONEY); tick++ },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = HelpBurgundy,
+                    contentColor = Color.White
+                ),
+                shape = RoundedCornerShape(20.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .defaultMinSize(minHeight = 160.dp)
+                    .shadow(8.dp, RoundedCornerShape(20.dp), ambientColor = Color.Black.copy(0.08f))
+                    .testTag("home_help")
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("HELP", fontSize = 36.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 3.sp)
+                    Spacer(Modifier.height(10.dp))
+                    Text("Text $person", fontSize = 17.sp, fontWeight = FontWeight.Normal)
+                }
+            }
+        } else {
+            Button(
+                onClick = { signaler.send(HelpReason.MONEY); tick++ },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = HelpBurgundy,
+                    contentColor = Color.White
+                ),
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(64.dp)
+                    .testTag("home_help")
+            ) {
+                Text("HELP · Text $person", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp)
             }
         }
 
@@ -199,6 +251,21 @@ fun HomeScreen(
             Icon(Icons.Default.Phone, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text("Call $person", fontSize = 16.sp, fontWeight = FontWeight.Medium)
+        }
+
+        Spacer(Modifier.height(10.dp))
+        Button(
+            onClick = {
+                context.startActivity(Intent(context, ProtectCallActivity::class.java))
+            },
+            colors = ButtonDefaults.buttonColors(containerColor = HelpBurgundy, contentColor = Color.White),
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp)
+                .testTag("home_protect")
+        ) {
+            Text("Protect Call", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
         }
 
         Spacer(Modifier.height(10.dp))

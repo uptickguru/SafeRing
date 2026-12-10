@@ -1,1536 +1,3870 @@
-// !$*UTF8*$!
-{
-	archiveVersion = 1;
-	classes = {
-	};
-	objectVersion = 77;
-	objects = {
-
-/* Begin PBXBuildFile section */
-		C2E3C4A70002DD04EE05FF06 /* FilterEditors.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2E3C4A70002AA01BB02CC03 /* FilterEditors.swift */; };
-		C2E3C4A70001DD04EE05FF06 /* ExceptionalCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2E3C4A70001AA01BB02CC03 /* ExceptionalCaptureService.swift */; };
-		B1E25001F11E5702E5000002 /* FilterRulesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E25001F11E5702E5000001 /* FilterRulesStore.swift */; };
-		B6F708192A3B4C5D6E7F8091 /* MessageFilterHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A2B3C4D5E6F708192A3B4C /* MessageFilterHandler.swift */; };
-		C708192A3B4C5D6E7F8091A2 /* FilterRulesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2B3C4D5E6F708192A3B4C5D /* FilterRulesStore.swift */; };
-		D8192A3B4C5D6E7F8091A2B3 /* MessageFilterExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A5E6F708192A3B4C5D6E7F80 /* MessageFilterExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		72B3C4D5E6F708192A3B4C5D /* IdentityLookup.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 83C4D5E6F708192A3B4C5D6E /* IdentityLookup.framework */; };
-		03297BA3C422173601B7E868 /* ScamStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE4217C937ACCE1AA39503F /* ScamStore.swift */; };
-		06BC25021327328E383FB70A /* CallRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5E5BD5EC8A271B1EFE7532 /* CallRow.swift */; };
-		0F00FDD5CFE9158A2D26D380 /* WatchKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 65837E5EED9E1F39236AF5F6 /* WatchKit.framework */; };
-		0F8D95BD72AAF9287DF47DC3 /* CircleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F0FE61A3286D022FAB1D7E /* CircleManager.swift */; };
-		12AAC2D0D929F5E8C8D27727 /* CallHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC2BEAC953BCD0671BA9E7E8 /* CallHistoryView.swift */; };
-		164D3E55A0E2AADCD6CB0D8C /* CheckCallUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094F7A0A62EA0B1858379A0C /* CheckCallUseCase.swift */; };
-		1C22603B0090696B16A78E7D /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07D12CAF32077E4E7338073C /* Font.swift */; };
-		1CB906D1821D15616B9C9C06 /* NumberClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 751105410D1B2015453ABF53 /* NumberClassifier.swift */; };
-		1D6794C77F5106244C723236 /* EntitlementMeteringChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD164886DD7391ABBFAC854 /* EntitlementMeteringChecker.swift */; };
-		235F7C0743732229D8CECDDF /* BigButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B522C650E9F4AB98F024F60 /* BigButton.swift */; };
-		2DE4EECE29BFBDE7755A018E /* HouseholdStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECF261525785F38D332040EB /* HouseholdStore.swift */; };
-		31AA8464D6A97841A6B80540 /* ThreatActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5682EA573318474A22E0B667 /* ThreatActionView.swift */; };
-		38B9EEDB5638D575141BFC38 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F2605C30F463FED3D3AF50 /* SettingsView.swift */; };
-		39A01311344C238D087459CD /* RiskBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = D31BAC44C6C512A04EFB0250 /* RiskBadge.swift */; };
-		3C45D8921AA579266523FEAE /* LessonsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 069DC060D853C77C9A99A068 /* LessonsView.swift */; };
-		3D2CD417C1E57109AEBB077A /* ThreatActionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 699629417152C10AB8E51E49 /* ThreatActionViewModel.swift */; };
-		442031F04BA73F18386918B6 /* CallDirectoryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75FDD320576A4CAD59C74DDA /* CallDirectoryManager.swift */; };
-		4740CF1A72AAE3C3D20F6AED /* CoreML.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C5DD6CAE1194F6F833580470 /* CoreML.framework */; };
-		4B4739C953CD013BFBACB2E4 /* SyncScamDataUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F688FEA27F807EB76F5F4A5 /* SyncScamDataUseCase.swift */; };
-		4DA544784EF9EB1006D3A855 /* CallLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85D7F1635FE560752A371E7B /* CallLog.swift */; };
-		5017F4591F62A43EEA1F7D25 /* ScamRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEADA5B2963A12FDDFAFE5AB /* ScamRepository.swift */; };
-		50690B815EDB6582B924EC7F /* Contacts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FED82F36AA02F8B30EE651B4 /* Contacts.framework */; };
-		5423407421586270E6365FFF /* ThreatAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D5094CEC1BC39D9F0C088E /* ThreatAction.swift */; };
-		5431F9FF035B890204DFD33E /* ScamAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54721C35FCBF8D317BEE4D88 /* ScamAlertView.swift */; };
-		5C435838ECF7524E1E194704 /* MessageComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FA8E981439D27ECADED50E /* MessageComposeView.swift */; };
-		62C49312129C4E8B694060C5 /* ContactsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F4D118C36F78237E6792CC3C /* ContactsUI.framework */; };
-		686958DD1A44BB7A59A3D535 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB742A133F05063819591BC7 /* AppTheme.swift */; };
-		6912928861D70999D5243201 /* CircleModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B87816C626AA214546A4CE /* CircleModels.swift */; };
-		6A47E413293B7A04B53CCD32 /* CheckSmsUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A55AB8BF01830E89B380F5 /* CheckSmsUseCase.swift */; };
-		6DC57F398A6896EBCF32066E /* DeviceEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87B207D9CE203EE8A2536FCF /* DeviceEvent.swift */; };
-		6E59A59412C8112C2D49CF8F /* SafeRingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E88DA761C99DDB46F4455D /* SafeRingUITests.swift */; };
-		6EFDE362E6FC3F6D115FC7FF /* HelpSignaler.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC50011C6B17532B70EA8C7 /* HelpSignaler.swift */; };
-		744EC6A807DBB2E6A17E3587 /* BackgroundTasks.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 13D04D252A8AB2B66AF8E2FF /* BackgroundTasks.framework */; };
-		75A0CBE8C410C10D8D188582 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0558E8807B3857D9C3EADF01 /* ContentView.swift */; };
-		78465D1EC5F11E6A73A61A0B /* OnDeviceScamChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDF59CDCF54F20E4FFE931F /* OnDeviceScamChecker.swift */; };
-		B2C3D4E5F60718293A4B5C6D /* PhoneNumberUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5C /* PhoneNumberUtils.swift */; };
-		79019E93889562ABDF56AB3C /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FD5A77918762362669775F6C /* MessageUI.framework */; };
-		7A735723AC0A5518A20066D6 /* WeeklySummaryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7515ABECFB1F8FAFDE5C603 /* WeeklySummaryManager.swift */; };
-		7D6ECB68F9C03629AADED3A1 /* KeyServerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AD74F8686861E5921FAE4F5 /* KeyServerBridge.swift */; };
-		80ABA26C46EEB6DDA03C99E9 /* CallDirectoryBackgroundSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 910D982F5BE723C61211C00E /* CallDirectoryBackgroundSync.swift */; };
-		81F485F6F5B343052BC0A1F2 /* ExtensionDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F85D64777E579B93A5FBD148 /* ExtensionDelegate.swift */; };
-		82497A85D1B4887E81E99153 /* ReportScamUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE49811A4BB7DF4EA2DD686A /* ReportScamUseCase.swift */; };
-		84DE1513EE8B2639763EAE14 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3DDE5863C0F5763A67DE7E36 /* Assets.xcassets */; };
-		85BD91B0EFC5983F2CEE9B35 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAAB5D62B1DA193FBCA47C7C /* Logger.swift */; };
-		8727E65A32A5A3B27AF7B359 /* SubmitToCheckModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEFB0C2E6C94A600B13EDC31 /* SubmitToCheckModels.swift */; };
-		874F8F321A9C9269C10DE27F /* CallKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6F4C2AA1B2F3AF355DF80A81 /* CallKit.framework */; };
-		8973934C6DE561523D6480D5 /* CallRisk.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2F028802DB688F9E0E4FE4C /* CallRisk.swift */; };
-		8A66AC695614E64E932661D0 /* LiveCallerIDLookupExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0D6AE3DFB3D4261DDF92DF /* LiveCallerIDLookupExtension.swift */; };
-		8BB3A421D801C970ECC31B8B /* EntitlementChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7925502D9146BF753DE3DFDB /* EntitlementChecker.swift */; };
-		8F96BC48C85509F99040B4B2 /* ApiClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4032D0BA224E753B8334FBD7 /* ApiClient.swift */; };
-		9041AA5F95A13D88B9D77849 /* BackgroundTasks.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 13D04D252A8AB2B66AF8E2FF /* BackgroundTasks.framework */; };
-		90830843EDFA29F29556F8E6 /* SmsClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51D27132E9C6F2237994006F /* SmsClassifier.swift */; };
-		933364C08D804AB620E0F544 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36F225FD7B28628CBC9DF487 /* OnboardingView.swift */; };
-		9AD0B74F59DB3AAA3FC10897 /* ContentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DB44828848225AFAE3F84DE /* ContentViewModel.swift */; };
-		9E7BBD1141552FDFC494149C /* CallKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6F4C2AA1B2F3AF355DF80A81 /* CallKit.framework */; };
-		A0FB4202060DBAD64CE901BD /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6ACA22FFA19856C601A9742 /* AppConfig.swift */; };
-		A514BEB698194DB418F6C162 /* ReportRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = B487B81903A3AFD562550782 /* ReportRequest.swift */; };
-		A5E59055ECCA3AF11508E377 /* SmsRisk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7F29595F49143B1624BC75 /* SmsRisk.swift */; };
-		A9DC1FF7958CCE0E51E1D9A4 /* ReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701EA93FAC0A06B8124C3658 /* ReportView.swift */; };
-		AA22446F6898B0FB4B8EDFA2 /* ContactPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 310B2AE3751483E5ADF5EB3C /* ContactPicker.swift */; };
-		AEDB2D07ACBBB96B0A96D246 /* PasteCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAEA045B19434D49B0241A45 /* PasteCheckView.swift */; };
-		B2CA795AF62CFDCDFDB62636 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6D5ECE6D83BF05DE54334652 /* Assets.xcassets */; };
-		B8E59E7C61CFA65DC20C11C5 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7498932862E164E06C947B /* HomeView.swift */; };
-		BDA1F2BBD9E00560424A2A07 /* EmailCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C823FA63465C521847331D3 /* EmailCheckView.swift */; };
-		C145CBC6C3EB3BA3FF2E077E /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5C54CC2A427EC6E23F9221 /* HomeViewModel.swift */; };
-		CA2C57D04AEF8BAF28B2CE90 /* CheckResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76E4E921DB20EDDFBD47599 /* CheckResponse.swift */; };
-		CB9ED046DB5E3153E6CFCB4D /* HashUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B68E2E13C12482226006EDD /* HashUtils.swift */; };
-		D24C5956F2C6FE5876BCC46E /* AttachmentScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6185BCDE978F4910246CC33 /* AttachmentScanView.swift */; };
-		D2AC88E15979EEC50D4D0649 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F339FEC461F71807EF1713 /* ContentView.swift */; };
-		D358A8238B2BCA8FF1440977 /* SmsLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD3D60625176BE310D840C5A /* SmsLog.swift */; };
-		DB7EF84098CEFBBEBA46EABB /* CallKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6F4C2AA1B2F3AF355DF80A81 /* CallKit.framework */; };
-		DC6911A08E89FFBF53F97C5C /* HmacHashUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAE364123E1F4B2273C9DFDB /* HmacHashUtils.swift */; };
-		DDA39B547370294A2F9BF72F /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2B0C3DC04FAFB0D0E21AB22 /* WatchConnectivity.framework */; };
-		E36EEB579D67C1F473809F84 /* LiveCallerIDLookupHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002EEE792B26CDB3E52DC934 /* LiveCallerIDLookupHandler.swift */; };
-		E8F3FDCE493D97317741E5E3 /* SafeRingScreenshotCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3C743495FD8B374F63873CC /* SafeRingScreenshotCapture.swift */; };
-		E9EB71530BA1BF820638F281 /* CallDirectoryHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7A64236E30282EF7E731CB9 /* CallDirectoryHandler.swift */; };
-		EBC6B54E3D96A46A7A9BECCB /* SubmitToCheckViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 103165E027E4EF78C718ABE0 /* SubmitToCheckViewModel.swift */; };
-		EC50E5F05A9CAE647F5C78F2 /* TranscriptCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B766A845541FC6FF46FAC9CC /* TranscriptCheckView.swift */; };
-		ED6979EB39343602F94BA9BC /* PrefixResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = C933A7FE9648C89220EFD563 /* PrefixResponse.swift */; };
-		F20E2C65733F1DD0BDB9BB94 /* Color.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75AD2172F7D9F5472A5DA419 /* Color.swift */; };
-		F349C4E7467940203EBA80FD /* ScamNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6795B23C1FE7A4F2BF994AB /* ScamNumber.swift */; };
-		F41F4E4178D9C1753FF6FABC /* SafeRingWatchExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 54342C2A22654C12323B90AA /* SafeRingWatchExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		F4D6D844E21D0FC4B1BC1BD3 /* CallEndObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = E38014FA756038CF78E65228 /* CallEndObserver.swift */; };
-		F4DBB03B4B66DA06EB3D59C7 /* SafeRingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51901E96B1804CED8D308660 /* SafeRingApp.swift */; };
-/* End PBXBuildFile section */
-
-/* Begin PBXContainerItemProxy section */
-		33667FE93DA409968C581BE6 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = E10D3331A2E1A5CB4E374998 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 37AD91AAA310AE23C4DED243;
-			remoteInfo = SafeRingWatchExtension;
-		};
-		AF9C88F8DD8288DC6FB6362D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = E10D3331A2E1A5CB4E374998 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = F7EA7D3F91AD5D9545A129C1;
-			remoteInfo = SafeRing;
-		};
-		EDE02B340AD294D55AFAC80D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = E10D3331A2E1A5CB4E374998 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = F7EA7D3F91AD5D9545A129C1;
-			remoteInfo = SafeRing;
-		};
-/* End PBXContainerItemProxy section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-		61A2B3C4D5E6F708192A3B4C /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				D8192A3B4C5D6E7F8091A2B3 /* MessageFilterExtension.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		F33D9F601F7DFDBE86567892 /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				F41F4E4178D9C1753FF6FABC /* SafeRingWatchExtension.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
-
-/* Begin PBXFileReference section */
-		C2E3C4A70002AA01BB02CC03 /* FilterEditors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeRing/UI/Screens/Settings/FilterEditors.swift; sourceTree = "<group>"; };
-		C2E3C4A70001AA01BB02CC03 /* ExceptionalCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeRing/Service/ExceptionalCaptureService.swift; sourceTree = "<group>"; };
-		B1E25001F11E5702E5000001 /* FilterRulesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FilterRulesStore.swift; path = FilterRulesStore.swift; sourceTree = "<group>"; };
-		C1A2B3C4D5E6F708192A3B4C /* MessageFilterHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageFilterHandler.swift; sourceTree = "<group>"; };
-		D2B3C4D5E6F708192A3B4C5D /* FilterRulesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterRulesStore.swift; sourceTree = "<group>"; };
-		E3C4D5E6F708192A3B4C5D6E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		F4D5E6F708192A3B4C5D6E7F /* MessageFilterExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MessageFilterExtension.entitlements; sourceTree = "<group>"; };
-		A5E6F708192A3B4C5D6E7F80 /* MessageFilterExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MessageFilterExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		83C4D5E6F708192A3B4C5D6E /* IdentityLookup.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IdentityLookup.framework; path = System/Library/Frameworks/IdentityLookup.framework; sourceTree = SDKROOT; };
-		002EEE792B26CDB3E52DC934 /* LiveCallerIDLookupHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCallerIDLookupHandler.swift; sourceTree = "<group>"; };
-		0558E8807B3857D9C3EADF01 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		069DC060D853C77C9A99A068 /* LessonsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonsView.swift; sourceTree = "<group>"; };
-		07D12CAF32077E4E7338073C /* Font.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Font.swift; sourceTree = "<group>"; };
-		094F7A0A62EA0B1858379A0C /* CheckCallUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckCallUseCase.swift; sourceTree = "<group>"; };
-		0A7F29595F49143B1624BC75 /* SmsRisk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmsRisk.swift; sourceTree = "<group>"; };
-		0C823FA63465C521847331D3 /* EmailCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailCheckView.swift; sourceTree = "<group>"; };
-		103165E027E4EF78C718ABE0 /* SubmitToCheckViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubmitToCheckViewModel.swift; sourceTree = "<group>"; };
-		13D04D252A8AB2B66AF8E2FF /* BackgroundTasks.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = BackgroundTasks.framework; path = System/Library/Frameworks/BackgroundTasks.framework; sourceTree = SDKROOT; };
-		18B87816C626AA214546A4CE /* CircleModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleModels.swift; sourceTree = "<group>"; };
-		28F2605C30F463FED3D3AF50 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		2DC4EC939FEF8EA750F54F0C /* SafeRing.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SafeRing.entitlements; sourceTree = "<group>"; };
-		310B2AE3751483E5ADF5EB3C /* ContactPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactPicker.swift; sourceTree = "<group>"; };
-		36F225FD7B28628CBC9DF487 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
-		3B7498932862E164E06C947B /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		3DDE5863C0F5763A67DE7E36 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		4032D0BA224E753B8334FBD7 /* ApiClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApiClient.swift; sourceTree = "<group>"; };
-		4A5E5BD5EC8A271B1EFE7532 /* CallRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallRow.swift; sourceTree = "<group>"; };
-		4AD74F8686861E5921FAE4F5 /* KeyServerBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyServerBridge.swift; sourceTree = "<group>"; };
-		4BA3C3C59409385A5C42681F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		51901E96B1804CED8D308660 /* SafeRingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeRingApp.swift; sourceTree = "<group>"; };
-		51D27132E9C6F2237994006F /* SmsClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmsClassifier.swift; sourceTree = "<group>"; };
-		54342C2A22654C12323B90AA /* SafeRingWatchExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SafeRingWatchExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		54721C35FCBF8D317BEE4D88 /* ScamAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScamAlertView.swift; sourceTree = "<group>"; };
-		5682EA573318474A22E0B667 /* ThreatActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreatActionView.swift; sourceTree = "<group>"; };
-		60FA8E981439D27ECADED50E /* MessageComposeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageComposeView.swift; sourceTree = "<group>"; };
-		61F0FE61A3286D022FAB1D7E /* CircleManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleManager.swift; sourceTree = "<group>"; };
-		6238385F4AA414C2EF87824C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		65837E5EED9E1F39236AF5F6 /* WatchKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchKit.framework; path = System/Library/Frameworks/WatchKit.framework; sourceTree = SDKROOT; };
-		68085B75FB699AF6D6928D90 /* LiveCallerIDLookupHandler.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiveCallerIDLookupHandler.entitlements; sourceTree = "<group>"; };
-		68BE0983E2D963EA15AE1CC2 /* SafeRing.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SafeRing.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		699629417152C10AB8E51E49 /* ThreatActionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreatActionViewModel.swift; sourceTree = "<group>"; };
-		6BE4217C937ACCE1AA39503F /* ScamStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScamStore.swift; sourceTree = "<group>"; };
-		6D5ECE6D83BF05DE54334652 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		6F4C2AA1B2F3AF355DF80A81 /* CallKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CallKit.framework; path = System/Library/Frameworks/CallKit.framework; sourceTree = SDKROOT; };
-		6F688FEA27F807EB76F5F4A5 /* SyncScamDataUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncScamDataUseCase.swift; sourceTree = "<group>"; };
-		701EA93FAC0A06B8124C3658 /* ReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportView.swift; sourceTree = "<group>"; };
-		751105410D1B2015453ABF53 /* NumberClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberClassifier.swift; sourceTree = "<group>"; };
-		75AD2172F7D9F5472A5DA419 /* Color.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Color.swift; sourceTree = "<group>"; };
-		75FDD320576A4CAD59C74DDA /* CallDirectoryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallDirectoryManager.swift; sourceTree = "<group>"; };
-		7925502D9146BF753DE3DFDB /* EntitlementChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementChecker.swift; sourceTree = "<group>"; };
-		7B522C650E9F4AB98F024F60 /* BigButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BigButton.swift; sourceTree = "<group>"; };
-		7DB44828848225AFAE3F84DE /* ContentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewModel.swift; sourceTree = "<group>"; };
-		84D85DF02F6C5D250045FA17 /* SafeRingWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SafeRingWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		85D7F1635FE560752A371E7B /* CallLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallLog.swift; sourceTree = "<group>"; };
-		87B207D9CE203EE8A2536FCF /* DeviceEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceEvent.swift; sourceTree = "<group>"; };
-		910D982F5BE723C61211C00E /* CallDirectoryBackgroundSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallDirectoryBackgroundSync.swift; sourceTree = "<group>"; };
-		93E0833B33BAC50AC3D3E4B3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		94D5094CEC1BC39D9F0C088E /* ThreatAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreatAction.swift; sourceTree = "<group>"; };
-		9836134D3C290BD07D8DCD1A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		9B68E2E13C12482226006EDD /* HashUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HashUtils.swift; sourceTree = "<group>"; };
-		9F5C54CC2A427EC6E23F9221 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
-		9FDF59CDCF54F20E4FFE931F /* OnDeviceScamChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceScamChecker.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F60718293A4B5C /* PhoneNumberUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneNumberUtils.swift; sourceTree = "<group>"; };
-		A2B0C3DC04FAFB0D0E21AB22 /* WatchConnectivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchConnectivity.framework; path = System/Library/Frameworks/WatchConnectivity.framework; sourceTree = SDKROOT; };
-		A3C743495FD8B374F63873CC /* SafeRingScreenshotCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeRingScreenshotCapture.swift; sourceTree = "<group>"; };
-		A6185BCDE978F4910246CC33 /* AttachmentScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentScanView.swift; sourceTree = "<group>"; };
-		A7A64236E30282EF7E731CB9 /* CallDirectoryHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallDirectoryHandler.swift; sourceTree = "<group>"; };
-		A9953DFCDDE6FFCD454AAFE5 /* LiveCallerIDLookupHandler.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LiveCallerIDLookupHandler.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		AAE364123E1F4B2273C9DFDB /* HmacHashUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HmacHashUtils.swift; sourceTree = "<group>"; };
-		AB0D6AE3DFB3D4261DDF92DF /* LiveCallerIDLookupExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCallerIDLookupExtension.swift; sourceTree = "<group>"; };
-		AB742A133F05063819591BC7 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
-		AEFB0C2E6C94A600B13EDC31 /* SubmitToCheckModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubmitToCheckModels.swift; sourceTree = "<group>"; };
-		B487B81903A3AFD562550782 /* ReportRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportRequest.swift; sourceTree = "<group>"; };
-		B505228C26D1EE2A84FFF8AA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		B766A845541FC6FF46FAC9CC /* TranscriptCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptCheckView.swift; sourceTree = "<group>"; };
-		BAAB5D62B1DA193FBCA47C7C /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
-		C5DD6CAE1194F6F833580470 /* CoreML.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreML.framework; path = System/Library/Frameworks/CoreML.framework; sourceTree = SDKROOT; };
-		C6ACA22FFA19856C601A9742 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
-		C933A7FE9648C89220EFD563 /* PrefixResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrefixResponse.swift; sourceTree = "<group>"; };
-		CAEA045B19434D49B0241A45 /* PasteCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteCheckView.swift; sourceTree = "<group>"; };
-		CBC50011C6B17532B70EA8C7 /* HelpSignaler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpSignaler.swift; sourceTree = "<group>"; };
-		D31BAC44C6C512A04EFB0250 /* RiskBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiskBadge.swift; sourceTree = "<group>"; };
-		D8E88DA761C99DDB46F4455D /* SafeRingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeRingUITests.swift; sourceTree = "<group>"; };
-		DA361D86D0669C0003AD060C /* SafeRingUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SafeRingUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		DBD164886DD7391ABBFAC854 /* EntitlementMeteringChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementMeteringChecker.swift; sourceTree = "<group>"; };
-		DD3D60625176BE310D840C5A /* SmsLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmsLog.swift; sourceTree = "<group>"; };
-		E2F028802DB688F9E0E4FE4C /* CallRisk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallRisk.swift; sourceTree = "<group>"; };
-		E37D3E309772AC5CB45E4C87 /* CallDirectoryHandler.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CallDirectoryHandler.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		E38014FA756038CF78E65228 /* CallEndObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallEndObserver.swift; sourceTree = "<group>"; };
-		E66BC2ACC87FEEAFA0306876 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		E6795B23C1FE7A4F2BF994AB /* ScamNumber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScamNumber.swift; sourceTree = "<group>"; };
-		E7515ABECFB1F8FAFDE5C603 /* WeeklySummaryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklySummaryManager.swift; sourceTree = "<group>"; };
-		E7A55AB8BF01830E89B380F5 /* CheckSmsUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckSmsUseCase.swift; sourceTree = "<group>"; };
-		ECF261525785F38D332040EB /* HouseholdStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdStore.swift; sourceTree = "<group>"; };
-		EE49811A4BB7DF4EA2DD686A /* ReportScamUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportScamUseCase.swift; sourceTree = "<group>"; };
-		EEADA5B2963A12FDDFAFE5AB /* ScamRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScamRepository.swift; sourceTree = "<group>"; };
-		F4D118C36F78237E6792CC3C /* ContactsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ContactsUI.framework; path = System/Library/Frameworks/ContactsUI.framework; sourceTree = SDKROOT; };
-		F76E4E921DB20EDDFBD47599 /* CheckResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckResponse.swift; sourceTree = "<group>"; };
-		F85D64777E579B93A5FBD148 /* ExtensionDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionDelegate.swift; sourceTree = "<group>"; };
-		F9F339FEC461F71807EF1713 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		FC2BEAC953BCD0671BA9E7E8 /* CallHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallHistoryView.swift; sourceTree = "<group>"; };
-		FD5A77918762362669775F6C /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = System/Library/Frameworks/MessageUI.framework; sourceTree = SDKROOT; };
-		FED82F36AA02F8B30EE651B4 /* Contacts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Contacts.framework; path = System/Library/Frameworks/Contacts.framework; sourceTree = SDKROOT; };
-/* End PBXFileReference section */
-
-/* Begin PBXFrameworksBuildPhase section */
-		1C5D6E7F8091A2B3C4D5E6F7 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				72B3C4D5E6F708192A3B4C5D /* IdentityLookup.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		000584A6ECEDDF66E7E599F2 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				874F8F321A9C9269C10DE27F /* CallKit.framework in Frameworks */,
-				4740CF1A72AAE3C3D20F6AED /* CoreML.framework in Frameworks */,
-				9041AA5F95A13D88B9D77849 /* BackgroundTasks.framework in Frameworks */,
-				79019E93889562ABDF56AB3C /* MessageUI.framework in Frameworks */,
-				62C49312129C4E8B694060C5 /* ContactsUI.framework in Frameworks */,
-				50690B815EDB6582B924EC7F /* Contacts.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		7E982B572CA1CBE02B095C1E /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				0F00FDD5CFE9158A2D26D380 /* WatchKit.framework in Frameworks */,
-				DDA39B547370294A2F9BF72F /* WatchConnectivity.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		CE46B9C72B81B2415F0C167E /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				9E7BBD1141552FDFC494149C /* CallKit.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		DEB9AD39214C4FAEAEAD1777 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				DB7EF84098CEFBBEBA46EABB /* CallKit.framework in Frameworks */,
-				744EC6A807DBB2E6A17E3587 /* BackgroundTasks.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
-
-/* Begin PBXGroup section */
-		E92A3B4C5D6E7F8091A2B3C4 /* MessageFilterExtension */ = {
-			isa = PBXGroup;
-			children = (
-				C1A2B3C4D5E6F708192A3B4C /* MessageFilterHandler.swift */,
-				D2B3C4D5E6F708192A3B4C5D /* FilterRulesStore.swift */,
-				E3C4D5E6F708192A3B4C5D6E /* Info.plist */,
-				F4D5E6F708192A3B4C5D6E7F /* MessageFilterExtension.entitlements */,
-			);
-			path = MessageFilterExtension;
-			sourceTree = "<group>";
-		};
-		03063CD6202FBDAF07A9070B /* Screens */ = {
-			isa = PBXGroup;
-			children = (
-				676AC5B3D78FE7ED25ACFEAC /* CallHistory */,
-				8D4CA2F28B145348DC190177 /* Check */,
-				F8A586BD9EFE744FE33C1D28 /* Home */,
-				7A8B68E40F393C82EF048BF0 /* Lessons */,
-				A55276934BBA5F664F18BBC0 /* Onboarding */,
-				6B63CE6535C195F54570B289 /* Report */,
-				9A7C7549E93D1BF112883712 /* Settings */,
-				6FC142BD5B9ED4B740363CBF /* SubmitToCheck */,
-			);
-			path = Screens;
-			sourceTree = "<group>";
-		};
-		03B392E7E21A59FCF5301F43 /* UseCases */ = {
-			isa = PBXGroup;
-			children = (
-				094F7A0A62EA0B1858379A0C /* CheckCallUseCase.swift */,
-				E7A55AB8BF01830E89B380F5 /* CheckSmsUseCase.swift */,
-				EE49811A4BB7DF4EA2DD686A /* ReportScamUseCase.swift */,
-				6F688FEA27F807EB76F5F4A5 /* SyncScamDataUseCase.swift */,
-			);
-			path = UseCases;
-			sourceTree = "<group>";
-		};
-		042C8311FC2864B3B6B6FB52 /* WatchExtension */ = {
-			isa = PBXGroup;
-			children = (
-				F9F339FEC461F71807EF1713 /* ContentView.swift */,
-				7DB44828848225AFAE3F84DE /* ContentViewModel.swift */,
-				F85D64777E579B93A5FBD148 /* ExtensionDelegate.swift */,
-				B505228C26D1EE2A84FFF8AA /* Info.plist */,
-			);
-			path = WatchExtension;
-			sourceTree = "<group>";
-		};
-		1135BCDDBBF8671164DF325C /* Local */ = {
-			isa = PBXGroup;
-			children = (
-				6BE4217C937ACCE1AA39503F /* ScamStore.swift */,
-				91891149D3C3E2A839393FBA /* Models */,
-			);
-			path = Local;
-			sourceTree = "<group>";
-		};
-		1C4BED60801C63D431F13F13 /* SafeRingWatch */ = {
-			isa = PBXGroup;
-			children = (
-				3DDE5863C0F5763A67DE7E36 /* Assets.xcassets */,
-				4BA3C3C59409385A5C42681F /* Info.plist */,
-			);
-			path = SafeRingWatch;
-			sourceTree = "<group>";
-		};
-		1E817CE866A77DB9CD43F38B /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				F76E4E921DB20EDDFBD47599 /* CheckResponse.swift */,
-				18B87816C626AA214546A4CE /* CircleModels.swift */,
-				87B207D9CE203EE8A2536FCF /* DeviceEvent.swift */,
-				C933A7FE9648C89220EFD563 /* PrefixResponse.swift */,
-				B487B81903A3AFD562550782 /* ReportRequest.swift */,
-				AEFB0C2E6C94A600B13EDC31 /* SubmitToCheckModels.swift */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
-		2051EC7C722CA819F3A7A906 /* Data */ = {
-			isa = PBXGroup;
-			children = (
-				1135BCDDBBF8671164DF325C /* Local */,
-				A019566902E0A77157BD0A39 /* Remote */,
-				8C0E357533328D2ED1AC7C32 /* Repository */,
-			);
-			path = Data;
-			sourceTree = "<group>";
-		};
-		36CA250C3FC6A212D34EC7B7 /* Extension */ = {
-			isa = PBXGroup;
-			children = (
-				910D982F5BE723C61211C00E /* CallDirectoryBackgroundSync.swift */,
-				75FDD320576A4CAD59C74DDA /* CallDirectoryManager.swift */,
-				AB0D6AE3DFB3D4261DDF92DF /* LiveCallerIDLookupExtension.swift */,
-				002EEE792B26CDB3E52DC934 /* LiveCallerIDLookupHandler.swift */,
-			);
-			path = Extension;
-			sourceTree = "<group>";
-		};
-		3F2078BF8C434EA50C006D65 /* SafeRing */ = {
-			isa = PBXGroup;
-			children = (
-				6D5ECE6D83BF05DE54334652 /* Assets.xcassets */,
-				93E0833B33BAC50AC3D3E4B3 /* Info.plist */,
-				2DC4EC939FEF8EA750F54F0C /* SafeRing.entitlements */,
-				B723663660A2BB7D4F3E2535 /* App */,
-				2051EC7C722CA819F3A7A906 /* Data */,
-				8944DC1CF0FB1F11816CCD56 /* Domain */,
-				36CA250C3FC6A212D34EC7B7 /* Extension */,
-				B3E27712C11899613553F33A /* Service */,
-				ADE55733B6DA831083284FA5 /* UI */,
-				594BC0E4BF508255752FC6C1 /* Util */,
-				4D1315080C62687C8B2AA67D /* ViewModel */,
-			);
-			path = SafeRing;
-			sourceTree = "<group>";
-		};
-		405D7864B247126DA9E865D7 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				13D04D252A8AB2B66AF8E2FF /* BackgroundTasks.framework */,
-				6F4C2AA1B2F3AF355DF80A81 /* CallKit.framework */,
-				FED82F36AA02F8B30EE651B4 /* Contacts.framework */,
-				F4D118C36F78237E6792CC3C /* ContactsUI.framework */,
-				C5DD6CAE1194F6F833580470 /* CoreML.framework */,
-				FD5A77918762362669775F6C /* MessageUI.framework */,
-				A2B0C3DC04FAFB0D0E21AB22 /* WatchConnectivity.framework */,
-				65837E5EED9E1F39236AF5F6 /* WatchKit.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		46F600540BE8C4554AF9A3B8 /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				E2F028802DB688F9E0E4FE4C /* CallRisk.swift */,
-				0A7F29595F49143B1624BC75 /* SmsRisk.swift */,
-				94D5094CEC1BC39D9F0C088E /* ThreatAction.swift */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
-		47FA119654B7FE186B46F774 /* CallDirectoryHandler */ = {
-			isa = PBXGroup;
-			children = (
-				A7A64236E30282EF7E731CB9 /* CallDirectoryHandler.swift */,
-				9836134D3C290BD07D8DCD1A /* Info.plist */,
-			);
-			path = CallDirectoryHandler;
-			sourceTree = "<group>";
-		};
-		49D0902FA066329D7BC3C4B7 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				E37D3E309772AC5CB45E4C87 /* CallDirectoryHandler.appex */,
-				A5E6F708192A3B4C5D6E7F80 /* MessageFilterExtension.appex */,
-				A9953DFCDDE6FFCD454AAFE5 /* LiveCallerIDLookupHandler.appex */,
-				68BE0983E2D963EA15AE1CC2 /* SafeRing.app */,
-				DA361D86D0669C0003AD060C /* SafeRingUITests.xctest */,
-				84D85DF02F6C5D250045FA17 /* SafeRingWatch.app */,
-				54342C2A22654C12323B90AA /* SafeRingWatchExtension.appex */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		4D1315080C62687C8B2AA67D /* ViewModel */ = {
-			isa = PBXGroup;
-			children = (
-				103165E027E4EF78C718ABE0 /* SubmitToCheckViewModel.swift */,
-				699629417152C10AB8E51E49 /* ThreatActionViewModel.swift */,
-			);
-			path = ViewModel;
-			sourceTree = "<group>";
-		};
-		594BC0E4BF508255752FC6C1 /* Util */ = {
-			isa = PBXGroup;
-			children = (
-				C6ACA22FFA19856C601A9742 /* AppConfig.swift */,
-				7925502D9146BF753DE3DFDB /* EntitlementChecker.swift */,
-				DBD164886DD7391ABBFAC854 /* EntitlementMeteringChecker.swift */,
-				9B68E2E13C12482226006EDD /* HashUtils.swift */,
-				AAE364123E1F4B2273C9DFDB /* HmacHashUtils.swift */,
-				4AD74F8686861E5921FAE4F5 /* KeyServerBridge.swift */,
-				BAAB5D62B1DA193FBCA47C7C /* Logger.swift */,
-				A1B2C3D4E5F60718293A4B5C /* PhoneNumberUtils.swift */,
-				E7515ABECFB1F8FAFDE5C603 /* WeeklySummaryManager.swift */,
-			);
-			path = Util;
-			sourceTree = "<group>";
-		};
-		60804BF49E2CF74262FC7403 /* SafeRingUITests */ = {
-			isa = PBXGroup;
-			children = (
-				6238385F4AA414C2EF87824C /* Info.plist */,
-				A3C743495FD8B374F63873CC /* SafeRingScreenshotCapture.swift */,
-				D8E88DA761C99DDB46F4455D /* SafeRingUITests.swift */,
-			);
-			path = SafeRingUITests;
-			sourceTree = "<group>";
-		};
-		676AC5B3D78FE7ED25ACFEAC /* CallHistory */ = {
-			isa = PBXGroup;
-			children = (
-				FC2BEAC953BCD0671BA9E7E8 /* CallHistoryView.swift */,
-			);
-			path = CallHistory;
-			sourceTree = "<group>";
-		};
-		6B63CE6535C195F54570B289 /* Report */ = {
-			isa = PBXGroup;
-			children = (
-				701EA93FAC0A06B8124C3658 /* ReportView.swift */,
-			);
-			path = Report;
-			sourceTree = "<group>";
-		};
-		6FC142BD5B9ED4B740363CBF /* SubmitToCheck */ = {
-			isa = PBXGroup;
-			children = (
-				A6185BCDE978F4910246CC33 /* AttachmentScanView.swift */,
-				0C823FA63465C521847331D3 /* EmailCheckView.swift */,
-				B766A845541FC6FF46FAC9CC /* TranscriptCheckView.swift */,
-			);
-			path = SubmitToCheck;
-			sourceTree = "<group>";
-		};
-		7A8B68E40F393C82EF048BF0 /* Lessons */ = {
-			isa = PBXGroup;
-			children = (
-				069DC060D853C77C9A99A068 /* LessonsView.swift */,
-			);
-			path = Lessons;
-			sourceTree = "<group>";
-		};
-		86B859E13DE1251564668F6B /* ML */ = {
-			isa = PBXGroup;
-			children = (
-				751105410D1B2015453ABF53 /* NumberClassifier.swift */,
-				51D27132E9C6F2237994006F /* SmsClassifier.swift */,
-			);
-			path = ML;
-			sourceTree = "<group>";
-		};
-		8944DC1CF0FB1F11816CCD56 /* Domain */ = {
-			isa = PBXGroup;
-			children = (
-				86B859E13DE1251564668F6B /* ML */,
-				46F600540BE8C4554AF9A3B8 /* Models */,
-				03B392E7E21A59FCF5301F43 /* UseCases */,
-			);
-			path = Domain;
-			sourceTree = "<group>";
-		};
-		8C0E357533328D2ED1AC7C32 /* Repository */ = {
-			isa = PBXGroup;
-			children = (
-				EEADA5B2963A12FDDFAFE5AB /* ScamRepository.swift */,
-			);
-			path = Repository;
-			sourceTree = "<group>";
-		};
-		8D4CA2F28B145348DC190177 /* Check */ = {
-			isa = PBXGroup;
-			children = (
-				CAEA045B19434D49B0241A45 /* PasteCheckView.swift */,
-			);
-			path = Check;
-			sourceTree = "<group>";
-		};
-		91891149D3C3E2A839393FBA /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				85D7F1635FE560752A371E7B /* CallLog.swift */,
-				E6795B23C1FE7A4F2BF994AB /* ScamNumber.swift */,
-				DD3D60625176BE310D840C5A /* SmsLog.swift */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
-		9A7C7549E93D1BF112883712 /* Settings */ = {
-			isa = PBXGroup;
-			children = (
-				28F2605C30F463FED3D3AF50 /* SettingsView.swift */,
-			);
-			path = Settings;
-			sourceTree = "<group>";
-		};
-		9DEBBBF314FD0CED00BD2994 /* LiveCallerIDLookupHandler */ = {
-			isa = PBXGroup;
-			children = (
-				E66BC2ACC87FEEAFA0306876 /* Info.plist */,
-				68085B75FB699AF6D6928D90 /* LiveCallerIDLookupHandler.entitlements */,
-			);
-			path = LiveCallerIDLookupHandler;
-			sourceTree = "<group>";
-		};
-		A019566902E0A77157BD0A39 /* Remote */ = {
-			isa = PBXGroup;
-			children = (
-				4032D0BA224E753B8334FBD7 /* ApiClient.swift */,
-				1E817CE866A77DB9CD43F38B /* Models */,
-			);
-			path = Remote;
-			sourceTree = "<group>";
-		};
-		A55276934BBA5F664F18BBC0 /* Onboarding */ = {
-			isa = PBXGroup;
-			children = (
-				36F225FD7B28628CBC9DF487 /* OnboardingView.swift */,
-			);
-			path = Onboarding;
-			sourceTree = "<group>";
-		};
-		ADE55733B6DA831083284FA5 /* UI */ = {
-			isa = PBXGroup;
-			children = (
-				C50947A2DD2338A4364BEE91 /* Components */,
-				03063CD6202FBDAF07A9070B /* Screens */,
-				C0C33AAF627196BCDA2B4CFD /* Theme */,
-			);
-			path = UI;
-			sourceTree = "<group>";
-		};
-		B3E27712C11899613553F33A /* Service */ = {
-			isa = PBXGroup;
-			children = (
-				E38014FA756038CF78E65228 /* CallEndObserver.swift */,
-				61F0FE61A3286D022FAB1D7E /* CircleManager.swift */,
-				CBC50011C6B17532B70EA8C7 /* HelpSignaler.swift */,
-				ECF261525785F38D332040EB /* HouseholdStore.swift */,
-				B1E25001F11E5702E5000001 /* FilterRulesStore.swift */,
-				9FDF59CDCF54F20E4FFE931F /* OnDeviceScamChecker.swift */,
-			);
-			path = Service;
-			sourceTree = "<group>";
-		};
-		B723663660A2BB7D4F3E2535 /* App */ = {
-			isa = PBXGroup;
-			children = (
-				0558E8807B3857D9C3EADF01 /* ContentView.swift */,
-				51901E96B1804CED8D308660 /* SafeRingApp.swift */,
-			);
-			path = App;
-			sourceTree = "<group>";
-		};
-		C0C33AAF627196BCDA2B4CFD /* Theme */ = {
-			isa = PBXGroup;
-			children = (
-				AB742A133F05063819591BC7 /* AppTheme.swift */,
-				75AD2172F7D9F5472A5DA419 /* Color.swift */,
-				07D12CAF32077E4E7338073C /* Font.swift */,
-			);
-			path = Theme;
-			sourceTree = "<group>";
-		};
-		C50947A2DD2338A4364BEE91 /* Components */ = {
-			isa = PBXGroup;
-			children = (
-				7B522C650E9F4AB98F024F60 /* BigButton.swift */,
-				4A5E5BD5EC8A271B1EFE7532 /* CallRow.swift */,
-				310B2AE3751483E5ADF5EB3C /* ContactPicker.swift */,
-				60FA8E981439D27ECADED50E /* MessageComposeView.swift */,
-				D31BAC44C6C512A04EFB0250 /* RiskBadge.swift */,
-				54721C35FCBF8D317BEE4D88 /* ScamAlertView.swift */,
-				5682EA573318474A22E0B667 /* ThreatActionView.swift */,
-			);
-			path = Components;
-			sourceTree = "<group>";
-		};
-		F018D2047E2AD6CCCD84AECC = {
-			isa = PBXGroup;
-			children = (
-				47FA119654B7FE186B46F774 /* CallDirectoryHandler */,
-				E92A3B4C5D6E7F8091A2B3C4 /* MessageFilterExtension */,
-				9DEBBBF314FD0CED00BD2994 /* LiveCallerIDLookupHandler */,
-				3F2078BF8C434EA50C006D65 /* SafeRing */,
-				60804BF49E2CF74262FC7403 /* SafeRingUITests */,
-				1C4BED60801C63D431F13F13 /* SafeRingWatch */,
-				042C8311FC2864B3B6B6FB52 /* WatchExtension */,
-				405D7864B247126DA9E865D7 /* Frameworks */,
-				49D0902FA066329D7BC3C4B7 /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		F8A586BD9EFE744FE33C1D28 /* Home */ = {
-			isa = PBXGroup;
-			children = (
-				3B7498932862E164E06C947B /* HomeView.swift */,
-				9F5C54CC2A427EC6E23F9221 /* HomeViewModel.swift */,
-			);
-			path = Home;
-			sourceTree = "<group>";
-		};
-/* End PBXGroup section */
-
-/* Begin PBXNativeTarget section */
-		37AD91AAA310AE23C4DED243 /* SafeRingWatchExtension */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 82574A28B065063892703C24 /* Build configuration list for PBXNativeTarget "SafeRingWatchExtension" */;
-			buildPhases = (
-				806BEBCDB39371009A10DD4A /* Sources */,
-				7E982B572CA1CBE02B095C1E /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = SafeRingWatchExtension;
-			packageProductDependencies = (
-			);
-			productName = SafeRingWatchExtension;
-			productReference = 54342C2A22654C12323B90AA /* SafeRingWatchExtension.appex */;
-			productType = "com.apple.product-type.watchkit2-extension";
-		};
-		B9F9ADBEAE5DBC5F65BE486E /* SafeRingUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 9FD126A5178E0064F9D462EE /* Build configuration list for PBXNativeTarget "SafeRingUITests" */;
-			buildPhases = (
-				9B3C0DD1DBA2E8097D13647C /* Sources */,
-				78BC49422DC995F827ECD2C4 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				37FE2109C94E29D751B7F5A6 /* PBXTargetDependency */,
-			);
-			name = SafeRingUITests;
-			packageProductDependencies = (
-			);
-			productName = SafeRingUITests;
-			productReference = DA361D86D0669C0003AD060C /* SafeRingUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
-		C6D9A0235DFE31143885C210 /* LiveCallerIDLookupHandler */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 2D03AEA19AD6EEF8F0ED6F83 /* Build configuration list for PBXNativeTarget "LiveCallerIDLookupHandler" */;
-			buildPhases = (
-				68F4611F54CDD7246C9B39E3 /* Sources */,
-				DEB9AD39214C4FAEAEAD1777 /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				5FC223856543A7CF2D18AE84 /* PBXTargetDependency */,
-			);
-			name = LiveCallerIDLookupHandler;
-			packageProductDependencies = (
-			);
-			productName = LiveCallerIDLookupHandler;
-			productReference = A9953DFCDDE6FFCD454AAFE5 /* LiveCallerIDLookupHandler.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
-		FA3B4C5D6E7F8091A2B3C4D5 /* MessageFilterExtension */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 3E7F8091A2B3C4D5E6F70819 /* Build configuration list for PBXNativeTarget "MessageFilterExtension" */;
-			buildPhases = (
-				0B4C5D6E7F8091A2B3C4D5E6 /* Sources */,
-				1C5D6E7F8091A2B3C4D5E6F7 /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = MessageFilterExtension;
-			packageProductDependencies = (
-			);
-			productName = MessageFilterExtension;
-			productReference = A5E6F708192A3B4C5D6E7F80 /* MessageFilterExtension.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
-		D08323F1467A1BD3FF557507 /* CallDirectoryHandler */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 64C10E2715D2EE6C8C291A06 /* Build configuration list for PBXNativeTarget "CallDirectoryHandler" */;
-			buildPhases = (
-				826A6D2DCB085B8965F3D59D /* Sources */,
-				CE46B9C72B81B2415F0C167E /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = CallDirectoryHandler;
-			packageProductDependencies = (
-			);
-			productName = CallDirectoryHandler;
-			productReference = E37D3E309772AC5CB45E4C87 /* CallDirectoryHandler.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
-		ECC7DCD38EAEBCBAFCCEA136 /* SafeRingWatch */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = F3162EFB362CA90C099FBADF /* Build configuration list for PBXNativeTarget "SafeRingWatch" */;
-			buildPhases = (
-				DC764BBAEDA91369B410658D /* Sources */,
-				3092C1AFEEBAD6561D5C00A7 /* Resources */,
-				F33D9F601F7DFDBE86567892 /* Embed Foundation Extensions */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				47B6C766BA02052B7A5E7676 /* PBXTargetDependency */,
-			);
-			name = SafeRingWatch;
-			packageProductDependencies = (
-			);
-			productName = SafeRingWatch;
-			productReference = 84D85DF02F6C5D250045FA17 /* SafeRingWatch.app */;
-			productType = "com.apple.product-type.application";
-		};
-		F7EA7D3F91AD5D9545A129C1 /* SafeRing */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 035903E75498032889DB9814 /* Build configuration list for PBXNativeTarget "SafeRing" */;
-			buildPhases = (
-				78DC606A0A237BE6A2227DBB /* Sources */,
-				1A4F9EB503A9E054D14BAA7E /* Resources */,
-				000584A6ECEDDF66E7E599F2 /* Frameworks */,
-			
-				61A2B3C4D5E6F708192A3B4C /* Embed Foundation Extensions */,);
-			buildRules = (
-			);
-			dependencies = (
-			
-				2D6E7F8091A2B3C4D5E6F708 /* PBXTargetDependency */,);
-			name = SafeRing;
-			packageProductDependencies = (
-			);
-			productName = SafeRing;
-			productReference = 68BE0983E2D963EA15AE1CC2 /* SafeRing.app */;
-			productType = "com.apple.product-type.application";
-		};
-/* End PBXNativeTarget section */
-
-/* Begin PBXProject section */
-		E10D3331A2E1A5CB4E374998 /* Project object */ = {
-			isa = PBXProject;
-			attributes = {
-				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1500;
-				TargetAttributes = {
-					37AD91AAA310AE23C4DED243 = {
-						DevelopmentTeam = 53DRV2V873;
-					};
-					B9F9ADBEAE5DBC5F65BE486E = {
-						DevelopmentTeam = 53DRV2V873;
-						TestTargetID = F7EA7D3F91AD5D9545A129C1;
-					};
-					C6D9A0235DFE31143885C210 = {
-						DevelopmentTeam = 53DRV2V873;
-					};
-					D08323F1467A1BD3FF557507 = {
-						DevelopmentTeam = 53DRV2V873;
-					};
-					ECC7DCD38EAEBCBAFCCEA136 = {
-						DevelopmentTeam = 53DRV2V873;
-					};
-					F7EA7D3F91AD5D9545A129C1 = {
-						DevelopmentTeam = 53DRV2V873;
-					};
-				};
-			};
-			buildConfigurationList = C78A1101ABDDD1BC9F8ECC84 /* Build configuration list for PBXProject "SafeRing" */;
-			developmentRegion = en;
-			hasScannedForEncodings = 0;
-			knownRegions = (
-				Base,
-				en,
-			);
-			mainGroup = F018D2047E2AD6CCCD84AECC;
-			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
-			productRefGroup = 49D0902FA066329D7BC3C4B7 /* Products */;
-			projectDirPath = "";
-			projectRoot = "";
-			targets = (
-				D08323F1467A1BD3FF557507 /* CallDirectoryHandler */,
-				FA3B4C5D6E7F8091A2B3C4D5 /* MessageFilterExtension */,
-				C6D9A0235DFE31143885C210 /* LiveCallerIDLookupHandler */,
-				F7EA7D3F91AD5D9545A129C1 /* SafeRing */,
-				B9F9ADBEAE5DBC5F65BE486E /* SafeRingUITests */,
-				ECC7DCD38EAEBCBAFCCEA136 /* SafeRingWatch */,
-				37AD91AAA310AE23C4DED243 /* SafeRingWatchExtension */,
-			);
-		};
-/* End PBXProject section */
-
-/* Begin PBXResourcesBuildPhase section */
-		1A4F9EB503A9E054D14BAA7E /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B2CA795AF62CFDCDFDB62636 /* Assets.xcassets in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		3092C1AFEEBAD6561D5C00A7 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				84DE1513EE8B2639763EAE14 /* Assets.xcassets in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		78BC49422DC995F827ECD2C4 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXResourcesBuildPhase section */
-
-/* Begin PBXSourcesBuildPhase section */
-		0B4C5D6E7F8091A2B3C4D5E6 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B6F708192A3B4C5D6E7F8091 /* MessageFilterHandler.swift in Sources */,
-				C708192A3B4C5D6E7F8091A2 /* FilterRulesStore.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		68F4611F54CDD7246C9B39E3 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		78DC606A0A237BE6A2227DBB /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				8F96BC48C85509F99040B4B2 /* ApiClient.swift in Sources */,
-				A0FB4202060DBAD64CE901BD /* AppConfig.swift in Sources */,
-				686958DD1A44BB7A59A3D535 /* AppTheme.swift in Sources */,
-				D24C5956F2C6FE5876BCC46E /* AttachmentScanView.swift in Sources */,
-				235F7C0743732229D8CECDDF /* BigButton.swift in Sources */,
-				80ABA26C46EEB6DDA03C99E9 /* CallDirectoryBackgroundSync.swift in Sources */,
-				442031F04BA73F18386918B6 /* CallDirectoryManager.swift in Sources */,
-				F4D6D844E21D0FC4B1BC1BD3 /* CallEndObserver.swift in Sources */,
-				12AAC2D0D929F5E8C8D27727 /* CallHistoryView.swift in Sources */,
-				4DA544784EF9EB1006D3A855 /* CallLog.swift in Sources */,
-				8973934C6DE561523D6480D5 /* CallRisk.swift in Sources */,
-				06BC25021327328E383FB70A /* CallRow.swift in Sources */,
-				164D3E55A0E2AADCD6CB0D8C /* CheckCallUseCase.swift in Sources */,
-				CA2C57D04AEF8BAF28B2CE90 /* CheckResponse.swift in Sources */,
-				6A47E413293B7A04B53CCD32 /* CheckSmsUseCase.swift in Sources */,
-				0F8D95BD72AAF9287DF47DC3 /* CircleManager.swift in Sources */,
-				6912928861D70999D5243201 /* CircleModels.swift in Sources */,
-				F20E2C65733F1DD0BDB9BB94 /* Color.swift in Sources */,
-				AA22446F6898B0FB4B8EDFA2 /* ContactPicker.swift in Sources */,
-				75A0CBE8C410C10D8D188582 /* ContentView.swift in Sources */,
-				6DC57F398A6896EBCF32066E /* DeviceEvent.swift in Sources */,
-				BDA1F2BBD9E00560424A2A07 /* EmailCheckView.swift in Sources */,
-				8BB3A421D801C970ECC31B8B /* EntitlementChecker.swift in Sources */,
-				1D6794C77F5106244C723236 /* EntitlementMeteringChecker.swift in Sources */,
-				1C22603B0090696B16A78E7D /* Font.swift in Sources */,
-				CB9ED046DB5E3153E6CFCB4D /* HashUtils.swift in Sources */,
-				6EFDE362E6FC3F6D115FC7FF /* HelpSignaler.swift in Sources */,
-				B1E25001F11E5702E5000002 /* FilterRulesStore.swift in Sources */,
-				C2E3C4A70002DD04EE05FF06 /* FilterEditors.swift in Sources */,
-				C2E3C4A70001DD04EE05FF06 /* ExceptionalCaptureService.swift in Sources */,
-				DC6911A08E89FFBF53F97C5C /* HmacHashUtils.swift in Sources */,
-				B8E59E7C61CFA65DC20C11C5 /* HomeView.swift in Sources */,
-				C145CBC6C3EB3BA3FF2E077E /* HomeViewModel.swift in Sources */,
-				2DE4EECE29BFBDE7755A018E /* HouseholdStore.swift in Sources */,
-				7D6ECB68F9C03629AADED3A1 /* KeyServerBridge.swift in Sources */,
-				3C45D8921AA579266523FEAE /* LessonsView.swift in Sources */,
-				8A66AC695614E64E932661D0 /* LiveCallerIDLookupExtension.swift in Sources */,
-				E36EEB579D67C1F473809F84 /* LiveCallerIDLookupHandler.swift in Sources */,
-				85BD91B0EFC5983F2CEE9B35 /* Logger.swift in Sources */,
-				B2C3D4E5F60718293A4B5C6D /* PhoneNumberUtils.swift in Sources */,
-				5C435838ECF7524E1E194704 /* MessageComposeView.swift in Sources */,
-				1CB906D1821D15616B9C9C06 /* NumberClassifier.swift in Sources */,
-				78465D1EC5F11E6A73A61A0B /* OnDeviceScamChecker.swift in Sources */,
-				933364C08D804AB620E0F544 /* OnboardingView.swift in Sources */,
-				AEDB2D07ACBBB96B0A96D246 /* PasteCheckView.swift in Sources */,
-				ED6979EB39343602F94BA9BC /* PrefixResponse.swift in Sources */,
-				A514BEB698194DB418F6C162 /* ReportRequest.swift in Sources */,
-				82497A85D1B4887E81E99153 /* ReportScamUseCase.swift in Sources */,
-				A9DC1FF7958CCE0E51E1D9A4 /* ReportView.swift in Sources */,
-				39A01311344C238D087459CD /* RiskBadge.swift in Sources */,
-				F4DBB03B4B66DA06EB3D59C7 /* SafeRingApp.swift in Sources */,
-				5431F9FF035B890204DFD33E /* ScamAlertView.swift in Sources */,
-				F349C4E7467940203EBA80FD /* ScamNumber.swift in Sources */,
-				5017F4591F62A43EEA1F7D25 /* ScamRepository.swift in Sources */,
-				03297BA3C422173601B7E868 /* ScamStore.swift in Sources */,
-				38B9EEDB5638D575141BFC38 /* SettingsView.swift in Sources */,
-				90830843EDFA29F29556F8E6 /* SmsClassifier.swift in Sources */,
-				D358A8238B2BCA8FF1440977 /* SmsLog.swift in Sources */,
-				A5E59055ECCA3AF11508E377 /* SmsRisk.swift in Sources */,
-				8727E65A32A5A3B27AF7B359 /* SubmitToCheckModels.swift in Sources */,
-				EBC6B54E3D96A46A7A9BECCB /* SubmitToCheckViewModel.swift in Sources */,
-				4B4739C953CD013BFBACB2E4 /* SyncScamDataUseCase.swift in Sources */,
-				5423407421586270E6365FFF /* ThreatAction.swift in Sources */,
-				31AA8464D6A97841A6B80540 /* ThreatActionView.swift in Sources */,
-				3D2CD417C1E57109AEBB077A /* ThreatActionViewModel.swift in Sources */,
-				EC50E5F05A9CAE647F5C78F2 /* TranscriptCheckView.swift in Sources */,
-				7A735723AC0A5518A20066D6 /* WeeklySummaryManager.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		806BEBCDB39371009A10DD4A /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				D2AC88E15979EEC50D4D0649 /* ContentView.swift in Sources */,
-				9AD0B74F59DB3AAA3FC10897 /* ContentViewModel.swift in Sources */,
-				81F485F6F5B343052BC0A1F2 /* ExtensionDelegate.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		826A6D2DCB085B8965F3D59D /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				E9EB71530BA1BF820638F281 /* CallDirectoryHandler.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		9B3C0DD1DBA2E8097D13647C /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				E8F3FDCE493D97317741E5E3 /* SafeRingScreenshotCapture.swift in Sources */,
-				6E59A59412C8112C2D49CF8F /* SafeRingUITests.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		DC764BBAEDA91369B410658D /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		2D6E7F8091A2B3C4D5E6F708 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = FA3B4C5D6E7F8091A2B3C4D5 /* MessageFilterExtension */;
-		};
-		37FE2109C94E29D751B7F5A6 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = F7EA7D3F91AD5D9545A129C1 /* SafeRing */;
-			targetProxy = EDE02B340AD294D55AFAC80D /* PBXContainerItemProxy */;
-		};
-		47B6C766BA02052B7A5E7676 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 37AD91AAA310AE23C4DED243 /* SafeRingWatchExtension */;
-			targetProxy = 33667FE93DA409968C581BE6 /* PBXContainerItemProxy */;
-		};
-		5FC223856543A7CF2D18AE84 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = F7EA7D3F91AD5D9545A129C1 /* SafeRing */;
-			targetProxy = AF9C88F8DD8288DC6FB6362D /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
-/* Begin XCBuildConfiguration section */
-		4F8091A2B3C4D5E6F708192A /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = MessageFilterExtension/MessageFilterExtension.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 131;
-				DEVELOPMENT_TEAM = 53DRV2V873;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = MessageFilterExtension/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.MessageFilterExtension;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Debug;
-		};
-		5091A2B3C4D5E6F708192A3B /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = MessageFilterExtension/MessageFilterExtension.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 131;
-				DEVELOPMENT_TEAM = 53DRV2V873;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = MessageFilterExtension/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.MessageFilterExtension;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		00B3DBF11C93938C9C6DB614 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				INFOPLIST_FILE = LiveCallerIDLookupHandler/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.LiveCallerIDLookupHandler;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		02394A2AAC7CC3B83021DB97 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				INFOPLIST_FILE = LiveCallerIDLookupHandler/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.LiveCallerIDLookupHandler;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		033310EA2B2E0D22E327FC35 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				INFOPLIST_FILE = SafeRingWatch/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.watchkitapp;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 9.0;
-			};
-			name = Release;
-		};
-		1DB18CEE791DE1FEE136FD53 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				INFOPLIST_FILE = SafeRingWatch/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.watchkitapp;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 9.0;
-			};
-			name = Debug;
-		};
-		2640F317B620B877B44BBEE5 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 131;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 53DRV2V873;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"$(inherited)",
-					"DEBUG=1",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				INFOPLIST_FILE = SafeRing/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
-				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios;
-				PRODUCT_NAME = SafeRing;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.9;
-			};
-			name = Debug;
-		};
-		35D39EF9E4953984EF793C69 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEFINES_MODULE = NO;
-				INFOPLIST_FILE = SafeRingUITests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.uitests;
-				SDKROOT = iphoneos;
-				SWIFT_INSTALL_OBJC_HEADER = NO;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = SafeRing;
-			};
-			name = Debug;
-		};
-		64E543AF5BA502EFE77105B6 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = SafeRing/SafeRing.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				INFOPLIST_FILE = SafeRing/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Debug;
-		};
-		7FC0EF69E8383DF4C8E72555 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEFINES_MODULE = NO;
-				INFOPLIST_FILE = SafeRingUITests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.uitests;
-				SDKROOT = iphoneos;
-				SWIFT_INSTALL_OBJC_HEADER = NO;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = SafeRing;
-			};
-			name = Release;
-		};
-		93B2D9A29ADC862AEA90FF75 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_COMPLICATION_NAME = Complication;
-				INFOPLIST_FILE = WatchExtension/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.watchkitapp.watchkitextension;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 9.0;
-			};
-			name = Release;
-		};
-		B2991C914E8B68C27F501139 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				INFOPLIST_FILE = CallDirectoryHandler/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.CallDirectoryHandler;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		B408176AB9E17F15377C324E /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 131;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 53DRV2V873;
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				INFOPLIST_FILE = SafeRing/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios;
-				PRODUCT_NAME = SafeRing;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.9;
-			};
-			name = Release;
-		};
-		D6E918A594E41AAEA5F4FEB4 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				INFOPLIST_FILE = CallDirectoryHandler/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.CallDirectoryHandler;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		F57A22D4AFF7AA63066F4AAE /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_COMPLICATION_NAME = Complication;
-				INFOPLIST_FILE = WatchExtension/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios.watchkitapp.watchkitextension;
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 9.0;
-			};
-			name = Debug;
-		};
-		FA545FA202366B7BFC73EF4A /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = SafeRing/SafeRing.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				INFOPLIST_FILE = SafeRing/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = online.db1k.safering.ios;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Release;
-		};
-/* End XCBuildConfiguration section */
-
-/* Begin XCConfigurationList section */
-		3E7F8091A2B3C4D5E6F70819 /* Build configuration list for PBXNativeTarget "MessageFilterExtension" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				4F8091A2B3C4D5E6F708192A /* Debug */,
-				5091A2B3C4D5E6F708192A3B /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		035903E75498032889DB9814 /* Build configuration list for PBXNativeTarget "SafeRing" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				64E543AF5BA502EFE77105B6 /* Debug */,
-				FA545FA202366B7BFC73EF4A /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		2D03AEA19AD6EEF8F0ED6F83 /* Build configuration list for PBXNativeTarget "LiveCallerIDLookupHandler" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				00B3DBF11C93938C9C6DB614 /* Debug */,
-				02394A2AAC7CC3B83021DB97 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		64C10E2715D2EE6C8C291A06 /* Build configuration list for PBXNativeTarget "CallDirectoryHandler" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				B2991C914E8B68C27F501139 /* Debug */,
-				D6E918A594E41AAEA5F4FEB4 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		82574A28B065063892703C24 /* Build configuration list for PBXNativeTarget "SafeRingWatchExtension" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				F57A22D4AFF7AA63066F4AAE /* Debug */,
-				93B2D9A29ADC862AEA90FF75 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		9FD126A5178E0064F9D462EE /* Build configuration list for PBXNativeTarget "SafeRingUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				35D39EF9E4953984EF793C69 /* Debug */,
-				7FC0EF69E8383DF4C8E72555 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		C78A1101ABDDD1BC9F8ECC84 /* Build configuration list for PBXProject "SafeRing" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				2640F317B620B877B44BBEE5 /* Debug */,
-				B408176AB9E17F15377C324E /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		F3162EFB362CA90C099FBADF /* Build configuration list for PBXNativeTarget "SafeRingWatch" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				1DB18CEE791DE1FEE136FD53 /* Debug */,
-				033310EA2B2E0D22E327FC35 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-/* End XCConfigurationList section */
-	};
-	rootObject = E10D3331A2E1A5CB4E374998 /* Project object */;
-}
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>archiveVersion</key>
+	<string>1</string>
+	<key>classes</key>
+	<dict/>
+	<key>objectVersion</key>
+	<string>77</string>
+	<key>objects</key>
+	<dict>
+		<key>000584A6ECEDDF66E7E599F2</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>874F8F321A9C9269C10DE27F</string>
+				<string>4740CF1A72AAE3C3D20F6AED</string>
+				<string>9041AA5F95A13D88B9D77849</string>
+				<string>79019E93889562ABDF56AB3C</string>
+				<string>62C49312129C4E8B694060C5</string>
+				<string>50690B815EDB6582B924EC7F</string>
+			</array>
+			<key>isa</key>
+			<string>PBXFrameworksBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>002EEE792B26CDB3E52DC934</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>LiveCallerIDLookupHandler.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>00B3DBF11C93938C9C6DB614</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>INFOPLIST_FILE</key>
+				<string>LiveCallerIDLookupHandler/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>18.0</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+					<string>@executable_path/../../Frameworks</string>
+				</array>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.LiveCallerIDLookupHandler</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1,2</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Debug</string>
+		</dict>
+		<key>02394A2AAC7CC3B83021DB97</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>INFOPLIST_FILE</key>
+				<string>LiveCallerIDLookupHandler/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>18.0</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+					<string>@executable_path/../../Frameworks</string>
+				</array>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.LiveCallerIDLookupHandler</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1,2</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Release</string>
+		</dict>
+		<key>03063CD6202FBDAF07A9070B</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>676AC5B3D78FE7ED25ACFEAC</string>
+				<string>8D4CA2F28B145348DC190177</string>
+				<string>F8A586BD9EFE744FE33C1D28</string>
+				<string>7A8B68E40F393C82EF048BF0</string>
+				<string>A55276934BBA5F664F18BBC0</string>
+				<string>6B63CE6535C195F54570B289</string>
+				<string>9A7C7549E93D1BF112883712</string>
+				<string>6FC142BD5B9ED4B740363CBF</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Screens</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>03297BA3C422173601B7E868</key>
+		<dict>
+			<key>fileRef</key>
+			<string>6BE4217C937ACCE1AA39503F</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>033310EA2B2E0D22E327FC35</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>ASSETCATALOG_COMPILER_APPICON_NAME</key>
+				<string>AppIcon</string>
+				<key>INFOPLIST_FILE</key>
+				<string>SafeRingWatch/Info.plist</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.watchkitapp</string>
+				<key>SDKROOT</key>
+				<string>watchos</string>
+				<key>SKIP_INSTALL</key>
+				<string>YES</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>4</string>
+				<key>WATCHOS_DEPLOYMENT_TARGET</key>
+				<string>9.0</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Release</string>
+		</dict>
+		<key>035903E75498032889DB9814</key>
+		<dict>
+			<key>buildConfigurations</key>
+			<array>
+				<string>64E543AF5BA502EFE77105B6</string>
+				<string>FA545FA202366B7BFC73EF4A</string>
+			</array>
+			<key>defaultConfigurationIsVisible</key>
+			<string>0</string>
+			<key>defaultConfigurationName</key>
+			<string>Debug</string>
+			<key>isa</key>
+			<string>XCConfigurationList</string>
+		</dict>
+		<key>03B392E7E21A59FCF5301F43</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>094F7A0A62EA0B1858379A0C</string>
+				<string>E7A55AB8BF01830E89B380F5</string>
+				<string>EE49811A4BB7DF4EA2DD686A</string>
+				<string>6F688FEA27F807EB76F5F4A5</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>UseCases</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>042C8311FC2864B3B6B6FB52</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>F9F339FEC461F71807EF1713</string>
+				<string>7DB44828848225AFAE3F84DE</string>
+				<string>F85D64777E579B93A5FBD148</string>
+				<string>B505228C26D1EE2A84FFF8AA</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>WatchExtension</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>0558E8807B3857D9C3EADF01</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ContentView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>069DC060D853C77C9A99A068</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>LessonsView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>06BC25021327328E383FB70A</key>
+		<dict>
+			<key>fileRef</key>
+			<string>4A5E5BD5EC8A271B1EFE7532</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>07D12CAF32077E4E7338073C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>Font.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>094F7A0A62EA0B1858379A0C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CheckCallUseCase.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>0A7F29595F49143B1624BC75</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SmsRisk.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>0B4C5D6E7F8091A2B3C4D5E6</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>B6F708192A3B4C5D6E7F8091</string>
+				<string>C708192A3B4C5D6E7F8091A2</string>
+			</array>
+			<key>isa</key>
+			<string>PBXSourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>0C823FA63465C521847331D3</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>EmailCheckView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>0F00FDD5CFE9158A2D26D380</key>
+		<dict>
+			<key>fileRef</key>
+			<string>65837E5EED9E1F39236AF5F6</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>0F8D95BD72AAF9287DF47DC3</key>
+		<dict>
+			<key>fileRef</key>
+			<string>61F0FE61A3286D022FAB1D7E</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>103165E027E4EF78C718ABE0</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SubmitToCheckViewModel.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>1135BCDDBBF8671164DF325C</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>6BE4217C937ACCE1AA39503F</string>
+				<string>91891149D3C3E2A839393FBA</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Local</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>12AAC2D0D929F5E8C8D27727</key>
+		<dict>
+			<key>fileRef</key>
+			<string>FC2BEAC953BCD0671BA9E7E8</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>13D04D252A8AB2B66AF8E2FF</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.framework</string>
+			<key>name</key>
+			<string>BackgroundTasks.framework</string>
+			<key>path</key>
+			<string>System/Library/Frameworks/BackgroundTasks.framework</string>
+			<key>sourceTree</key>
+			<string>SDKROOT</string>
+		</dict>
+		<key>164D3E55A0E2AADCD6CB0D8C</key>
+		<dict>
+			<key>fileRef</key>
+			<string>094F7A0A62EA0B1858379A0C</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>18B87816C626AA214546A4CE</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CircleModels.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>1A4F9EB503A9E054D14BAA7E</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>B2CA795AF62CFDCDFDB62636</string>
+			</array>
+			<key>isa</key>
+			<string>PBXResourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>1C22603B0090696B16A78E7D</key>
+		<dict>
+			<key>fileRef</key>
+			<string>07D12CAF32077E4E7338073C</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>1C4BED60801C63D431F13F13</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>3DDE5863C0F5763A67DE7E36</string>
+				<string>4BA3C3C59409385A5C42681F</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>SafeRingWatch</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>1C5D6E7F8091A2B3C4D5E6F7</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>72B3C4D5E6F708192A3B4C5D</string>
+			</array>
+			<key>isa</key>
+			<string>PBXFrameworksBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>1CB906D1821D15616B9C9C06</key>
+		<dict>
+			<key>fileRef</key>
+			<string>751105410D1B2015453ABF53</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>1D6794C77F5106244C723236</key>
+		<dict>
+			<key>fileRef</key>
+			<string>DBD164886DD7391ABBFAC854</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>1DB18CEE791DE1FEE136FD53</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>ASSETCATALOG_COMPILER_APPICON_NAME</key>
+				<string>AppIcon</string>
+				<key>INFOPLIST_FILE</key>
+				<string>SafeRingWatch/Info.plist</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.watchkitapp</string>
+				<key>SDKROOT</key>
+				<string>watchos</string>
+				<key>SKIP_INSTALL</key>
+				<string>YES</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>4</string>
+				<key>WATCHOS_DEPLOYMENT_TARGET</key>
+				<string>9.0</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Debug</string>
+		</dict>
+		<key>1E817CE866A77DB9CD43F38B</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>F76E4E921DB20EDDFBD47599</string>
+				<string>18B87816C626AA214546A4CE</string>
+				<string>87B207D9CE203EE8A2536FCF</string>
+				<string>C933A7FE9648C89220EFD563</string>
+				<string>B487B81903A3AFD562550782</string>
+				<string>AEFB0C2E6C94A600B13EDC31</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Models</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>2051EC7C722CA819F3A7A906</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>1135BCDDBBF8671164DF325C</string>
+				<string>A019566902E0A77157BD0A39</string>
+				<string>8C0E357533328D2ED1AC7C32</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Data</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>235F7C0743732229D8CECDDF</key>
+		<dict>
+			<key>fileRef</key>
+			<string>7B522C650E9F4AB98F024F60</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>2640F317B620B877B44BBEE5</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>ALWAYS_SEARCH_USER_PATHS</key>
+				<string>NO</string>
+				<key>CLANG_ANALYZER_NONNULL</key>
+				<string>YES</string>
+				<key>CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION</key>
+				<string>YES_AGGRESSIVE</string>
+				<key>CLANG_CXX_LANGUAGE_STANDARD</key>
+				<string>gnu++14</string>
+				<key>CLANG_CXX_LIBRARY</key>
+				<string>libc++</string>
+				<key>CLANG_ENABLE_MODULES</key>
+				<string>YES</string>
+				<key>CLANG_ENABLE_OBJC_ARC</key>
+				<string>YES</string>
+				<key>CLANG_ENABLE_OBJC_WEAK</key>
+				<string>YES</string>
+				<key>CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING</key>
+				<string>YES</string>
+				<key>CLANG_WARN_BOOL_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_COMMA</key>
+				<string>YES</string>
+				<key>CLANG_WARN_CONSTANT_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS</key>
+				<string>YES</string>
+				<key>CLANG_WARN_DIRECT_OBJC_ISA_USAGE</key>
+				<string>YES_ERROR</string>
+				<key>CLANG_WARN_DOCUMENTATION_COMMENTS</key>
+				<string>YES</string>
+				<key>CLANG_WARN_EMPTY_BODY</key>
+				<string>YES</string>
+				<key>CLANG_WARN_ENUM_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_INFINITE_RECURSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_INT_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_NON_LITERAL_NULL_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF</key>
+				<string>YES</string>
+				<key>CLANG_WARN_OBJC_LITERAL_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_OBJC_ROOT_CLASS</key>
+				<string>YES_ERROR</string>
+				<key>CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER</key>
+				<string>YES</string>
+				<key>CLANG_WARN_RANGE_LOOP_ANALYSIS</key>
+				<string>YES</string>
+				<key>CLANG_WARN_STRICT_PROTOTYPES</key>
+				<string>YES</string>
+				<key>CLANG_WARN_SUSPICIOUS_MOVE</key>
+				<string>YES</string>
+				<key>CLANG_WARN_UNGUARDED_AVAILABILITY</key>
+				<string>YES_AGGRESSIVE</string>
+				<key>CLANG_WARN_UNREACHABLE_CODE</key>
+				<string>YES</string>
+				<key>CLANG_WARN__DUPLICATE_METHOD_MATCH</key>
+				<string>YES</string>
+				<key>COPY_PHASE_STRIP</key>
+				<string>NO</string>
+				<key>CURRENT_PROJECT_VERSION</key>
+				<string>131</string>
+				<key>DEBUG_INFORMATION_FORMAT</key>
+				<string>dwarf</string>
+				<key>DEVELOPMENT_TEAM</key>
+				<string>53DRV2V873</string>
+				<key>ENABLE_STRICT_OBJC_MSGSEND</key>
+				<string>YES</string>
+				<key>ENABLE_TESTABILITY</key>
+				<string>YES</string>
+				<key>GCC_C_LANGUAGE_STANDARD</key>
+				<string>gnu11</string>
+				<key>GCC_DYNAMIC_NO_PIC</key>
+				<string>NO</string>
+				<key>GCC_NO_COMMON_BLOCKS</key>
+				<string>YES</string>
+				<key>GCC_OPTIMIZATION_LEVEL</key>
+				<string>0</string>
+				<key>GCC_PREPROCESSOR_DEFINITIONS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>DEBUG=1</string>
+				</array>
+				<key>GCC_WARN_64_TO_32_BIT_CONVERSION</key>
+				<string>YES</string>
+				<key>GCC_WARN_ABOUT_RETURN_TYPE</key>
+				<string>YES_ERROR</string>
+				<key>GCC_WARN_UNDECLARED_SELECTOR</key>
+				<string>YES</string>
+				<key>GCC_WARN_UNINITIALIZED_AUTOS</key>
+				<string>YES_AGGRESSIVE</string>
+				<key>GCC_WARN_UNUSED_FUNCTION</key>
+				<string>YES</string>
+				<key>GCC_WARN_UNUSED_VARIABLE</key>
+				<string>YES</string>
+				<key>INFOPLIST_FILE</key>
+				<string>SafeRing/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>MARKETING_VERSION</key>
+				<string>1.0.0</string>
+				<key>MTL_ENABLE_DEBUG_INFO</key>
+				<string>INCLUDE_SOURCE</string>
+				<key>MTL_FAST_MATH</key>
+				<string>YES</string>
+				<key>ONLY_ACTIVE_ARCH</key>
+				<string>YES</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios</string>
+				<key>PRODUCT_NAME</key>
+				<string>SafeRing</string>
+				<key>SWIFT_ACTIVE_COMPILATION_CONDITIONS</key>
+				<string>DEBUG</string>
+				<key>SWIFT_OPTIMIZATION_LEVEL</key>
+				<string>-Onone</string>
+				<key>SWIFT_VERSION</key>
+				<string>5.9</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Debug</string>
+		</dict>
+		<key>28F2605C30F463FED3D3AF50</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SettingsView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>2D03AEA19AD6EEF8F0ED6F83</key>
+		<dict>
+			<key>buildConfigurations</key>
+			<array>
+				<string>00B3DBF11C93938C9C6DB614</string>
+				<string>02394A2AAC7CC3B83021DB97</string>
+			</array>
+			<key>defaultConfigurationIsVisible</key>
+			<string>0</string>
+			<key>defaultConfigurationName</key>
+			<string>Debug</string>
+			<key>isa</key>
+			<string>XCConfigurationList</string>
+		</dict>
+		<key>2D6E7F8091A2B3C4D5E6F708</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXTargetDependency</string>
+			<key>target</key>
+			<string>FA3B4C5D6E7F8091A2B3C4D5</string>
+		</dict>
+		<key>2DC4EC939FEF8EA750F54F0C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>text.plist.entitlements</string>
+			<key>path</key>
+			<string>SafeRing.entitlements</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>2DE4EECE29BFBDE7755A018E</key>
+		<dict>
+			<key>fileRef</key>
+			<string>ECF261525785F38D332040EB</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>3092C1AFEEBAD6561D5C00A7</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>84DE1513EE8B2639763EAE14</string>
+			</array>
+			<key>isa</key>
+			<string>PBXResourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>310B2AE3751483E5ADF5EB3C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ContactPicker.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>31AA8464D6A97841A6B80540</key>
+		<dict>
+			<key>fileRef</key>
+			<string>5682EA573318474A22E0B667</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>33667FE93DA409968C581BE6</key>
+		<dict>
+			<key>containerPortal</key>
+			<string>E10D3331A2E1A5CB4E374998</string>
+			<key>isa</key>
+			<string>PBXContainerItemProxy</string>
+			<key>proxyType</key>
+			<string>1</string>
+			<key>remoteGlobalIDString</key>
+			<string>37AD91AAA310AE23C4DED243</string>
+			<key>remoteInfo</key>
+			<string>SafeRingWatchExtension</string>
+		</dict>
+		<key>35D39EF9E4953984EF793C69</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>BUILD_LIBRARY_FOR_DISTRIBUTION</key>
+				<string>NO</string>
+				<key>BUNDLE_LOADER</key>
+				<string>$(TEST_HOST)</string>
+				<key>DEFINES_MODULE</key>
+				<string>NO</string>
+				<key>INFOPLIST_FILE</key>
+				<string>SafeRingUITests/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+					<string>@loader_path/Frameworks</string>
+				</array>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.uitests</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>SWIFT_INSTALL_OBJC_HEADER</key>
+				<string>NO</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1,2</string>
+				<key>TEST_TARGET_NAME</key>
+				<string>SafeRing</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Debug</string>
+		</dict>
+		<key>36CA250C3FC6A212D34EC7B7</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>910D982F5BE723C61211C00E</string>
+				<string>75FDD320576A4CAD59C74DDA</string>
+				<string>AB0D6AE3DFB3D4261DDF92DF</string>
+				<string>002EEE792B26CDB3E52DC934</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Extension</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>36F225FD7B28628CBC9DF487</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>OnboardingView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>37AD91AAA310AE23C4DED243</key>
+		<dict>
+			<key>buildConfigurationList</key>
+			<string>82574A28B065063892703C24</string>
+			<key>buildPhases</key>
+			<array>
+				<string>806BEBCDB39371009A10DD4A</string>
+				<string>7E982B572CA1CBE02B095C1E</string>
+			</array>
+			<key>buildRules</key>
+			<array/>
+			<key>dependencies</key>
+			<array/>
+			<key>isa</key>
+			<string>PBXNativeTarget</string>
+			<key>name</key>
+			<string>SafeRingWatchExtension</string>
+			<key>packageProductDependencies</key>
+			<array/>
+			<key>productName</key>
+			<string>SafeRingWatchExtension</string>
+			<key>productReference</key>
+			<string>54342C2A22654C12323B90AA</string>
+			<key>productType</key>
+			<string>com.apple.product-type.watchkit2-extension</string>
+		</dict>
+		<key>37FE2109C94E29D751B7F5A6</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXTargetDependency</string>
+			<key>target</key>
+			<string>F7EA7D3F91AD5D9545A129C1</string>
+			<key>targetProxy</key>
+			<string>EDE02B340AD294D55AFAC80D</string>
+		</dict>
+		<key>38B9EEDB5638D575141BFC38</key>
+		<dict>
+			<key>fileRef</key>
+			<string>28F2605C30F463FED3D3AF50</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>39A01311344C238D087459CD</key>
+		<dict>
+			<key>fileRef</key>
+			<string>D31BAC44C6C512A04EFB0250</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>3B7498932862E164E06C947B</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>HomeView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>3C45D8921AA579266523FEAE</key>
+		<dict>
+			<key>fileRef</key>
+			<string>069DC060D853C77C9A99A068</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>3D2CD417C1E57109AEBB077A</key>
+		<dict>
+			<key>fileRef</key>
+			<string>699629417152C10AB8E51E49</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>3DDE5863C0F5763A67DE7E36</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>folder.assetcatalog</string>
+			<key>path</key>
+			<string>Assets.xcassets</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>3E7F8091A2B3C4D5E6F70819</key>
+		<dict>
+			<key>buildConfigurations</key>
+			<array>
+				<string>4F8091A2B3C4D5E6F708192A</string>
+				<string>5091A2B3C4D5E6F708192A3B</string>
+			</array>
+			<key>defaultConfigurationIsVisible</key>
+			<string>0</string>
+			<key>defaultConfigurationName</key>
+			<string>Release</string>
+			<key>isa</key>
+			<string>XCConfigurationList</string>
+		</dict>
+		<key>3F2078BF8C434EA50C006D65</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>6D5ECE6D83BF05DE54334652</string>
+				<string>93E0833B33BAC50AC3D3E4B3</string>
+				<string>2DC4EC939FEF8EA750F54F0C</string>
+				<string>B723663660A2BB7D4F3E2535</string>
+				<string>2051EC7C722CA819F3A7A906</string>
+				<string>8944DC1CF0FB1F11816CCD56</string>
+				<string>36CA250C3FC6A212D34EC7B7</string>
+				<string>B3E27712C11899613553F33A</string>
+				<string>ADE55733B6DA831083284FA5</string>
+				<string>594BC0E4BF508255752FC6C1</string>
+				<string>4D1315080C62687C8B2AA67D</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>SafeRing</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>4032D0BA224E753B8334FBD7</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ApiClient.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>405D7864B247126DA9E865D7</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>13D04D252A8AB2B66AF8E2FF</string>
+				<string>6F4C2AA1B2F3AF355DF80A81</string>
+				<string>FED82F36AA02F8B30EE651B4</string>
+				<string>F4D118C36F78237E6792CC3C</string>
+				<string>C5DD6CAE1194F6F833580470</string>
+				<string>FD5A77918762362669775F6C</string>
+				<string>A2B0C3DC04FAFB0D0E21AB22</string>
+				<string>65837E5EED9E1F39236AF5F6</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>name</key>
+			<string>Frameworks</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>442031F04BA73F18386918B6</key>
+		<dict>
+			<key>fileRef</key>
+			<string>75FDD320576A4CAD59C74DDA</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>46F600540BE8C4554AF9A3B8</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>E2F028802DB688F9E0E4FE4C</string>
+				<string>0A7F29595F49143B1624BC75</string>
+				<string>94D5094CEC1BC39D9F0C088E</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Models</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>4740CF1A72AAE3C3D20F6AED</key>
+		<dict>
+			<key>fileRef</key>
+			<string>C5DD6CAE1194F6F833580470</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>47B6C766BA02052B7A5E7676</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXTargetDependency</string>
+			<key>target</key>
+			<string>37AD91AAA310AE23C4DED243</string>
+			<key>targetProxy</key>
+			<string>33667FE93DA409968C581BE6</string>
+		</dict>
+		<key>47FA119654B7FE186B46F774</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>A7A64236E30282EF7E731CB9</string>
+				<string>9836134D3C290BD07D8DCD1A</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>CallDirectoryHandler</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>49D0902FA066329D7BC3C4B7</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>E37D3E309772AC5CB45E4C87</string>
+				<string>A5E6F708192A3B4C5D6E7F80</string>
+				<string>A9953DFCDDE6FFCD454AAFE5</string>
+				<string>68BE0983E2D963EA15AE1CC2</string>
+				<string>DA361D86D0669C0003AD060C</string>
+				<string>84D85DF02F6C5D250045FA17</string>
+				<string>54342C2A22654C12323B90AA</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>name</key>
+			<string>Products</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>4A5E5BD5EC8A271B1EFE7532</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CallRow.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>4AD74F8686861E5921FAE4F5</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>KeyServerBridge.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>4B4739C953CD013BFBACB2E4</key>
+		<dict>
+			<key>fileRef</key>
+			<string>6F688FEA27F807EB76F5F4A5</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>4BA3C3C59409385A5C42681F</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>text.plist</string>
+			<key>path</key>
+			<string>Info.plist</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>4D1315080C62687C8B2AA67D</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>103165E027E4EF78C718ABE0</string>
+				<string>699629417152C10AB8E51E49</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>ViewModel</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>4DA544784EF9EB1006D3A855</key>
+		<dict>
+			<key>fileRef</key>
+			<string>85D7F1635FE560752A371E7B</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>4F8091A2B3C4D5E6F708192A</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>CODE_SIGN_ENTITLEMENTS</key>
+				<string>MessageFilterExtension/MessageFilterExtension.entitlements</string>
+				<key>CODE_SIGN_STYLE</key>
+				<string>Automatic</string>
+				<key>CURRENT_PROJECT_VERSION</key>
+				<string>131</string>
+				<key>DEVELOPMENT_TEAM</key>
+				<string>53DRV2V873</string>
+				<key>GENERATE_INFOPLIST_FILE</key>
+				<string>NO</string>
+				<key>INFOPLIST_FILE</key>
+				<string>MessageFilterExtension/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+					<string>@executable_path/../../Frameworks</string>
+				</array>
+				<key>MARKETING_VERSION</key>
+				<string>1.0.0</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.MessageFilterExtension</string>
+				<key>PRODUCT_NAME</key>
+				<string>$(TARGET_NAME)</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>SKIP_INSTALL</key>
+				<string>YES</string>
+				<key>SWIFT_VERSION</key>
+				<string>5.0</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Debug</string>
+		</dict>
+		<key>5017F4591F62A43EEA1F7D25</key>
+		<dict>
+			<key>fileRef</key>
+			<string>EEADA5B2963A12FDDFAFE5AB</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>50690B815EDB6582B924EC7F</key>
+		<dict>
+			<key>fileRef</key>
+			<string>FED82F36AA02F8B30EE651B4</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>5091A2B3C4D5E6F708192A3B</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>CODE_SIGN_ENTITLEMENTS</key>
+				<string>MessageFilterExtension/MessageFilterExtension.entitlements</string>
+				<key>CODE_SIGN_STYLE</key>
+				<string>Automatic</string>
+				<key>CURRENT_PROJECT_VERSION</key>
+				<string>131</string>
+				<key>DEVELOPMENT_TEAM</key>
+				<string>53DRV2V873</string>
+				<key>GENERATE_INFOPLIST_FILE</key>
+				<string>NO</string>
+				<key>INFOPLIST_FILE</key>
+				<string>MessageFilterExtension/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+					<string>@executable_path/../../Frameworks</string>
+				</array>
+				<key>MARKETING_VERSION</key>
+				<string>1.0.0</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.MessageFilterExtension</string>
+				<key>PRODUCT_NAME</key>
+				<string>$(TARGET_NAME)</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>SKIP_INSTALL</key>
+				<string>YES</string>
+				<key>SWIFT_VERSION</key>
+				<string>5.0</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1</string>
+				<key>VALIDATE_PRODUCT</key>
+				<string>YES</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Release</string>
+		</dict>
+		<key>51901E96B1804CED8D308660</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SafeRingApp.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>51D27132E9C6F2237994006F</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SmsClassifier.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>5423407421586270E6365FFF</key>
+		<dict>
+			<key>fileRef</key>
+			<string>94D5094CEC1BC39D9F0C088E</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>5431F9FF035B890204DFD33E</key>
+		<dict>
+			<key>fileRef</key>
+			<string>54721C35FCBF8D317BEE4D88</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>54342C2A22654C12323B90AA</key>
+		<dict>
+			<key>explicitFileType</key>
+			<string>wrapper.app-extension</string>
+			<key>includeInIndex</key>
+			<string>0</string>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>path</key>
+			<string>SafeRingWatchExtension.appex</string>
+			<key>sourceTree</key>
+			<string>BUILT_PRODUCTS_DIR</string>
+		</dict>
+		<key>54721C35FCBF8D317BEE4D88</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ScamAlertView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>5682EA573318474A22E0B667</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ThreatActionView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>594BC0E4BF508255752FC6C1</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>C6ACA22FFA19856C601A9742</string>
+				<string>7925502D9146BF753DE3DFDB</string>
+				<string>DBD164886DD7391ABBFAC854</string>
+				<string>9B68E2E13C12482226006EDD</string>
+				<string>AAE364123E1F4B2273C9DFDB</string>
+				<string>4AD74F8686861E5921FAE4F5</string>
+				<string>BAAB5D62B1DA193FBCA47C7C</string>
+				<string>A1B2C3D4E5F60718293A4B5C</string>
+				<string>E7515ABECFB1F8FAFDE5C603</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Util</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>5C435838ECF7524E1E194704</key>
+		<dict>
+			<key>fileRef</key>
+			<string>60FA8E981439D27ECADED50E</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>5FC223856543A7CF2D18AE84</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXTargetDependency</string>
+			<key>target</key>
+			<string>F7EA7D3F91AD5D9545A129C1</string>
+			<key>targetProxy</key>
+			<string>AF9C88F8DD8288DC6FB6362D</string>
+		</dict>
+		<key>60804BF49E2CF74262FC7403</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>6238385F4AA414C2EF87824C</string>
+				<string>A3C743495FD8B374F63873CC</string>
+				<string>D8E88DA761C99DDB46F4455D</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>SafeRingUITests</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>60FA8E981439D27ECADED50E</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>MessageComposeView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>61A2B3C4D5E6F708192A3B4C</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>dstPath</key>
+			<string></string>
+			<key>dstSubfolderSpec</key>
+			<string>13</string>
+			<key>files</key>
+			<array>
+				<string>D8192A3B4C5D6E7F8091A2B3</string>
+			</array>
+			<key>isa</key>
+			<string>PBXCopyFilesBuildPhase</string>
+			<key>name</key>
+			<string>Embed Foundation Extensions</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>61F0FE61A3286D022FAB1D7E</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CircleManager.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>6238385F4AA414C2EF87824C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>text.plist</string>
+			<key>path</key>
+			<string>Info.plist</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>62C49312129C4E8B694060C5</key>
+		<dict>
+			<key>fileRef</key>
+			<string>F4D118C36F78237E6792CC3C</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>64C10E2715D2EE6C8C291A06</key>
+		<dict>
+			<key>buildConfigurations</key>
+			<array>
+				<string>B2991C914E8B68C27F501139</string>
+				<string>D6E918A594E41AAEA5F4FEB4</string>
+			</array>
+			<key>defaultConfigurationIsVisible</key>
+			<string>0</string>
+			<key>defaultConfigurationName</key>
+			<string>Debug</string>
+			<key>isa</key>
+			<string>XCConfigurationList</string>
+		</dict>
+		<key>64E543AF5BA502EFE77105B6</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>ASSETCATALOG_COMPILER_APPICON_NAME</key>
+				<string>AppIcon</string>
+				<key>ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS</key>
+				<string>NO</string>
+				<key>ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME</key>
+				<string>AccentColor</string>
+				<key>CODE_SIGN_ENTITLEMENTS</key>
+				<string>SafeRing/SafeRing.entitlements</string>
+				<key>CODE_SIGN_IDENTITY</key>
+				<string>iPhone Developer</string>
+				<key>ENABLE_USER_SCRIPT_SANDBOXING</key>
+				<string>NO</string>
+				<key>INFOPLIST_FILE</key>
+				<string>SafeRing/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+				</array>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Debug</string>
+		</dict>
+		<key>65837E5EED9E1F39236AF5F6</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.framework</string>
+			<key>name</key>
+			<string>WatchKit.framework</string>
+			<key>path</key>
+			<string>System/Library/Frameworks/WatchKit.framework</string>
+			<key>sourceTree</key>
+			<string>SDKROOT</string>
+		</dict>
+		<key>676AC5B3D78FE7ED25ACFEAC</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>FC2BEAC953BCD0671BA9E7E8</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>CallHistory</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>68085B75FB699AF6D6928D90</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>text.plist.entitlements</string>
+			<key>path</key>
+			<string>LiveCallerIDLookupHandler.entitlements</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>686958DD1A44BB7A59A3D535</key>
+		<dict>
+			<key>fileRef</key>
+			<string>AB742A133F05063819591BC7</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>68BE0983E2D963EA15AE1CC2</key>
+		<dict>
+			<key>includeInIndex</key>
+			<string>0</string>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.application</string>
+			<key>path</key>
+			<string>SafeRing.app</string>
+			<key>sourceTree</key>
+			<string>BUILT_PRODUCTS_DIR</string>
+		</dict>
+		<key>68F4611F54CDD7246C9B39E3</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array/>
+			<key>isa</key>
+			<string>PBXSourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>6912928861D70999D5243201</key>
+		<dict>
+			<key>fileRef</key>
+			<string>18B87816C626AA214546A4CE</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>699629417152C10AB8E51E49</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ThreatActionViewModel.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>6A47E413293B7A04B53CCD32</key>
+		<dict>
+			<key>fileRef</key>
+			<string>E7A55AB8BF01830E89B380F5</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>6B63CE6535C195F54570B289</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>701EA93FAC0A06B8124C3658</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Report</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>6BE4217C937ACCE1AA39503F</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ScamStore.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>6D5ECE6D83BF05DE54334652</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>folder.assetcatalog</string>
+			<key>path</key>
+			<string>Assets.xcassets</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>6DC57F398A6896EBCF32066E</key>
+		<dict>
+			<key>fileRef</key>
+			<string>87B207D9CE203EE8A2536FCF</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>6E59A59412C8112C2D49CF8F</key>
+		<dict>
+			<key>fileRef</key>
+			<string>D8E88DA761C99DDB46F4455D</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>6EFDE362E6FC3F6D115FC7FF</key>
+		<dict>
+			<key>fileRef</key>
+			<string>CBC50011C6B17532B70EA8C7</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>6F4C2AA1B2F3AF355DF80A81</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.framework</string>
+			<key>name</key>
+			<string>CallKit.framework</string>
+			<key>path</key>
+			<string>System/Library/Frameworks/CallKit.framework</string>
+			<key>sourceTree</key>
+			<string>SDKROOT</string>
+		</dict>
+		<key>6F688FEA27F807EB76F5F4A5</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SyncScamDataUseCase.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>6FC142BD5B9ED4B740363CBF</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>A6185BCDE978F4910246CC33</string>
+				<string>0C823FA63465C521847331D3</string>
+				<string>B766A845541FC6FF46FAC9CC</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>SubmitToCheck</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>701EA93FAC0A06B8124C3658</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ReportView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>72B3C4D5E6F708192A3B4C5D</key>
+		<dict>
+			<key>fileRef</key>
+			<string>83C4D5E6F708192A3B4C5D6E</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>744EC6A807DBB2E6A17E3587</key>
+		<dict>
+			<key>fileRef</key>
+			<string>13D04D252A8AB2B66AF8E2FF</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>751105410D1B2015453ABF53</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>NumberClassifier.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>75A0CBE8C410C10D8D188582</key>
+		<dict>
+			<key>fileRef</key>
+			<string>0558E8807B3857D9C3EADF01</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>75AD2172F7D9F5472A5DA419</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>Color.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>75FDD320576A4CAD59C74DDA</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CallDirectoryManager.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>78465D1EC5F11E6A73A61A0B</key>
+		<dict>
+			<key>fileRef</key>
+			<string>9FDF59CDCF54F20E4FFE931F</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>78BC49422DC995F827ECD2C4</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array/>
+			<key>isa</key>
+			<string>PBXResourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>78DC606A0A237BE6A2227DBB</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>8F96BC48C85509F99040B4B2</string>
+				<string>A0FB4202060DBAD64CE901BD</string>
+				<string>686958DD1A44BB7A59A3D535</string>
+				<string>D24C5956F2C6FE5876BCC46E</string>
+				<string>235F7C0743732229D8CECDDF</string>
+				<string>80ABA26C46EEB6DDA03C99E9</string>
+				<string>442031F04BA73F18386918B6</string>
+				<string>F4D6D844E21D0FC4B1BC1BD3</string>
+				<string>12AAC2D0D929F5E8C8D27727</string>
+				<string>4DA544784EF9EB1006D3A855</string>
+				<string>8973934C6DE561523D6480D5</string>
+				<string>06BC25021327328E383FB70A</string>
+				<string>164D3E55A0E2AADCD6CB0D8C</string>
+				<string>CA2C57D04AEF8BAF28B2CE90</string>
+				<string>6A47E413293B7A04B53CCD32</string>
+				<string>0F8D95BD72AAF9287DF47DC3</string>
+				<string>6912928861D70999D5243201</string>
+				<string>F20E2C65733F1DD0BDB9BB94</string>
+				<string>AA22446F6898B0FB4B8EDFA2</string>
+				<string>75A0CBE8C410C10D8D188582</string>
+				<string>6DC57F398A6896EBCF32066E</string>
+				<string>BDA1F2BBD9E00560424A2A07</string>
+				<string>8BB3A421D801C970ECC31B8B</string>
+				<string>1D6794C77F5106244C723236</string>
+				<string>1C22603B0090696B16A78E7D</string>
+				<string>CB9ED046DB5E3153E6CFCB4D</string>
+				<string>6EFDE362E6FC3F6D115FC7FF</string>
+				<string>B1E25001F11E5702E5000002</string>
+				<string>C2E3C4A70002DD04EE05FF06</string>
+				<string>C2E3C4A70001DD04EE05FF06</string>
+				<string>DC6911A08E89FFBF53F97C5C</string>
+				<string>B8E59E7C61CFA65DC20C11C5</string>
+				<string>C145CBC6C3EB3BA3FF2E077E</string>
+				<string>2DE4EECE29BFBDE7755A018E</string>
+				<string>7D6ECB68F9C03629AADED3A1</string>
+				<string>3C45D8921AA579266523FEAE</string>
+				<string>8A66AC695614E64E932661D0</string>
+				<string>E36EEB579D67C1F473809F84</string>
+				<string>85BD91B0EFC5983F2CEE9B35</string>
+				<string>B2C3D4E5F60718293A4B5C6D</string>
+				<string>5C435838ECF7524E1E194704</string>
+				<string>1CB906D1821D15616B9C9C06</string>
+				<string>78465D1EC5F11E6A73A61A0B</string>
+				<string>933364C08D804AB620E0F544</string>
+				<string>AEDB2D07ACBBB96B0A96D246</string>
+				<string>ED6979EB39343602F94BA9BC</string>
+				<string>A514BEB698194DB418F6C162</string>
+				<string>82497A85D1B4887E81E99153</string>
+				<string>A9DC1FF7958CCE0E51E1D9A4</string>
+				<string>39A01311344C238D087459CD</string>
+				<string>F4DBB03B4B66DA06EB3D59C7</string>
+				<string>5431F9FF035B890204DFD33E</string>
+				<string>F349C4E7467940203EBA80FD</string>
+				<string>5017F4591F62A43EEA1F7D25</string>
+				<string>03297BA3C422173601B7E868</string>
+				<string>38B9EEDB5638D575141BFC38</string>
+				<string>90830843EDFA29F29556F8E6</string>
+				<string>D358A8238B2BCA8FF1440977</string>
+				<string>A5E59055ECCA3AF11508E377</string>
+				<string>8727E65A32A5A3B27AF7B359</string>
+				<string>EBC6B54E3D96A46A7A9BECCB</string>
+				<string>4B4739C953CD013BFBACB2E4</string>
+				<string>5423407421586270E6365FFF</string>
+				<string>31AA8464D6A97841A6B80540</string>
+				<string>3D2CD417C1E57109AEBB077A</string>
+				<string>EC50E5F05A9CAE647F5C78F2</string>
+				<string>7A735723AC0A5518A20066D6</string>
+			</array>
+			<key>isa</key>
+			<string>PBXSourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>79019E93889562ABDF56AB3C</key>
+		<dict>
+			<key>fileRef</key>
+			<string>FD5A77918762362669775F6C</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>7925502D9146BF753DE3DFDB</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>EntitlementChecker.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>7A735723AC0A5518A20066D6</key>
+		<dict>
+			<key>fileRef</key>
+			<string>E7515ABECFB1F8FAFDE5C603</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>7A8B68E40F393C82EF048BF0</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>069DC060D853C77C9A99A068</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Lessons</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>7B522C650E9F4AB98F024F60</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>BigButton.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>7D6ECB68F9C03629AADED3A1</key>
+		<dict>
+			<key>fileRef</key>
+			<string>4AD74F8686861E5921FAE4F5</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>7DB44828848225AFAE3F84DE</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ContentViewModel.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>7E982B572CA1CBE02B095C1E</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>0F00FDD5CFE9158A2D26D380</string>
+				<string>DDA39B547370294A2F9BF72F</string>
+			</array>
+			<key>isa</key>
+			<string>PBXFrameworksBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>7FC0EF69E8383DF4C8E72555</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>BUILD_LIBRARY_FOR_DISTRIBUTION</key>
+				<string>NO</string>
+				<key>BUNDLE_LOADER</key>
+				<string>$(TEST_HOST)</string>
+				<key>DEFINES_MODULE</key>
+				<string>NO</string>
+				<key>INFOPLIST_FILE</key>
+				<string>SafeRingUITests/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+					<string>@loader_path/Frameworks</string>
+				</array>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.uitests</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>SWIFT_INSTALL_OBJC_HEADER</key>
+				<string>NO</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1,2</string>
+				<key>TEST_TARGET_NAME</key>
+				<string>SafeRing</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Release</string>
+		</dict>
+		<key>806BEBCDB39371009A10DD4A</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>D2AC88E15979EEC50D4D0649</string>
+				<string>9AD0B74F59DB3AAA3FC10897</string>
+				<string>81F485F6F5B343052BC0A1F2</string>
+			</array>
+			<key>isa</key>
+			<string>PBXSourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>80ABA26C46EEB6DDA03C99E9</key>
+		<dict>
+			<key>fileRef</key>
+			<string>910D982F5BE723C61211C00E</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>81F485F6F5B343052BC0A1F2</key>
+		<dict>
+			<key>fileRef</key>
+			<string>F85D64777E579B93A5FBD148</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>82497A85D1B4887E81E99153</key>
+		<dict>
+			<key>fileRef</key>
+			<string>EE49811A4BB7DF4EA2DD686A</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>82574A28B065063892703C24</key>
+		<dict>
+			<key>buildConfigurations</key>
+			<array>
+				<string>F57A22D4AFF7AA63066F4AAE</string>
+				<string>93B2D9A29ADC862AEA90FF75</string>
+			</array>
+			<key>defaultConfigurationIsVisible</key>
+			<string>0</string>
+			<key>defaultConfigurationName</key>
+			<string>Debug</string>
+			<key>isa</key>
+			<string>XCConfigurationList</string>
+		</dict>
+		<key>826A6D2DCB085B8965F3D59D</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>E9EB71530BA1BF820638F281</string>
+			</array>
+			<key>isa</key>
+			<string>PBXSourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>83C4D5E6F708192A3B4C5D6E</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.framework</string>
+			<key>name</key>
+			<string>IdentityLookup.framework</string>
+			<key>path</key>
+			<string>System/Library/Frameworks/IdentityLookup.framework</string>
+			<key>sourceTree</key>
+			<string>SDKROOT</string>
+		</dict>
+		<key>84D85DF02F6C5D250045FA17</key>
+		<dict>
+			<key>explicitFileType</key>
+			<string>wrapper.application</string>
+			<key>includeInIndex</key>
+			<string>0</string>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>path</key>
+			<string>SafeRingWatch.app</string>
+			<key>sourceTree</key>
+			<string>BUILT_PRODUCTS_DIR</string>
+		</dict>
+		<key>84DE1513EE8B2639763EAE14</key>
+		<dict>
+			<key>fileRef</key>
+			<string>3DDE5863C0F5763A67DE7E36</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>85BD91B0EFC5983F2CEE9B35</key>
+		<dict>
+			<key>fileRef</key>
+			<string>BAAB5D62B1DA193FBCA47C7C</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>85D7F1635FE560752A371E7B</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CallLog.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>86B859E13DE1251564668F6B</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>751105410D1B2015453ABF53</string>
+				<string>51D27132E9C6F2237994006F</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>ML</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>8727E65A32A5A3B27AF7B359</key>
+		<dict>
+			<key>fileRef</key>
+			<string>AEFB0C2E6C94A600B13EDC31</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>874F8F321A9C9269C10DE27F</key>
+		<dict>
+			<key>fileRef</key>
+			<string>6F4C2AA1B2F3AF355DF80A81</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>87B207D9CE203EE8A2536FCF</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>DeviceEvent.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>8944DC1CF0FB1F11816CCD56</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>86B859E13DE1251564668F6B</string>
+				<string>46F600540BE8C4554AF9A3B8</string>
+				<string>03B392E7E21A59FCF5301F43</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Domain</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>8973934C6DE561523D6480D5</key>
+		<dict>
+			<key>fileRef</key>
+			<string>E2F028802DB688F9E0E4FE4C</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>8A66AC695614E64E932661D0</key>
+		<dict>
+			<key>fileRef</key>
+			<string>AB0D6AE3DFB3D4261DDF92DF</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>8BB3A421D801C970ECC31B8B</key>
+		<dict>
+			<key>fileRef</key>
+			<string>7925502D9146BF753DE3DFDB</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>8C0E357533328D2ED1AC7C32</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>EEADA5B2963A12FDDFAFE5AB</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Repository</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>8D4CA2F28B145348DC190177</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>CAEA045B19434D49B0241A45</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Check</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>8F96BC48C85509F99040B4B2</key>
+		<dict>
+			<key>fileRef</key>
+			<string>4032D0BA224E753B8334FBD7</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>9041AA5F95A13D88B9D77849</key>
+		<dict>
+			<key>fileRef</key>
+			<string>13D04D252A8AB2B66AF8E2FF</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>90830843EDFA29F29556F8E6</key>
+		<dict>
+			<key>fileRef</key>
+			<string>51D27132E9C6F2237994006F</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>910D982F5BE723C61211C00E</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CallDirectoryBackgroundSync.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>91891149D3C3E2A839393FBA</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>85D7F1635FE560752A371E7B</string>
+				<string>E6795B23C1FE7A4F2BF994AB</string>
+				<string>DD3D60625176BE310D840C5A</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Models</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>933364C08D804AB620E0F544</key>
+		<dict>
+			<key>fileRef</key>
+			<string>36F225FD7B28628CBC9DF487</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>93B2D9A29ADC862AEA90FF75</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>ASSETCATALOG_COMPILER_COMPLICATION_NAME</key>
+				<string>Complication</string>
+				<key>INFOPLIST_FILE</key>
+				<string>WatchExtension/Info.plist</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+					<string>@executable_path/../../Frameworks</string>
+				</array>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.watchkitapp.watchkitextension</string>
+				<key>SDKROOT</key>
+				<string>watchos</string>
+				<key>SKIP_INSTALL</key>
+				<string>YES</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>4</string>
+				<key>WATCHOS_DEPLOYMENT_TARGET</key>
+				<string>9.0</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Release</string>
+		</dict>
+		<key>93E0833B33BAC50AC3D3E4B3</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>text.plist</string>
+			<key>path</key>
+			<string>Info.plist</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>94D5094CEC1BC39D9F0C088E</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ThreatAction.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>9836134D3C290BD07D8DCD1A</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>text.plist</string>
+			<key>path</key>
+			<string>Info.plist</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>9A7C7549E93D1BF112883712</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>28F2605C30F463FED3D3AF50</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Settings</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>9AD0B74F59DB3AAA3FC10897</key>
+		<dict>
+			<key>fileRef</key>
+			<string>7DB44828848225AFAE3F84DE</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>9B3C0DD1DBA2E8097D13647C</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>E8F3FDCE493D97317741E5E3</string>
+				<string>6E59A59412C8112C2D49CF8F</string>
+			</array>
+			<key>isa</key>
+			<string>PBXSourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>9B68E2E13C12482226006EDD</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>HashUtils.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>9DEBBBF314FD0CED00BD2994</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>E66BC2ACC87FEEAFA0306876</string>
+				<string>68085B75FB699AF6D6928D90</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>LiveCallerIDLookupHandler</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>9E7BBD1141552FDFC494149C</key>
+		<dict>
+			<key>fileRef</key>
+			<string>6F4C2AA1B2F3AF355DF80A81</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>9F5C54CC2A427EC6E23F9221</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>HomeViewModel.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>9FD126A5178E0064F9D462EE</key>
+		<dict>
+			<key>buildConfigurations</key>
+			<array>
+				<string>35D39EF9E4953984EF793C69</string>
+				<string>7FC0EF69E8383DF4C8E72555</string>
+			</array>
+			<key>defaultConfigurationIsVisible</key>
+			<string>0</string>
+			<key>defaultConfigurationName</key>
+			<string>Debug</string>
+			<key>isa</key>
+			<string>XCConfigurationList</string>
+		</dict>
+		<key>9FDF59CDCF54F20E4FFE931F</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>OnDeviceScamChecker.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>A019566902E0A77157BD0A39</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>4032D0BA224E753B8334FBD7</string>
+				<string>1E817CE866A77DB9CD43F38B</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Remote</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>A0FB4202060DBAD64CE901BD</key>
+		<dict>
+			<key>fileRef</key>
+			<string>C6ACA22FFA19856C601A9742</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>A1B2C3D4E5F60718293A4B5C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>PhoneNumberUtils.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>A2B0C3DC04FAFB0D0E21AB22</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.framework</string>
+			<key>name</key>
+			<string>WatchConnectivity.framework</string>
+			<key>path</key>
+			<string>System/Library/Frameworks/WatchConnectivity.framework</string>
+			<key>sourceTree</key>
+			<string>SDKROOT</string>
+		</dict>
+		<key>A3C743495FD8B374F63873CC</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SafeRingScreenshotCapture.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>A514BEB698194DB418F6C162</key>
+		<dict>
+			<key>fileRef</key>
+			<string>B487B81903A3AFD562550782</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>A55276934BBA5F664F18BBC0</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>36F225FD7B28628CBC9DF487</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Onboarding</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>A5E59055ECCA3AF11508E377</key>
+		<dict>
+			<key>fileRef</key>
+			<string>0A7F29595F49143B1624BC75</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>A5E6F708192A3B4C5D6E7F80</key>
+		<dict>
+			<key>includeInIndex</key>
+			<string>0</string>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.app-extension</string>
+			<key>path</key>
+			<string>MessageFilterExtension.appex</string>
+			<key>sourceTree</key>
+			<string>BUILT_PRODUCTS_DIR</string>
+		</dict>
+		<key>A6185BCDE978F4910246CC33</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>AttachmentScanView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>A7A64236E30282EF7E731CB9</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CallDirectoryHandler.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>A9953DFCDDE6FFCD454AAFE5</key>
+		<dict>
+			<key>includeInIndex</key>
+			<string>0</string>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.app-extension</string>
+			<key>path</key>
+			<string>LiveCallerIDLookupHandler.appex</string>
+			<key>sourceTree</key>
+			<string>BUILT_PRODUCTS_DIR</string>
+		</dict>
+		<key>A9DC1FF7958CCE0E51E1D9A4</key>
+		<dict>
+			<key>fileRef</key>
+			<string>701EA93FAC0A06B8124C3658</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>AA22446F6898B0FB4B8EDFA2</key>
+		<dict>
+			<key>fileRef</key>
+			<string>310B2AE3751483E5ADF5EB3C</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>AAE364123E1F4B2273C9DFDB</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>HmacHashUtils.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>AB0D6AE3DFB3D4261DDF92DF</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>LiveCallerIDLookupExtension.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>AB742A133F05063819591BC7</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>AppTheme.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>ADE55733B6DA831083284FA5</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>C50947A2DD2338A4364BEE91</string>
+				<string>03063CD6202FBDAF07A9070B</string>
+				<string>C0C33AAF627196BCDA2B4CFD</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>UI</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>AEDB2D07ACBBB96B0A96D246</key>
+		<dict>
+			<key>fileRef</key>
+			<string>CAEA045B19434D49B0241A45</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>AEFB0C2E6C94A600B13EDC31</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SubmitToCheckModels.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>AF9C88F8DD8288DC6FB6362D</key>
+		<dict>
+			<key>containerPortal</key>
+			<string>E10D3331A2E1A5CB4E374998</string>
+			<key>isa</key>
+			<string>PBXContainerItemProxy</string>
+			<key>proxyType</key>
+			<string>1</string>
+			<key>remoteGlobalIDString</key>
+			<string>F7EA7D3F91AD5D9545A129C1</string>
+			<key>remoteInfo</key>
+			<string>SafeRing</string>
+		</dict>
+		<key>B1E25001F11E5702E5000001</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>name</key>
+			<string>FilterRulesStore.swift</string>
+			<key>path</key>
+			<string>FilterRulesStore.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>B1E25001F11E5702E5000002</key>
+		<dict>
+			<key>fileRef</key>
+			<string>B1E25001F11E5702E5000001</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>B2991C914E8B68C27F501139</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>INFOPLIST_FILE</key>
+				<string>CallDirectoryHandler/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+					<string>@executable_path/../../Frameworks</string>
+				</array>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.CallDirectoryHandler</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1,2</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Debug</string>
+		</dict>
+		<key>B2C3D4E5F60718293A4B5C6D</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A1B2C3D4E5F60718293A4B5C</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>B2CA795AF62CFDCDFDB62636</key>
+		<dict>
+			<key>fileRef</key>
+			<string>6D5ECE6D83BF05DE54334652</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>B3E27712C11899613553F33A</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>E38014FA756038CF78E65228</string>
+				<string>61F0FE61A3286D022FAB1D7E</string>
+				<string>CBC50011C6B17532B70EA8C7</string>
+				<string>ECF261525785F38D332040EB</string>
+				<string>B1E25001F11E5702E5000001</string>
+				<string>9FDF59CDCF54F20E4FFE931F</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Service</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>B408176AB9E17F15377C324E</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>ALWAYS_SEARCH_USER_PATHS</key>
+				<string>NO</string>
+				<key>CLANG_ANALYZER_NONNULL</key>
+				<string>YES</string>
+				<key>CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION</key>
+				<string>YES_AGGRESSIVE</string>
+				<key>CLANG_CXX_LANGUAGE_STANDARD</key>
+				<string>gnu++14</string>
+				<key>CLANG_CXX_LIBRARY</key>
+				<string>libc++</string>
+				<key>CLANG_ENABLE_MODULES</key>
+				<string>YES</string>
+				<key>CLANG_ENABLE_OBJC_ARC</key>
+				<string>YES</string>
+				<key>CLANG_ENABLE_OBJC_WEAK</key>
+				<string>YES</string>
+				<key>CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING</key>
+				<string>YES</string>
+				<key>CLANG_WARN_BOOL_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_COMMA</key>
+				<string>YES</string>
+				<key>CLANG_WARN_CONSTANT_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS</key>
+				<string>YES</string>
+				<key>CLANG_WARN_DIRECT_OBJC_ISA_USAGE</key>
+				<string>YES_ERROR</string>
+				<key>CLANG_WARN_DOCUMENTATION_COMMENTS</key>
+				<string>YES</string>
+				<key>CLANG_WARN_EMPTY_BODY</key>
+				<string>YES</string>
+				<key>CLANG_WARN_ENUM_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_INFINITE_RECURSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_INT_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_NON_LITERAL_NULL_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF</key>
+				<string>YES</string>
+				<key>CLANG_WARN_OBJC_LITERAL_CONVERSION</key>
+				<string>YES</string>
+				<key>CLANG_WARN_OBJC_ROOT_CLASS</key>
+				<string>YES_ERROR</string>
+				<key>CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER</key>
+				<string>YES</string>
+				<key>CLANG_WARN_RANGE_LOOP_ANALYSIS</key>
+				<string>YES</string>
+				<key>CLANG_WARN_STRICT_PROTOTYPES</key>
+				<string>YES</string>
+				<key>CLANG_WARN_SUSPICIOUS_MOVE</key>
+				<string>YES</string>
+				<key>CLANG_WARN_UNGUARDED_AVAILABILITY</key>
+				<string>YES_AGGRESSIVE</string>
+				<key>CLANG_WARN_UNREACHABLE_CODE</key>
+				<string>YES</string>
+				<key>CLANG_WARN__DUPLICATE_METHOD_MATCH</key>
+				<string>YES</string>
+				<key>COPY_PHASE_STRIP</key>
+				<string>NO</string>
+				<key>CURRENT_PROJECT_VERSION</key>
+				<string>131</string>
+				<key>DEBUG_INFORMATION_FORMAT</key>
+				<string>dwarf-with-dsym</string>
+				<key>DEVELOPMENT_TEAM</key>
+				<string>53DRV2V873</string>
+				<key>ENABLE_NS_ASSERTIONS</key>
+				<string>NO</string>
+				<key>ENABLE_STRICT_OBJC_MSGSEND</key>
+				<string>YES</string>
+				<key>GCC_C_LANGUAGE_STANDARD</key>
+				<string>gnu11</string>
+				<key>GCC_NO_COMMON_BLOCKS</key>
+				<string>YES</string>
+				<key>GCC_WARN_64_TO_32_BIT_CONVERSION</key>
+				<string>YES</string>
+				<key>GCC_WARN_ABOUT_RETURN_TYPE</key>
+				<string>YES_ERROR</string>
+				<key>GCC_WARN_UNDECLARED_SELECTOR</key>
+				<string>YES</string>
+				<key>GCC_WARN_UNINITIALIZED_AUTOS</key>
+				<string>YES_AGGRESSIVE</string>
+				<key>GCC_WARN_UNUSED_FUNCTION</key>
+				<string>YES</string>
+				<key>GCC_WARN_UNUSED_VARIABLE</key>
+				<string>YES</string>
+				<key>INFOPLIST_FILE</key>
+				<string>SafeRing/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>MARKETING_VERSION</key>
+				<string>1.0.0</string>
+				<key>MTL_ENABLE_DEBUG_INFO</key>
+				<string>NO</string>
+				<key>MTL_FAST_MATH</key>
+				<string>YES</string>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios</string>
+				<key>PRODUCT_NAME</key>
+				<string>SafeRing</string>
+				<key>SWIFT_COMPILATION_MODE</key>
+				<string>wholemodule</string>
+				<key>SWIFT_OPTIMIZATION_LEVEL</key>
+				<string>-O</string>
+				<key>SWIFT_VERSION</key>
+				<string>5.9</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Release</string>
+		</dict>
+		<key>B487B81903A3AFD562550782</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ReportRequest.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>B505228C26D1EE2A84FFF8AA</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>text.plist</string>
+			<key>path</key>
+			<string>Info.plist</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>B6F708192A3B4C5D6E7F8091</key>
+		<dict>
+			<key>fileRef</key>
+			<string>C1A2B3C4D5E6F708192A3B4C</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>B723663660A2BB7D4F3E2535</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>0558E8807B3857D9C3EADF01</string>
+				<string>51901E96B1804CED8D308660</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>App</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>B766A845541FC6FF46FAC9CC</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>TranscriptCheckView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>B8E59E7C61CFA65DC20C11C5</key>
+		<dict>
+			<key>fileRef</key>
+			<string>3B7498932862E164E06C947B</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>B9F9ADBEAE5DBC5F65BE486E</key>
+		<dict>
+			<key>buildConfigurationList</key>
+			<string>9FD126A5178E0064F9D462EE</string>
+			<key>buildPhases</key>
+			<array>
+				<string>9B3C0DD1DBA2E8097D13647C</string>
+				<string>78BC49422DC995F827ECD2C4</string>
+			</array>
+			<key>buildRules</key>
+			<array/>
+			<key>dependencies</key>
+			<array>
+				<string>37FE2109C94E29D751B7F5A6</string>
+			</array>
+			<key>isa</key>
+			<string>PBXNativeTarget</string>
+			<key>name</key>
+			<string>SafeRingUITests</string>
+			<key>packageProductDependencies</key>
+			<array/>
+			<key>productName</key>
+			<string>SafeRingUITests</string>
+			<key>productReference</key>
+			<string>DA361D86D0669C0003AD060C</string>
+			<key>productType</key>
+			<string>com.apple.product-type.bundle.ui-testing</string>
+		</dict>
+		<key>BAAB5D62B1DA193FBCA47C7C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>Logger.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>BDA1F2BBD9E00560424A2A07</key>
+		<dict>
+			<key>fileRef</key>
+			<string>0C823FA63465C521847331D3</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>C0C33AAF627196BCDA2B4CFD</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>AB742A133F05063819591BC7</string>
+				<string>75AD2172F7D9F5472A5DA419</string>
+				<string>07D12CAF32077E4E7338073C</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Theme</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>C145CBC6C3EB3BA3FF2E077E</key>
+		<dict>
+			<key>fileRef</key>
+			<string>9F5C54CC2A427EC6E23F9221</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>C1A2B3C4D5E6F708192A3B4C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>MessageFilterHandler.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>C2E3C4A70001AA01BB02CC03</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SafeRing/Service/ExceptionalCaptureService.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>C2E3C4A70001DD04EE05FF06</key>
+		<dict>
+			<key>fileRef</key>
+			<string>C2E3C4A70001AA01BB02CC03</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>C2E3C4A70002AA01BB02CC03</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SafeRing/UI/Screens/Settings/FilterEditors.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>C2E3C4A70002DD04EE05FF06</key>
+		<dict>
+			<key>fileRef</key>
+			<string>C2E3C4A70002AA01BB02CC03</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>C50947A2DD2338A4364BEE91</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>7B522C650E9F4AB98F024F60</string>
+				<string>4A5E5BD5EC8A271B1EFE7532</string>
+				<string>310B2AE3751483E5ADF5EB3C</string>
+				<string>60FA8E981439D27ECADED50E</string>
+				<string>D31BAC44C6C512A04EFB0250</string>
+				<string>54721C35FCBF8D317BEE4D88</string>
+				<string>5682EA573318474A22E0B667</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Components</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>C5DD6CAE1194F6F833580470</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.framework</string>
+			<key>name</key>
+			<string>CoreML.framework</string>
+			<key>path</key>
+			<string>System/Library/Frameworks/CoreML.framework</string>
+			<key>sourceTree</key>
+			<string>SDKROOT</string>
+		</dict>
+		<key>C6ACA22FFA19856C601A9742</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>AppConfig.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>C6D9A0235DFE31143885C210</key>
+		<dict>
+			<key>buildConfigurationList</key>
+			<string>2D03AEA19AD6EEF8F0ED6F83</string>
+			<key>buildPhases</key>
+			<array>
+				<string>68F4611F54CDD7246C9B39E3</string>
+				<string>DEB9AD39214C4FAEAEAD1777</string>
+			</array>
+			<key>buildRules</key>
+			<array/>
+			<key>dependencies</key>
+			<array>
+				<string>5FC223856543A7CF2D18AE84</string>
+			</array>
+			<key>isa</key>
+			<string>PBXNativeTarget</string>
+			<key>name</key>
+			<string>LiveCallerIDLookupHandler</string>
+			<key>packageProductDependencies</key>
+			<array/>
+			<key>productName</key>
+			<string>LiveCallerIDLookupHandler</string>
+			<key>productReference</key>
+			<string>A9953DFCDDE6FFCD454AAFE5</string>
+			<key>productType</key>
+			<string>com.apple.product-type.app-extension</string>
+		</dict>
+		<key>C708192A3B4C5D6E7F8091A2</key>
+		<dict>
+			<key>fileRef</key>
+			<string>D2B3C4D5E6F708192A3B4C5D</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>C78A1101ABDDD1BC9F8ECC84</key>
+		<dict>
+			<key>buildConfigurations</key>
+			<array>
+				<string>2640F317B620B877B44BBEE5</string>
+				<string>B408176AB9E17F15377C324E</string>
+			</array>
+			<key>defaultConfigurationIsVisible</key>
+			<string>0</string>
+			<key>defaultConfigurationName</key>
+			<string>Debug</string>
+			<key>isa</key>
+			<string>XCConfigurationList</string>
+		</dict>
+		<key>C933A7FE9648C89220EFD563</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>PrefixResponse.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>CA2C57D04AEF8BAF28B2CE90</key>
+		<dict>
+			<key>fileRef</key>
+			<string>F76E4E921DB20EDDFBD47599</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>CAEA045B19434D49B0241A45</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>PasteCheckView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>CB9ED046DB5E3153E6CFCB4D</key>
+		<dict>
+			<key>fileRef</key>
+			<string>9B68E2E13C12482226006EDD</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>CBC50011C6B17532B70EA8C7</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>HelpSignaler.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>CE46B9C72B81B2415F0C167E</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>9E7BBD1141552FDFC494149C</string>
+			</array>
+			<key>isa</key>
+			<string>PBXFrameworksBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>D08323F1467A1BD3FF557507</key>
+		<dict>
+			<key>buildConfigurationList</key>
+			<string>64C10E2715D2EE6C8C291A06</string>
+			<key>buildPhases</key>
+			<array>
+				<string>826A6D2DCB085B8965F3D59D</string>
+				<string>CE46B9C72B81B2415F0C167E</string>
+			</array>
+			<key>buildRules</key>
+			<array/>
+			<key>dependencies</key>
+			<array/>
+			<key>isa</key>
+			<string>PBXNativeTarget</string>
+			<key>name</key>
+			<string>CallDirectoryHandler</string>
+			<key>packageProductDependencies</key>
+			<array/>
+			<key>productName</key>
+			<string>CallDirectoryHandler</string>
+			<key>productReference</key>
+			<string>E37D3E309772AC5CB45E4C87</string>
+			<key>productType</key>
+			<string>com.apple.product-type.app-extension</string>
+		</dict>
+		<key>D24C5956F2C6FE5876BCC46E</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A6185BCDE978F4910246CC33</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>D2AC88E15979EEC50D4D0649</key>
+		<dict>
+			<key>fileRef</key>
+			<string>F9F339FEC461F71807EF1713</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>D2B3C4D5E6F708192A3B4C5D</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>FilterRulesStore.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>D31BAC44C6C512A04EFB0250</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>RiskBadge.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>D358A8238B2BCA8FF1440977</key>
+		<dict>
+			<key>fileRef</key>
+			<string>DD3D60625176BE310D840C5A</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>D6E918A594E41AAEA5F4FEB4</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>INFOPLIST_FILE</key>
+				<string>CallDirectoryHandler/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+					<string>@executable_path/../../Frameworks</string>
+				</array>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.CallDirectoryHandler</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1,2</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Release</string>
+		</dict>
+		<key>D8192A3B4C5D6E7F8091A2B3</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A5E6F708192A3B4C5D6E7F80</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+			<key>settings</key>
+			<dict>
+				<key>ATTRIBUTES</key>
+				<array>
+					<string>RemoveHeadersOnCopy</string>
+				</array>
+			</dict>
+		</dict>
+		<key>D8E88DA761C99DDB46F4455D</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SafeRingUITests.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>DA361D86D0669C0003AD060C</key>
+		<dict>
+			<key>includeInIndex</key>
+			<string>0</string>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.cfbundle</string>
+			<key>path</key>
+			<string>SafeRingUITests.xctest</string>
+			<key>sourceTree</key>
+			<string>BUILT_PRODUCTS_DIR</string>
+		</dict>
+		<key>DB7EF84098CEFBBEBA46EABB</key>
+		<dict>
+			<key>fileRef</key>
+			<string>6F4C2AA1B2F3AF355DF80A81</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>DBD164886DD7391ABBFAC854</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>EntitlementMeteringChecker.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>DC6911A08E89FFBF53F97C5C</key>
+		<dict>
+			<key>fileRef</key>
+			<string>AAE364123E1F4B2273C9DFDB</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>DC764BBAEDA91369B410658D</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array/>
+			<key>isa</key>
+			<string>PBXSourcesBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>DD3D60625176BE310D840C5A</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>SmsLog.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>DDA39B547370294A2F9BF72F</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A2B0C3DC04FAFB0D0E21AB22</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>DEB9AD39214C4FAEAEAD1777</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>files</key>
+			<array>
+				<string>DB7EF84098CEFBBEBA46EABB</string>
+				<string>744EC6A807DBB2E6A17E3587</string>
+			</array>
+			<key>isa</key>
+			<string>PBXFrameworksBuildPhase</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>E10D3331A2E1A5CB4E374998</key>
+		<dict>
+			<key>attributes</key>
+			<dict>
+				<key>BuildIndependentTargetsInParallel</key>
+				<string>YES</string>
+				<key>LastUpgradeCheck</key>
+				<string>1500</string>
+				<key>TargetAttributes</key>
+				<dict>
+					<key>37AD91AAA310AE23C4DED243</key>
+					<dict>
+						<key>DevelopmentTeam</key>
+						<string>53DRV2V873</string>
+					</dict>
+					<key>B9F9ADBEAE5DBC5F65BE486E</key>
+					<dict>
+						<key>DevelopmentTeam</key>
+						<string>53DRV2V873</string>
+						<key>TestTargetID</key>
+						<string>F7EA7D3F91AD5D9545A129C1</string>
+					</dict>
+					<key>C6D9A0235DFE31143885C210</key>
+					<dict>
+						<key>DevelopmentTeam</key>
+						<string>53DRV2V873</string>
+					</dict>
+					<key>D08323F1467A1BD3FF557507</key>
+					<dict>
+						<key>DevelopmentTeam</key>
+						<string>53DRV2V873</string>
+					</dict>
+					<key>ECC7DCD38EAEBCBAFCCEA136</key>
+					<dict>
+						<key>DevelopmentTeam</key>
+						<string>53DRV2V873</string>
+					</dict>
+					<key>F7EA7D3F91AD5D9545A129C1</key>
+					<dict>
+						<key>DevelopmentTeam</key>
+						<string>53DRV2V873</string>
+					</dict>
+				</dict>
+			</dict>
+			<key>buildConfigurationList</key>
+			<string>C78A1101ABDDD1BC9F8ECC84</string>
+			<key>developmentRegion</key>
+			<string>en</string>
+			<key>hasScannedForEncodings</key>
+			<string>0</string>
+			<key>isa</key>
+			<string>PBXProject</string>
+			<key>knownRegions</key>
+			<array>
+				<string>Base</string>
+				<string>en</string>
+			</array>
+			<key>mainGroup</key>
+			<string>F018D2047E2AD6CCCD84AECC</string>
+			<key>minimizedProjectReferenceProxies</key>
+			<string>1</string>
+			<key>preferredProjectObjectVersion</key>
+			<string>77</string>
+			<key>productRefGroup</key>
+			<string>49D0902FA066329D7BC3C4B7</string>
+			<key>projectDirPath</key>
+			<string></string>
+			<key>projectRoot</key>
+			<string></string>
+			<key>targets</key>
+			<array>
+				<string>D08323F1467A1BD3FF557507</string>
+				<string>FA3B4C5D6E7F8091A2B3C4D5</string>
+				<string>C6D9A0235DFE31143885C210</string>
+				<string>F7EA7D3F91AD5D9545A129C1</string>
+				<string>B9F9ADBEAE5DBC5F65BE486E</string>
+				<string>ECC7DCD38EAEBCBAFCCEA136</string>
+				<string>37AD91AAA310AE23C4DED243</string>
+			</array>
+		</dict>
+		<key>E2F028802DB688F9E0E4FE4C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CallRisk.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>E36EEB579D67C1F473809F84</key>
+		<dict>
+			<key>fileRef</key>
+			<string>002EEE792B26CDB3E52DC934</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>E37D3E309772AC5CB45E4C87</key>
+		<dict>
+			<key>includeInIndex</key>
+			<string>0</string>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.app-extension</string>
+			<key>path</key>
+			<string>CallDirectoryHandler.appex</string>
+			<key>sourceTree</key>
+			<string>BUILT_PRODUCTS_DIR</string>
+		</dict>
+		<key>E38014FA756038CF78E65228</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CallEndObserver.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>E3C4D5E6F708192A3B4C5D6E</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>text.plist.xml</string>
+			<key>path</key>
+			<string>Info.plist</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>E66BC2ACC87FEEAFA0306876</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>text.plist</string>
+			<key>path</key>
+			<string>Info.plist</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>E6795B23C1FE7A4F2BF994AB</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ScamNumber.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>E7515ABECFB1F8FAFDE5C603</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>WeeklySummaryManager.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>E7A55AB8BF01830E89B380F5</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CheckSmsUseCase.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>E8F3FDCE493D97317741E5E3</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A3C743495FD8B374F63873CC</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>E92A3B4C5D6E7F8091A2B3C4</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>C1A2B3C4D5E6F708192A3B4C</string>
+				<string>D2B3C4D5E6F708192A3B4C5D</string>
+				<string>E3C4D5E6F708192A3B4C5D6E</string>
+				<string>F4D5E6F708192A3B4C5D6E7F</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>MessageFilterExtension</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>E9EB71530BA1BF820638F281</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A7A64236E30282EF7E731CB9</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>EBC6B54E3D96A46A7A9BECCB</key>
+		<dict>
+			<key>fileRef</key>
+			<string>103165E027E4EF78C718ABE0</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>EC50E5F05A9CAE647F5C78F2</key>
+		<dict>
+			<key>fileRef</key>
+			<string>B766A845541FC6FF46FAC9CC</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>ECC7DCD38EAEBCBAFCCEA136</key>
+		<dict>
+			<key>buildConfigurationList</key>
+			<string>F3162EFB362CA90C099FBADF</string>
+			<key>buildPhases</key>
+			<array>
+				<string>DC764BBAEDA91369B410658D</string>
+				<string>3092C1AFEEBAD6561D5C00A7</string>
+				<string>F33D9F601F7DFDBE86567892</string>
+			</array>
+			<key>buildRules</key>
+			<array/>
+			<key>dependencies</key>
+			<array>
+				<string>47B6C766BA02052B7A5E7676</string>
+			</array>
+			<key>isa</key>
+			<string>PBXNativeTarget</string>
+			<key>name</key>
+			<string>SafeRingWatch</string>
+			<key>packageProductDependencies</key>
+			<array/>
+			<key>productName</key>
+			<string>SafeRingWatch</string>
+			<key>productReference</key>
+			<string>84D85DF02F6C5D250045FA17</string>
+			<key>productType</key>
+			<string>com.apple.product-type.application</string>
+		</dict>
+		<key>ECF261525785F38D332040EB</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>HouseholdStore.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>ED6979EB39343602F94BA9BC</key>
+		<dict>
+			<key>fileRef</key>
+			<string>C933A7FE9648C89220EFD563</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>EDE02B340AD294D55AFAC80D</key>
+		<dict>
+			<key>containerPortal</key>
+			<string>E10D3331A2E1A5CB4E374998</string>
+			<key>isa</key>
+			<string>PBXContainerItemProxy</string>
+			<key>proxyType</key>
+			<string>1</string>
+			<key>remoteGlobalIDString</key>
+			<string>F7EA7D3F91AD5D9545A129C1</string>
+			<key>remoteInfo</key>
+			<string>SafeRing</string>
+		</dict>
+		<key>EE49811A4BB7DF4EA2DD686A</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ReportScamUseCase.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>EEADA5B2963A12FDDFAFE5AB</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ScamRepository.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>F018D2047E2AD6CCCD84AECC</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>47FA119654B7FE186B46F774</string>
+				<string>E92A3B4C5D6E7F8091A2B3C4</string>
+				<string>9DEBBBF314FD0CED00BD2994</string>
+				<string>3F2078BF8C434EA50C006D65</string>
+				<string>60804BF49E2CF74262FC7403</string>
+				<string>1C4BED60801C63D431F13F13</string>
+				<string>042C8311FC2864B3B6B6FB52</string>
+				<string>405D7864B247126DA9E865D7</string>
+				<string>49D0902FA066329D7BC3C4B7</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>F20E2C65733F1DD0BDB9BB94</key>
+		<dict>
+			<key>fileRef</key>
+			<string>75AD2172F7D9F5472A5DA419</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>F3162EFB362CA90C099FBADF</key>
+		<dict>
+			<key>buildConfigurations</key>
+			<array>
+				<string>1DB18CEE791DE1FEE136FD53</string>
+				<string>033310EA2B2E0D22E327FC35</string>
+			</array>
+			<key>defaultConfigurationIsVisible</key>
+			<string>0</string>
+			<key>defaultConfigurationName</key>
+			<string>Debug</string>
+			<key>isa</key>
+			<string>XCConfigurationList</string>
+		</dict>
+		<key>F33D9F601F7DFDBE86567892</key>
+		<dict>
+			<key>buildActionMask</key>
+			<string>2147483647</string>
+			<key>dstPath</key>
+			<string></string>
+			<key>dstSubfolderSpec</key>
+			<string>13</string>
+			<key>files</key>
+			<array>
+				<string>F41F4E4178D9C1753FF6FABC</string>
+			</array>
+			<key>isa</key>
+			<string>PBXCopyFilesBuildPhase</string>
+			<key>name</key>
+			<string>Embed Foundation Extensions</string>
+			<key>runOnlyForDeploymentPostprocessing</key>
+			<string>0</string>
+		</dict>
+		<key>F349C4E7467940203EBA80FD</key>
+		<dict>
+			<key>fileRef</key>
+			<string>E6795B23C1FE7A4F2BF994AB</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>F41F4E4178D9C1753FF6FABC</key>
+		<dict>
+			<key>fileRef</key>
+			<string>54342C2A22654C12323B90AA</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+			<key>settings</key>
+			<dict>
+				<key>ATTRIBUTES</key>
+				<array>
+					<string>RemoveHeadersOnCopy</string>
+				</array>
+			</dict>
+		</dict>
+		<key>F4D118C36F78237E6792CC3C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.framework</string>
+			<key>name</key>
+			<string>ContactsUI.framework</string>
+			<key>path</key>
+			<string>System/Library/Frameworks/ContactsUI.framework</string>
+			<key>sourceTree</key>
+			<string>SDKROOT</string>
+		</dict>
+		<key>F4D5E6F708192A3B4C5D6E7F</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>text.plist.entitlements</string>
+			<key>path</key>
+			<string>MessageFilterExtension.entitlements</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>F4D6D844E21D0FC4B1BC1BD3</key>
+		<dict>
+			<key>fileRef</key>
+			<string>E38014FA756038CF78E65228</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>F4DBB03B4B66DA06EB3D59C7</key>
+		<dict>
+			<key>fileRef</key>
+			<string>51901E96B1804CED8D308660</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>F57A22D4AFF7AA63066F4AAE</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>ASSETCATALOG_COMPILER_COMPLICATION_NAME</key>
+				<string>Complication</string>
+				<key>INFOPLIST_FILE</key>
+				<string>WatchExtension/Info.plist</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+					<string>@executable_path/../../Frameworks</string>
+				</array>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios.watchkitapp.watchkitextension</string>
+				<key>SDKROOT</key>
+				<string>watchos</string>
+				<key>SKIP_INSTALL</key>
+				<string>YES</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>4</string>
+				<key>WATCHOS_DEPLOYMENT_TARGET</key>
+				<string>9.0</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Debug</string>
+		</dict>
+		<key>F76E4E921DB20EDDFBD47599</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CheckResponse.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>F7EA7D3F91AD5D9545A129C1</key>
+		<dict>
+			<key>buildConfigurationList</key>
+			<string>035903E75498032889DB9814</string>
+			<key>buildPhases</key>
+			<array>
+				<string>78DC606A0A237BE6A2227DBB</string>
+				<string>1A4F9EB503A9E054D14BAA7E</string>
+				<string>000584A6ECEDDF66E7E599F2</string>
+				<string>61A2B3C4D5E6F708192A3B4C</string>
+			</array>
+			<key>buildRules</key>
+			<array/>
+			<key>dependencies</key>
+			<array>
+				<string>2D6E7F8091A2B3C4D5E6F708</string>
+			</array>
+			<key>isa</key>
+			<string>PBXNativeTarget</string>
+			<key>name</key>
+			<string>SafeRing</string>
+			<key>packageProductDependencies</key>
+			<array/>
+			<key>productName</key>
+			<string>SafeRing</string>
+			<key>productReference</key>
+			<string>68BE0983E2D963EA15AE1CC2</string>
+			<key>productType</key>
+			<string>com.apple.product-type.application</string>
+		</dict>
+		<key>F85D64777E579B93A5FBD148</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ExtensionDelegate.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>F8A586BD9EFE744FE33C1D28</key>
+		<dict>
+			<key>children</key>
+			<array>
+				<string>3B7498932862E164E06C947B</string>
+				<string>9F5C54CC2A427EC6E23F9221</string>
+			</array>
+			<key>isa</key>
+			<string>PBXGroup</string>
+			<key>path</key>
+			<string>Home</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>F9F339FEC461F71807EF1713</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>ContentView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>FA3B4C5D6E7F8091A2B3C4D5</key>
+		<dict>
+			<key>buildConfigurationList</key>
+			<string>3E7F8091A2B3C4D5E6F70819</string>
+			<key>buildPhases</key>
+			<array>
+				<string>0B4C5D6E7F8091A2B3C4D5E6</string>
+				<string>1C5D6E7F8091A2B3C4D5E6F7</string>
+			</array>
+			<key>buildRules</key>
+			<array/>
+			<key>dependencies</key>
+			<array/>
+			<key>isa</key>
+			<string>PBXNativeTarget</string>
+			<key>name</key>
+			<string>MessageFilterExtension</string>
+			<key>packageProductDependencies</key>
+			<array/>
+			<key>productName</key>
+			<string>MessageFilterExtension</string>
+			<key>productReference</key>
+			<string>A5E6F708192A3B4C5D6E7F80</string>
+			<key>productType</key>
+			<string>com.apple.product-type.app-extension</string>
+		</dict>
+		<key>FA545FA202366B7BFC73EF4A</key>
+		<dict>
+			<key>buildSettings</key>
+			<dict>
+				<key>ASSETCATALOG_COMPILER_APPICON_NAME</key>
+				<string>AppIcon</string>
+				<key>ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS</key>
+				<string>NO</string>
+				<key>ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME</key>
+				<string>AccentColor</string>
+				<key>CODE_SIGN_ENTITLEMENTS</key>
+				<string>SafeRing/SafeRing.entitlements</string>
+				<key>CODE_SIGN_IDENTITY</key>
+				<string>iPhone Developer</string>
+				<key>ENABLE_USER_SCRIPT_SANDBOXING</key>
+				<string>NO</string>
+				<key>INFOPLIST_FILE</key>
+				<string>SafeRing/Info.plist</string>
+				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
+				<string>17.0</string>
+				<key>LD_RUNPATH_SEARCH_PATHS</key>
+				<array>
+					<string>$(inherited)</string>
+					<string>@executable_path/Frameworks</string>
+				</array>
+				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
+				<string>online.db1k.safering.ios</string>
+				<key>SDKROOT</key>
+				<string>iphoneos</string>
+				<key>TARGETED_DEVICE_FAMILY</key>
+				<string>1</string>
+			</dict>
+			<key>isa</key>
+			<string>XCBuildConfiguration</string>
+			<key>name</key>
+			<string>Release</string>
+		</dict>
+		<key>FC2BEAC953BCD0671BA9E7E8</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CallHistoryView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>FD5A77918762362669775F6C</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.framework</string>
+			<key>name</key>
+			<string>MessageUI.framework</string>
+			<key>path</key>
+			<string>System/Library/Frameworks/MessageUI.framework</string>
+			<key>sourceTree</key>
+			<string>SDKROOT</string>
+		</dict>
+		<key>FED82F36AA02F8B30EE651B4</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>wrapper.framework</string>
+			<key>name</key>
+			<string>Contacts.framework</string>
+			<key>path</key>
+			<string>System/Library/Frameworks/Contacts.framework</string>
+			<key>sourceTree</key>
+			<string>SDKROOT</string>
+		</dict>
+	</dict>
+	<key>rootObject</key>
+	<string>E10D3331A2E1A5CB4E374998</string>
+</dict>
+</plist>

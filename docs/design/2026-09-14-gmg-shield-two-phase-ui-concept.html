@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GMG Shield — Two-Phase UI Concept</title>
+<style>
+  :root {
+    --ivory: #f7f6f3;
+    --ivory-2: #efece6;
+    --surface: #fcfbf9;
+    --ink: #1f1d1b;
+    --ink-soft: #3a3632;
+    --mute: #7a746c;
+    --line: rgba(120, 110, 95, 0.28);
+    --gold: #9a8254;
+    --gold-soft: #b89a62;
+    --help: #7a3840;
+    --help-deep: #5c2a30;
+    --sage: #3f5a52;
+    --sage-deep: #314842;
+    --bronze: #856748;
+    --ok: #2f6b4f;
+    --page: #141311;
+    --page-2: #1c1a18;
+    --page-ink: #f2efe8;
+    --page-mute: #a8a095;
+    --phone-w: 320px;
+    --phone-h: 660px;
+    --radius-phone: 42px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(900px 420px at 8% -8%, #3a3228 0%, transparent 55%),
+      radial-gradient(700px 380px at 100% 0%, #2a2420 0%, transparent 50%),
+      var(--page);
+    color: var(--page-ink);
+    line-height: 1.4;
+  }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 18px 80px; }
+
+  .eyebrow {
+    color: var(--gold-soft);
+    letter-spacing: 0.26em;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin-top: 8px;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+  .lede {
+    margin-top: 10px;
+    max-width: 62ch;
+    color: var(--page-mute);
+    font-size: 15px;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 24px 0 18px;
+  }
+  .seg {
+    display: inline-flex;
+    background: #100f0e;
+    border: 1px solid #3a3630;
+    border-radius: 999px;
+    padding: 4px;
+    gap: 2px;
+  }
+  .seg button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--page-mute);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 560;
+    padding: 10px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] {
+    background: linear-gradient(180deg, #3a342c, #2a2621);
+    color: var(--page-ink);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .hint {
+    color: #8d867b;
+    font-size: 13px;
+  }
+
+  .phase-banner {
+    display: grid;
+    gap: 8px;
+    margin: 8px 0 22px;
+    padding: 16px 18px;
+    border: 1px solid #3a3630;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #221f1c, #1a1816);
+  }
+  .phase-banner strong { color: var(--gold-soft); font-weight: 600; }
+  .phase-banner p { color: var(--page-mute); font-size: 14px; max-width: 80ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip {
+    font-size: 12px;
+    color: #d8d0c3;
+    border: 1px solid #4a433a;
+    background: #171513;
+    border-radius: 999px;
+    padding: 6px 10px;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px 22px;
+    align-items: start;
+  }
+  .col { display: grid; gap: 12px; justify-items: center; }
+  .col h2 {
+    width: min(100%, var(--phone-w));
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #cfc6b6;
+  }
+  .col .sub {
+    width: min(100%, var(--phone-w));
+    margin-top: -6px;
+    font-size: 12px;
+    color: #8f877c;
+  }
+
+  /* Phone shell */
+  .phone {
+    width: var(--phone-w);
+    height: var(--phone-h);
+    border-radius: var(--radius-phone);
+    background: #0b0a09;
+    padding: 10px;
+    box-shadow:
+      0 0 0 1px #3d3832,
+      0 24px 60px rgba(0,0,0,0.45),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+  }
+  .phone-inner {
+    height: 100%;
+    border-radius: 34px;
+    overflow: hidden;
+    background: var(--ivory);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .notch {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 98px;
+    height: 24px;
+    background: #0b0a09;
+    border-radius: 20px;
+    z-index: 5;
+  }
+  .status {
+    height: 48px;
+    padding: 16px 18px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    flex: 0 0 auto;
+  }
+  .screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 14px 0;
+  }
+  .tabbar {
+    flex: 0 0 auto;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 2px;
+    padding: 8px 10px 14px;
+    background: var(--ivory);
+    border-top: 1px solid var(--line);
+  }
+  .tab {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--mute);
+    padding: 8px 4px;
+    border-radius: 12px;
+  }
+  .tab.on {
+    color: var(--ink);
+    background: rgba(154, 130, 84, 0.12);
+  }
+  .tab .ic {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 3px;
+    opacity: 0.85;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 2px 10px;
+  }
+  .wordmark {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    font-weight: 650;
+    color: var(--gold);
+  }
+  .mode-pill {
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 5px 9px;
+  }
+  .free {
+    font-size: 10px;
+    color: var(--mute);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+
+  .title-row h3 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .title-row p {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--mute);
+  }
+
+  .stack { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+  .grow { flex: 1; min-height: 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 8px 20px rgba(40, 30, 20, 0.04);
+  }
+  .card h4 {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .card .meta {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--mute);
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 16px;
+    font-weight: 650;
+    border: 1px solid transparent;
+    cursor: default;
+    user-select: none;
+  }
+  .btn-help {
+    background: linear-gradient(180deg, #8a424a, var(--help-deep));
+    color: #fff8f6;
+    font-size: 28px;
+    letter-spacing: 0.08em;
+    min-height: 88px;
+    box-shadow: 0 10px 24px rgba(92, 42, 48, 0.22);
+  }
+  .btn-help.easy {
+    min-height: 150px;
+    font-size: 34px;
+    border-radius: 22px;
+  }
+  .btn-protect {
+    background: linear-gradient(180deg, #4a6a60, var(--sage-deep));
+    color: #f4fff9;
+    font-size: 15px;
+    min-height: 48px;
+    letter-spacing: 0.04em;
+  }
+  .btn-call {
+    background: linear-gradient(180deg, #516e65, #3a564e);
+    color: #f4fff9;
+    font-size: 15px;
+    min-height: 46px;
+  }
+  .btn-secondary {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink-soft);
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .btn-gold {
+    background: linear-gradient(180deg, #c4a66a, #9a8254);
+    color: #1f1a12;
+    font-size: 15px;
+    min-height: 48px;
+  }
+  .btn-ok {
+    background: linear-gradient(180deg, #3f8a64, #2a5f46);
+    color: #f3fff8;
+    font-size: 20px;
+    min-height: 72px;
+    letter-spacing: 0.02em;
+  }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .list { display: grid; gap: 8px; }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 12px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .row .l { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .row .s { font-size: 11px; color: var(--mute); margin-top: 2px; }
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    background: rgba(154,130,84,0.08);
+  }
+  .badge.warn { color: #6b3d2e; background: rgba(180, 90, 50, 0.1); border-color: rgba(180,90,50,0.25); }
+  .badge.ok { color: var(--ok); background: rgba(47,107,79,0.1); border-color: rgba(47,107,79,0.25); }
+
+  .strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .stat .n { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .stat .k { margin-top: 2px; font-size: 10px; color: var(--mute); letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .hairline { height: 1px; background: var(--line); margin: 2px 0 8px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin: 2px 0 2px;
+  }
+
+  /* Phase visibility */
+  [data-phase] { display: none; }
+  body[data-show="p1"] [data-phase="p1"],
+  body[data-show="p2"] [data-phase="p2"],
+  body[data-show="onboard"] [data-phase="onboard"],
+  body[data-show="both"] [data-phase] { display: grid; }
+
+  body[data-show="p1"] #banner-p1,
+  body[data-show="p2"] #banner-p2,
+  body[data-show="onboard"] #banner-onboard,
+  body[data-show="both"] #banner-both { display: grid; }
+  .phase-banner { display: none; }
+
+  .choice {
+    display: grid;
+    gap: 10px;
+  }
+  .choice-card {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 14px 14px 12px;
+  }
+  .choice-card.selected {
+    border-color: rgba(154, 130, 84, 0.75);
+    box-shadow: 0 0 0 3px rgba(154, 130, 84, 0.12);
+    background: #fffdf8;
+  }
+  .choice-card .t {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .choice-card .d {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--mute);
+    line-height: 1.35;
+  }
+  .choice-card .tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin: 8px 0 4px;
+  }
+  .dots span {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(120,110,95,0.25);
+  }
+  .dots span.on { background: var(--gold); }
+  .continue {
+    margin-top: auto;
+    background: linear-gradient(180deg, #2a2825, #1a1816);
+    color: #f7f3ea;
+    border: 1px solid rgba(154,130,84,0.35);
+    border-radius: 16px;
+    min-height: 52px;
+    font-weight: 650;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .legend {
+    margin-top: 36px;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .legend .box {
+    border: 1px solid #3a3630;
+    border-radius: 16px;
+    padding: 16px;
+    background: #1a1816;
+  }
+  .legend h3 {
+    font-size: 14px;
+    color: var(--gold-soft);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .legend ul { padding-left: 18px; color: var(--page-mute); font-size: 13px; }
+  .legend li { margin: 5px 0; }
+  .legend code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #d8d0c3;
+  }
+
+  footer.note {
+    margin-top: 28px;
+    color: #7d766c;
+    font-size: 12px;
+  }
+
+  @media (max-width: 720px) {
+    :root { --phone-w: min(320px, 92vw); --phone-h: 640px; }
+  }
+</style>
+</head>
+<body data-show="both">
+  <div class="wrap">
+    <div class="eyebrow">GMG Shield · UI concept · 2026-09-14</div>
+    <h1>Two phases. One app.</h1>
+    <p class="lede">
+      Signup picks <strong style="color:#e8e0d4;font-weight:600">Easy</strong> or <strong style="color:#e8e0d4;font-weight:600">Standard</strong>. Phase 1 ships the scam spine.
+      Phase 2 unlocks <strong style="color:#e8e0d4;font-weight:600">Senior Care</strong> as a paid/family upgrade:
+      Easy density + Peace of Mind — still GMG Shield, never a second store listing.
+    </p>
+
+    <div class="toolbar">
+      <div class="seg" role="tablist" aria-label="Phase view">
+        <button type="button" data-set="onboard" aria-pressed="false">Signup</button>
+        <button type="button" data-set="p1" aria-pressed="false">Phase 1 · Scam</button>
+        <button type="button" data-set="p2" aria-pressed="false">Phase 2 · Care</button>
+        <button type="button" data-set="both" aria-pressed="true">Both</button>
+      </div>
+      <span class="hint">Click phones are static mockups — hierarchy + density only.</span>
+    </div>
+
+    <div id="banner-p1" class="phase-banner">
+      <strong>Phase 1 — Scam Shield (ship first)</strong>
+      <p>Default store look. Standard density. Protect, filters, labels, HELP, Personal/Trusted. No medical dashboard energy. Metric: scammer aborts.</p>
+      <div class="chips">
+        <span class="chip">Standard density default</span>
+        <span class="chip">Personal · Trusted</span>
+        <span class="chip">Protect · Filter · Labels</span>
+        <span class="chip">SafeCall when live</span>
+      </div>
+    </div>
+    <div id="banner-p2" class="phase-banner">
+      <strong>Phase 2 — Senior Care upgrade</strong>
+      <p>Same binary. Unlocks Easy home (giant HELP), daily I’m okay, Trusted peace strip, Falls guide. Sold as family upgrade — not “grandma mode” in copy.</p>
+      <div class="chips">
+        <span class="chip">Easy density</span>
+        <span class="chip">I’m okay check-in</span>
+        <span class="chip">Peace strip for Trusted</span>
+        <span class="chip">Falls honesty (Watch)</span>
+      </div>
+    </div>
+    <div id="banner-onboard" class="phase-banner">
+      <strong>Signup — Easy mode on onboarding (locked)</strong>
+      <p>After Personal / Trusted, add <strong style="color:#e8e0d4">How should this phone look?</strong> — <em>Easy</em> (big buttons, giant HELP) or <em>Standard</em> (more tools on home). Free for everyone. Change later in Settings. Suggested default: Personal → Easy, Trusted → Standard.</p>
+      <div class="chips">
+        <span class="chip">Step after role pick</span>
+        <span class="chip">Easy · Standard</span>
+        <span class="chip">Free · not paywalled</span>
+        <span class="chip">Switch anytime in Settings</span>
+      </div>
+    </div>
+    <div id="banner-both" class="phase-banner">
+      <strong>Split the jobs, keep one icon</strong>
+      <p>Signup picks density. Phase 1 = scam spine. Phase 2 Care = check-in / peace strip upgrade. Tokens stay ivory / soft gold / soft burgundy / sage.</p>
+    </div>
+
+    <div class="board">
+      <!-- ONBOARD: role -->
+      <div class="col" data-phase="onboard">
+        <h2>Signup · Who is this phone for?</h2>
+        <p class="sub">Existing step — Personal / Trusted (never Senior/Caretaker)</p>
+        <div class="phone"><div class="notch"></div><div class="phone-inner">
+          <div class="status"><span>9:41</span><span>▌▌▌ 🔋</span></div>
+          <div class="screen">
+            <div class="brand">
+              <div class="wordmark">GMG SHIELD</div>
+            </div>
+            <div class="dots"><span></span><span class="on"></span><span></span><span></span><span></span></div>
+            <div class="title-row" style="margin-bottom:14px">
+              <h3>Who is this phone for?</h3>
+              <p>You can change this later</p>
+            </div>
+            <div class="choice grow">
+              <div class="choice-card selected">
+                <div class="t">Personal</div>
+                <div class="d">This is my phone. Big HELP, call my person, scam protection.</div>
+              </div>
+              <div class="choice-card">
+                <div class="t">Trusted contact</div>
+                <div class="d">I help someone else. Approve unknown callers for them.</div>
+              </div>
+            </div>
+            <div class="continue">Continue</div>
+            <div style="height:10px"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- ONBOARD: easy mode -->
+      <div class="col" data-phase="onboard">
+        <h2>Signup · Easy mode (NEW)</h2>
+        <p class="sub">Right after role — free density pick</p>
+        <div class="phone"><div class="notch"></div><div class="phone-inner">
+          <div class="status"><span>9:41</span><span>▌▌▌ 🔋</span></div>
+          <div class="screen">
+            <div class="brand">
+              <div class="wordmark">GMG SHIELD</div>
+            </div>
+            <div class="dots"><span></span><span></span><span class="on"></span><span></span><span></span></div>
+            <div class="title-row" style="margin-bottom:14px">
+              <h3>How should this phone look?</h3>
+              <p>Pick what feels easiest. Change anytime.</p>
+            </div>
+            <div class="choice grow">
+              <div class="choice-card selected">
+                <div class="t">Easy</div>
+                <div class="d">Giant HELP. Fewer choices on the home screen. Best for simple daily use.</div>
+                <div class="tag">Recommended for Personal</div>
+              </div>
+              <div class="choice-card">
+                <div class="t">Standard</div>
+                <div class="d">More tools on home — Protect, filters status, history-ready. Clean modern look.</div>
+                <div class="tag">Recommended for Trusted</div>
+              </div>
+            </div>
+            <div class="continue">Continue</div>
+            <div style="height:10px"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- ONBOARD: easy confirmed mini home -->
+      <div class="col" data-phase="onboard">
+        <h2>Signup · After Easy pick</h2>
+        <p class="sub">Same onboard flow — name → trusted → password → Begin</p>
+        <div class="phone"><div class="notch"></div><div class="phone-inner">
+          <div class="status"><span>9:41</span><span>▌▌▌ 🔋</span></div>
+          <div class="screen">
+            <div class="brand">
+              <div class="wordmark">GMG SHIELD</div>
+              <span class="mode-pill">Easy</span>
+            </div>
+            <div class="dots"><span></span><span></span><span></span><span class="on"></span><span></span></div>
+            <div class="title-row" style="margin-bottom:12px">
+              <h3>Your name</h3>
+              <p>Layout: Easy · role: Personal</p>
+            </div>
+            <div class="card" style="margin-bottom:10px">
+              <div style="font-size:13px;color:var(--mute);margin-bottom:6px">Name</div>
+              <div style="font-size:18px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:8px">Margaret</div>
+            </div>
+            <div class="card" style="background:#fffdf8;border-color:rgba(154,130,84,0.4)">
+              <h4>Easy is on</h4>
+              <p class="meta">Home will use big HELP. You can switch to Standard in Settings → Display.</p>
+            </div>
+            <div class="grow"></div>
+            <div class="continue">Continue</div>
+            <div style="height:10px"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- P1 Personal Standard -->
+      <div class="col" data-phase="p1">
+        <h2>P1 · Personal · Standard</h2>
+        <p class="sub">Higher appeal home — tools first, HELP present not dominant</p>
+        <div class="phone"><div class="notch"></div><div class="phone-inner">
+          <div class="status"><span>9:41</span><span>▌▌▌ 🔋</span></div>
+          <div class="screen">
+            <div class="brand">
+              <div class="wordmark">GMG SHIELD</div>
+              <span class="mode-pill">Personal</span>
+              <span class="free">Free</span>
+            </div>
+            <div class="title-row" style="margin-bottom:10px">
+              <h3>Protection</h3>
+              <p>Unknowns quiet · family on call</p>
+            </div>
+            <div class="stack">
+              <div class="card">
+                <h4>Live protection</h4>
+                <p class="meta">Call labels on · SMS filter on · 1 trusted</p>
+                <div class="strip" style="margin-top:10px">
+                  <div class="stat"><div class="n">On</div><div class="k">Labels</div></div>
+                  <div class="stat"><div class="n">On</div><div class="k">Filter</div></div>
+                  <div class="stat"><div class="n">1</div><div class="k">Trusted</div></div>
+                </div>
+              </div>
+              <div class="btn btn-protect">Protect Call</div>
+              <div class="row2">
+                <div class="btn btn-secondary">Not sure</div>
+                <div class="btn btn-call">Call Pat</div>
+              </div>
+              <div class="row2">
+                <div class="btn btn-secondary">Message</div>
+                <div class="btn btn-secondary">Code</div>
+              </div>
+              <div class="btn btn-help" style="min-height:64px;font-size:20px;margin-top:auto">HELP</div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tab on"><span class="ic">⌂</span>Home</div>
+            <div class="tab"><span class="ic">◷</span>History</div>
+            <div class="tab"><span class="ic">⚙</span>Settings</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- P1 Trusted Standard -->
+      <div class="col" data-phase="p1">
+        <h2>P1 · Trusted · Standard</h2>
+        <p class="sub">HITL edge — approve before code</p>
+        <div class="phone"><div class="notch"></div><div class="phone-inner">
+          <div class="status"><span>9:41</span><span>▌▌▌ 🔋</span></div>
+          <div class="screen">
+            <div class="brand">
+              <div class="wordmark">GMG SHIELD</div>
+              <span class="mode-pill">Trusted</span>
+            </div>
+            <div class="title-row" style="margin-bottom:10px">
+              <h3>Mom’s phone</h3>
+              <p>Waiting for family decisions</p>
+            </div>
+            <div class="stack">
+              <div class="card" style="border-color: rgba(154,130,84,0.45); background: #fffdf8;">
+                <h4>Incoming · unknown</h4>
+                <p class="meta">Wants to reach Mom · no free pitch</p>
+                <div class="row2" style="margin-top:12px">
+                  <div class="btn btn-secondary" style="min-height:48px;color:#6b4545;border-color:rgba(107,69,69,0.35)">Deny</div>
+                  <div class="btn btn-gold" style="min-height:48px">Approve</div>
+                </div>
+              </div>
+              <div class="section-label">Shortcuts</div>
+              <div class="row2">
+                <div class="btn btn-call">Call Mom</div>
+                <div class="btn btn-secondary">Text Mom</div>
+              </div>
+              <div class="btn btn-protect">Protect on my phone</div>
+              <div class="card grow" style="display:flex;flex-direction:column;justify-content:center">
+                <h4 style="color:var(--mute);font-weight:600">Activity</h4>
+                <p class="meta">Quiet until something needs you. Code appears only after Approve.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tab on"><span class="ic">⌂</span>Home</div>
+            <div class="tab"><span class="ic">☺</span>People</div>
+            <div class="tab"><span class="ic">◉</span>Activity</div>
+            <div class="tab"><span class="ic">⚙</span>Settings</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- P1 Settings split -->
+      <div class="col" data-phase="p1">
+        <h2>P1 · Settings · Scam spine</h2>
+        <p class="sub">Scam tools live here — Care is locked/teased</p>
+        <div class="phone"><div class="notch"></div><div class="phone-inner">
+          <div class="status"><span>9:41</span><span>▌▌▌ 🔋</span></div>
+          <div class="screen">
+            <div class="brand">
+              <div class="wordmark">GMG SHIELD</div>
+              <span class="free">Settings</span>
+            </div>
+            <div class="title-row" style="margin-bottom:12px">
+              <h3>Setup</h3>
+              <p>Finish these three for real protection</p>
+            </div>
+            <div class="list">
+              <div class="row"><div><div class="l">Call labels &amp; blocks</div><div class="s">iPhone Call Blocking</div></div><span class="badge ok">On</span></div>
+              <div class="row"><div><div class="l">SMS filter</div><div class="s">Unknown &amp; Spam → GMG</div></div><span class="badge ok">On</span></div>
+              <div class="row"><div><div class="l">Trusted contact</div><div class="s">Pat · +1 ··· 7808</div></div><span class="badge">1 / 1</span></div>
+              <div class="row"><div><div class="l">Personal lock</div><div class="s">6-digit · optional</div></div><span class="badge">Off</span></div>
+              <div class="row" style="opacity:0.92;border-style:dashed"><div><div class="l">Senior Care</div><div class="s">Check-in · Easy home · Peace</div></div><span class="badge warn">Upgrade</span></div>
+              <div class="row"><div><div class="l">Display</div><div class="s">Easy · set at signup</div></div><span class="badge">Easy</span></div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tab"><span class="ic">⌂</span>Home</div>
+            <div class="tab"><span class="ic">◷</span>History</div>
+            <div class="tab on"><span class="ic">⚙</span>Settings</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- P2 Personal Easy + Check-in -->
+      <div class="col" data-phase="p2">
+        <h2>P2 · Personal · Easy + Care</h2>
+        <p class="sub">Upgrade home — HELP owns the glass; I’m okay is calm</p>
+        <div class="phone"><div class="notch"></div><div class="phone-inner">
+          <div class="status"><span>9:41</span><span>▌▌▌ 🔋</span></div>
+          <div class="screen">
+            <div class="brand">
+              <div class="wordmark">GMG SHIELD</div>
+              <span class="mode-pill">Personal</span>
+              <span class="free" style="border-color:rgba(154,130,84,0.5);color:var(--gold)">Care</span>
+            </div>
+            <div class="stack">
+              <div class="card" style="padding:12px 14px">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <div>
+                    <h4>Today’s check-in</h4>
+                    <p class="meta">Window open · family only sees time</p>
+                  </div>
+                  <span class="badge warn">Due</span>
+                </div>
+                <div class="btn btn-ok" style="margin-top:10px">I’m okay</div>
+              </div>
+              <div class="btn btn-help easy grow">HELP</div>
+              <div class="row2">
+                <div class="btn btn-secondary" style="min-height:52px;font-size:15px">Not sure</div>
+                <div class="btn btn-call" style="min-height:52px;font-size:15px">Call Pat</div>
+              </div>
+              <div class="row2">
+                <div class="btn btn-protect" style="min-height:44px;font-size:13px">Protect</div>
+                <div class="btn btn-secondary" style="min-height:44px">Message · Code</div>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tab on"><span class="ic">⌂</span>Home</div>
+            <div class="tab"><span class="ic">◷</span>History</div>
+            <div class="tab"><span class="ic">⚙</span>Settings</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- P2 Trusted Peace -->
+      <div class="col" data-phase="p2">
+        <h2>P2 · Trusted · Peace strip</h2>
+        <p class="sub">Dignity dashboard — time + battery, not a stalker map</p>
+        <div class="phone"><div class="notch"></div><div class="phone-inner">
+          <div class="status"><span>9:41</span><span>▌▌▌ 🔋</span></div>
+          <div class="screen">
+            <div class="brand">
+              <div class="wordmark">GMG SHIELD</div>
+              <span class="mode-pill">Trusted</span>
+              <span class="free" style="border-color:rgba(154,130,84,0.5);color:var(--gold)">Care</span>
+            </div>
+            <div class="title-row" style="margin-bottom:10px">
+              <h3>Peace of Mind</h3>
+              <p>Mom · last check-in today 10:12a</p>
+            </div>
+            <div class="stack">
+              <div class="strip">
+                <div class="stat"><div class="n">OK</div><div class="k">Check-in</div></div>
+                <div class="stat"><div class="n">64%</div><div class="k">Battery</div></div>
+                <div class="stat"><div class="n">2h</div><div class="k">Last seen</div></div>
+              </div>
+              <div class="card">
+                <h4>No map. No live track.</h4>
+                <p class="meta">You get missed check-in, low battery, and HELP. Location only if she sends HELP or you both enabled missed-check location.</p>
+              </div>
+              <div class="section-label">Also protecting</div>
+              <div class="row"><div><div class="l">Scam gate</div><div class="s">Unknowns still need you</div></div><span class="badge ok">Live</span></div>
+              <div class="row2">
+                <div class="btn btn-call">Call Mom</div>
+                <div class="btn btn-secondary">Text Mom</div>
+              </div>
+              <div class="card grow" style="display:flex;align-items:center">
+                <p class="meta" style="margin:0">Pending scam Approves still land on Home — Care does not bury HITL.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="tab on"><span class="ic">⌂</span>Home</div>
+            <div class="tab"><span class="ic">☺</span>People</div>
+            <div class="tab"><span class="ic">◉</span>Activity</div>
+            <div class="tab"><span class="ic">⚙</span>Settings</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- P2 Care settings -->
+      <div class="col" data-phase="p2">
+        <h2>P2 · Care settings</h2>
+        <p class="sub">Separate job from scam setup</p>
+        <div class="phone"><div class="notch"></div><div class="phone-inner">
+          <div class="status"><span>9:41</span><span>▌▌▌ 🔋</span></div>
+          <div class="screen">
+            <div class="brand">
+              <div class="wordmark">GMG SHIELD</div>
+              <span class="free" style="color:var(--gold);border-color:rgba(154,130,84,0.5)">Care</span>
+            </div>
+            <div class="title-row" style="margin-bottom:12px">
+              <h3>Senior Care</h3>
+              <p>Family upgrade · adult dignity</p>
+            </div>
+            <div class="list">
+              <div class="row"><div><div class="l">Daily I’m okay</div><div class="s">10:00a · 4h grace</div></div><span class="badge ok">On</span></div>
+              <div class="row"><div><div class="l">Missed → Trusted</div><div class="s">Push + SMS</div></div><span class="badge ok">On</span></div>
+              <div class="row"><div><div class="l">Battery alerts</div><div class="s">20% · 10%</div></div><span class="badge ok">On</span></div>
+              <div class="row"><div><div class="l">Easy home</div><div class="s">Giant HELP density</div></div><span class="badge">Easy</span></div>
+              <div class="row"><div><div class="l">Falls &amp; medical</div><div class="s">Watch guide · SOS · Medical ID</div></div><span class="badge">Guide</span></div>
+              <div class="row"><div><div class="l">Location on HELP</div><div class="s">Optional · off by default</div></div><span class="badge">Off</span></div>
+            </div>
+            <p class="meta" style="margin-top:12px;font-size:11px;color:var(--mute);padding:0 4px">Does not replace Apple Watch Fall Detection or a medical alert pendant.</p>
+          </div>
+          <div class="tabbar">
+            <div class="tab"><span class="ic">⌂</span>Home</div>
+            <div class="tab"><span class="ic">◷</span>History</div>
+            <div class="tab on"><span class="ic">⚙</span>Settings</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="box">
+        <h3>Signup (locked)</h3>
+        <ul>
+          <li>Step: <strong style="color:#e8e0d4">How should this phone look?</strong></li>
+          <li><strong style="color:#e8e0d4">Easy</strong> or <strong style="color:#e8e0d4">Standard</strong> — free, not paywalled</li>
+          <li>Suggest Easy for Personal, Standard for Trusted</li>
+          <li>Still changeable in Settings → Display</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Phase 1 ship face</h3>
+        <ul>
+          <li>Store screenshots can show both densities</li>
+          <li>Copy: family scam protection — not “for seniors”</li>
+          <li>Senior Care row = check-in/peace upgrade tease</li>
+          <li>Keep SafeCall trunk as effectiveness rank-1 under the hood</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Phase 2 upgrade</h3>
+        <ul>
+          <li>Unlock Easy density + check-in + peace strip</li>
+          <li>Never user-facing “Senior/Caretaker/Grandma”</li>
+          <li>Same household, same edge, same HELP</li>
+          <li>Falls = honesty guide, not phone fall AI</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Visual system (locked)</h3>
+        <ul>
+          <li>Ivory canvas · soft gold wordmark</li>
+          <li>HELP soft burgundy · Call/Protect sage</li>
+          <li>No carnival neon · no toy fonts</li>
+          <li>Dynamic Type in production · mock is fixed for board clarity</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>File</h3>
+        <ul>
+          <li><code>SafeRing/docs/design/2026-09-14-gmg-shield-two-phase-ui-concept.html</code></li>
+          <li>Prior modes board: <code>2026-08-18-safecall-senior-caretaker-ui.html</code></li>
+          <li>Peace spec: Drive Dignity Doc + local Peace-of-Mind MD</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="note">
+      Concept only — not production Swift/Compose. Open this file in a browser. Toggle Phase 1 / Phase 2 / Both above.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var body = document.body;
+      var buttons = document.querySelectorAll(".seg button[data-set]");
+      function apply( which ) {
+        body.setAttribute("data-show", which);
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-set") === which ? "true" : "false");
+        });
+        try { localStorage.setItem("gmg-shield-ui-phase", which); } catch (e) {}
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () { apply(b.getAttribute("data-set")); });
+      });
+      var saved = null;
+      try { saved = localStorage.getItem("gmg-shield-ui-phase"); } catch (e) {}
+      apply(saved === "p1" || saved === "p2" || saved === "both" || saved === "onboard" ? saved : "both");
+    })();
+  </script>
+</body>
+</html>

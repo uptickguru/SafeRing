@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Call-screen UI concepts — RoboKiller-style vs SafeRing</title>
+<style>
+  :root { font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; padding: 24px; background: #1a1a1a; color: #eee; }
+  h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 8px; }
+  .sub { color: #aaa; font-size: 0.9rem; margin-bottom: 24px; max-width: 720px; line-height: 1.45; }
+  .grid { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+  .col { width: 280px; }
+  .label { text-align: center; font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; letter-spacing: 0.04em; }
+  .label span { display: block; font-weight: 400; color: #888; font-size: 0.75rem; margin-top: 4px; }
+  .phone {
+    width: 280px; height: 560px; border-radius: 36px; overflow: hidden;
+    border: 3px solid #333; position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+  }
+  .status { height: 44px; display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 6px; font-size: 12px; font-weight: 600; opacity: 0.9; }
+  .rk { background: linear-gradient(180deg, #0d1b2a 0%, #1b2838 40%, #0a0a0a 100%); }
+  .sr { background: linear-gradient(180deg, #f7f6f4 0%, #efece8 100%); color: #2a2826; }
+  .rk .status { color: #fff; }
+  .sr .status { color: #222; }
+  .badge {
+    margin: 18px auto 8px; width: fit-content; padding: 6px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+  }
+  .rk .badge { background: #c62828; color: #fff; }
+  .sr .badge { background: #7a3840; color: #fff; }
+  .num { text-align: center; font-size: 1.35rem; font-weight: 500; margin: 8px 16px; }
+  .rk .num { color: #fff; }
+  .name { text-align: center; font-size: 0.95rem; margin: 0 20px 16px; line-height: 1.35; }
+  .rk .name { color: #ffcdd2; }
+  .sr .name { color: #5c4a3a; }
+  .card {
+    margin: 12px 16px; padding: 14px; border-radius: 16px; font-size: 0.8rem; line-height: 1.4;
+  }
+  .rk .card { background: rgba(255,255,255,0.08); color: #ddd; border: 1px solid rgba(255,255,255,0.1); }
+  .sr .card { background: #fff; border: 1px solid #e0dcd4; color: #444; }
+  .actions { position: absolute; left: 0; right: 0; bottom: 36px; display: flex; justify-content: center; gap: 28px; }
+  .btn {
+    width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; text-align: center; flex-direction: column; gap: 2px;
+  }
+  .decline { background: #c62828; color: #fff; }
+  .accept { background: #2e7d32; color: #fff; }
+  .help { background: #7a3840; color: #fff; width: 72px; height: 72px; }
+  .ghost { background: #c4a574; color: #fff; }
+  .note {
+    margin-top: 28px; max-width: 640px; margin-left: auto; margin-right: auto;
+    padding: 16px 18px; background: #2a2a2a; border-radius: 12px; border-left: 4px solid #c4a574;
+    font-size: 0.88rem; line-height: 1.5; color: #ccc;
+  }
+  .note strong { color: #fff; }
+  table { width: 100%; max-width: 720px; margin: 24px auto; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { border: 1px solid #333; padding: 10px 12px; text-align: left; }
+  th { background: #252525; }
+  td { background: #1e1e1e; color: #ccc; }
+</style>
+</head>
+<body>
+  <h1>Call-screen concepts (not production screenshots)</h1>
+  <p class="sub">
+    <strong>RoboKiller-style</strong> = spam verdict on the <em>system-looking</em> incoming screen (label + block/screen before you talk).
+    <strong>SafeRing-style</strong> = family tripwire: risk opinion + big path to your person.
+    Neither is a free-drawn layer painted on top of Apple’s Phone app for normal carrier calls — see note below.
+    (“Savi” wasn’t a clear public match in search; treat left as industry spam-blocker pattern.)
+  </p>
+
+  <div class="grid">
+    <div class="col">
+      <div class="label">ROBOKILLER-CLASS<span>Spam ID + screen unknown</span></div>
+      <div class="phone rk">
+        <div class="status">Incoming call</div>
+        <div class="badge">⚠ SPAM LIKELY</div>
+        <div class="num">+1 (800) 555-0199</div>
+        <div class="name">Robocall pattern match<br/>Audio fingerprint: high risk</div>
+        <div class="card">
+          <strong style="color:#fff">What their product does</strong><br/>
+          • Big red/green spam verdict on caller ID<br/>
+          • Optional: answer-bot / “say your name” before ring<br/>
+          • Blocks from huge shared DB<br/>
+          • Android: often default SMS / deep roles
+        </div>
+        <div class="actions">
+          <div class="btn decline">Block</div>
+          <div class="btn accept">Accept</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="label">SAFERING TARGET<span>Opinion + family path</span></div>
+      <div class="phone sr">
+        <div class="status">Incoming · SafeRing</div>
+        <div class="badge">CAUTION</div>
+        <div class="num">Unknown number</div>
+        <div class="name">We don’t recognize this caller.<br/>If they want money or secrecy — don’t trust them.</div>
+        <div class="card">
+          <strong style="color:#2a2826">SafeRing opinion</strong><br/>
+          • Unknown · not in your people<br/>
+          • Hang up if gift cards / IRS / “don’t tell”<br/>
+          • Your person: <strong>Kevin</strong>
+        </div>
+        <div class="actions">
+          <div class="btn decline">End</div>
+          <div class="btn help">HELP<br/>text</div>
+          <div class="btn ghost">Call<br/>Kevin</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th></th><th>RoboKiller-class</th><th>SafeRing (honest)</th></tr>
+    <tr><td>Job</td><td>Stop spam ring / mark spam</td><td>Protect senior + get family</td></tr>
+    <tr><td>“Overlay” feel</td><td>Label on system call UI + their screening flow</td><td>Label via Call Directory / Live Caller ID; full SafeRing chrome only where OS allows</td></tr>
+    <tr><td>After answer</td><td>Optional bots / listen features (their stack)</td><td>iPhone: after hangup check-in. Live mid-call overlay on carrier Phone = <strong>not allowed</strong></td></tr>
+    <tr><td>Primary button</td><td>Block / Accept</td><td>HELP / Call my person</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Hard limit (iPhone carrier calls):</strong> Third-party apps <strong>cannot</strong> draw an arbitrary UI on top of the system Phone in-call screen after you answer a normal cell/SignalWire PSTN call.
+    Apple allows: <strong>Call Directory labels</strong>, <strong>Live Caller ID</strong>, <strong>Silence Unknown</strong>, <strong>CallKit only if we are the VoIP app</strong>, and <strong>our UI after the call</strong> (or notifications).
+    <br/><br/>
+    <strong>Android:</strong> Caller-ID &amp; spam screening + notifications get closest to “opinion at ring.” True full-screen takeover usually means becoming the <strong>default Phone app</strong> — a different product.
+    <br/><br/>
+    <strong>What we can build next that’s real:</strong> richer Call Directory / Live Caller ID text (“SafeRing: caution”), stronger after-answer-adjacent flows where legal (Android screened path + post-connect notification), and the right-hand SafeRing concept as our in-app / post-call / notification design — not a fake Phone overlay.
+  </div>
+</div>
+</body>
+</html>
