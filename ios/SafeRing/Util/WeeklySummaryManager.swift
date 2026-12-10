@@ -25,7 +25,7 @@ enum WeeklySummaryManager {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [notificationId])
         let content = UNMutableNotificationContent()
-        content.title = "SafeRing weekly check-in"
+        content.title = "ScammedNot weekly check-in"
         content.body = "Tap to review protection for this week."
         content.sound = .default
         var dc = DateComponents()

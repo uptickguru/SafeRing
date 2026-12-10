@@ -75,7 +75,7 @@ struct ProtectionCardContent: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text("HumanAnswer")
+                Text("ScammedNot")
                     .font(.system(size: 13, weight: .semibold, design: .default))
                     .tracking(2)
                     .foregroundStyle(Color(red: 0.62, green: 0.52, blue: 0.34))
@@ -223,7 +223,7 @@ enum ProtectionCardPrinter {
         let printVC = UIPrintInteractionController.shared
         let info = UIPrintInfo.printInfo()
         info.outputType = .general
-        info.jobName = "HumanAnswer protection card"
+        info.jobName = "ScammedNot protection card"
         info.orientation = .portrait
         printVC.printInfo = info
         printVC.printingItem = img

@@ -1,7 +1,7 @@
 import Foundation
 import CallKit
 
-/// CallKit Call Directory extension for GMG Shield.
+/// CallKit Call Directory extension for ScammedNot.
 ///
 /// # Architecture
 /// This extension reads scam numbers from a shared file-based store in the app group container.

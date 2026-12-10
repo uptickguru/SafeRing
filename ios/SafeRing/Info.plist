@@ -2,8 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>online.db1k.safering.ios.sync-scam-data</string>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>ScammedNot</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -20,8 +26,6 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>NSContactsUsageDescription</key>
-	<string>SafeRing uses Contacts only so you can pick the trusted person we should text when you tap Help. We do not upload your address book.</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>sgnl</string>
@@ -30,10 +34,8 @@
 		<string>facetime-audio</string>
 		<string>tel</string>
 	</array>
-	<key>BGTaskSchedulerPermittedIdentifiers</key>
-	<array>
-		<string>online.db1k.safering.ios.sync-scam-data</string>
-	</array>
+	<key>NSContactsUsageDescription</key>
+	<string>ScammedNot uses Contacts only so you can pick the trusted person we should text when you tap Help. We do not upload your address book.</string>
 	<key>UIRequiresFullScreen</key>
 	<true/>
 	<key>UIStatusBarHidden</key>

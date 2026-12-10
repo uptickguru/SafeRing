@@ -1,6 +1,6 @@
 import Foundation
 
-/// Live Caller ID Lookup extension for GMG Shield.
+/// Live Caller ID Lookup extension for ScammedNot.
 ///
 /// # Architecture
 /// This extension provides network-backed caller ID identification for iOS 18+.

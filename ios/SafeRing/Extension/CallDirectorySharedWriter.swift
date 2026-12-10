@@ -119,9 +119,9 @@ enum CallDirectorySharedWriter {
     /// These won't affect real people. User can replace with a real test phone.
     static func seedDemoList() -> Int {
         let demo = [
-            Entry(phoneDigits: "15555550100", block: false, label: "HumanAnswer"),
+            Entry(phoneDigits: "15555550100", block: false, label: "ScammedNot"),
             Entry(phoneDigits: "15555550101", block: true, label: "HumanAnswer block"),
-            Entry(phoneDigits: "15555550102", block: false, label: "HumanAnswer"),
+            Entry(phoneDigits: "15555550102", block: false, label: "ScammedNot"),
         ]
         var manual = loadManual()
         for d in demo {

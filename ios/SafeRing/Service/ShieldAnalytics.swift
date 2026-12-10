@@ -22,7 +22,7 @@ enum ShieldAnalytics {
             ]) { _, n in n },
             "client": "gmg-shield-ios/\(AppConfig.buildNumber)",
         ]
-        NSLog("[GMG Shield] analytics event=%@ ", name)
+        NSLog("[ScammedNot] analytics event=%@ ", name)
         enqueue(payload)
         flushAsync()
     }
@@ -121,9 +121,9 @@ enum ShieldAnalytics {
                 lock.lock()
                 saveQueue([])
                 lock.unlock()
-                NSLog("[GMG Shield] analytics flush ok count=%d", batch.count)
+                NSLog("[ScammedNot] analytics flush ok count=%d", batch.count)
             } else {
-                NSLog("[GMG Shield] analytics flush fail code=%d", code)
+                NSLog("[ScammedNot] analytics flush fail code=%d", code)
             }
         }.resume()
     }

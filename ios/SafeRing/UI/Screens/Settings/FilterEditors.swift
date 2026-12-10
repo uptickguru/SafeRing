@@ -12,7 +12,7 @@ struct KeywordEditorView: View {
         NavigationStack {
             List {
                 Section {
-                    Text("If a text contains any of these phrases, SafeRing marks it Junk (when SMS Filtering is on).")
+                    Text("If a text contains any of these phrases, ScammedNot marks it Junk (when SMS Filtering is on).")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -37,7 +37,7 @@ struct KeywordEditorView: View {
                             persist()
                         }
                     }
-                    Button("Reset to GMG Shield defaults") {
+                    Button("Reset to ScammedNot defaults") {
                         keywords = FilterRulesStore.defaultKeywords
                         persist()
                     }

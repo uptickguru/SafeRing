@@ -152,7 +152,7 @@ struct LessonsView: View {
             header(title: "Family Password", icon: "person.2", color: .accentColor)
 
             lessonCard(icon: "person.fill", title: "Pick a Trusted Family Member", body: "Choose one person you trust. They can help you when you're unsure.")
-            lessonCard(icon: "phone.fill", title: "Use the App to Check", body: "When in doubt, use SafeRing to check the number first.")
+            lessonCard(icon: "phone.fill", title: "Use the App to Check", body: "When in doubt, use ScammedNot to check the number first.")
             lessonCard(icon: "shield.checkmark", title: "Ask Before You Call", body: "Before calling anyone, ask your trusted person: 'Should I call this number?'")
 
             Divider()

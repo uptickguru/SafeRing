@@ -107,7 +107,7 @@ struct ProtectModeView: View {
             }
             .padding(.top, 24)
             .background(Color(red: 0.97, green: 0.965, blue: 0.955).ignoresSafeArea())
-            .navigationTitle("HumanAnswer")
+            .navigationTitle("ScammedNot")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Design tokens and theme constants for GMG Shield.
+/// Design tokens and theme constants for ScammedNot.
 ///
 /// # Senior-Friendly Design
 /// - Large text sizes (body minimum 17pt)
@@ -108,7 +108,7 @@ extension View {
     }
 }
 
-/// GMG Shield visual language — calm, large, high-contrast, fills the phone.
+/// ScammedNot visual language — calm, large, high-contrast, fills the phone.
 
 
 // MARK: - Elegant SafeRing tokens (hard RGB — never muddy asset colors)
