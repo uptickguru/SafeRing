@@ -43,7 +43,7 @@ struct OnboardingView: View {
 
                 if let errorMessage {
                     Text(errorMessage)
-                        .font(SR.font(16, .medium))
+                        .font(SR.font(18, .medium))
                         .foregroundStyle(SR.help)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, side)
@@ -74,7 +74,7 @@ struct OnboardingView: View {
                         errorMessage = nil
                         withAnimation(.easeInOut(duration: 0.18)) { step -= 1 }
                     }
-                    .font(SR.font(16, .medium))
+                    .font(SR.font(18, .medium))
                     .foregroundStyle(SR.mute)
                     .frame(height: 44)
                 } else {
@@ -131,7 +131,7 @@ struct OnboardingView: View {
 
     private var nameStep: some View {
         formShell(title: "Your name", hint: "Your person sees this in the alert.") {
-            field("Example: Helen", text: $household.ownerDisplayName)
+            labeledField("Name", placeholder: "Example: Helen", text: $household.ownerDisplayName)
                 .textContentType(.name)
         }
     }
@@ -139,14 +139,14 @@ struct OnboardingView: View {
     private var personStep: some View {
         formShell(title: "Who we reach", hint: "Usually a child or spouse.") {
             VStack(spacing: 12) {
-                field("Their name", text: $household.trustedContactName)
+                labeledField("Name", placeholder: "Their name", text: $household.trustedContactName)
                     .textContentType(.name)
-                field("Their phone number", text: $household.trustedContactNumber)
+                labeledField("Phone", placeholder: "Their phone number", text: $household.trustedContactNumber)
                     .keyboardType(.phonePad)
                     .textContentType(.telephoneNumber)
                 Button { showContacts = true } label: {
                     Text("Choose from Contacts")
-                        .font(SR.font(16, .medium))
+                        .font(SR.font(18, .medium))
                         .foregroundStyle(SR.ink)
                         .frame(maxWidth: .infinity)
                         .frame(height: 50)
@@ -166,8 +166,8 @@ struct OnboardingView: View {
     private var passwordStep: some View {
         formShell(title: "Family password", hint: "Ask them this if someone claims to be family. Not a bank PIN.") {
             VStack(spacing: 12) {
-                secure("Password", text: $password)
-                secure("Type it again", text: $passwordConfirm)
+                labeledSecure("Question", placeholder: "Family password", text: $password)
+                labeledSecure("Answer", placeholder: "Type it again", text: $passwordConfirm)
             }
         }
     }
@@ -179,7 +179,7 @@ struct OnboardingView: View {
                 .font(SR.font(28, .regular))
                 .foregroundStyle(SR.ink)
             Text(hint)
-                .font(SR.font(16, .regular))
+                .font(.body)
                 .foregroundStyle(SR.mute)
                 .fixedSize(horizontal: false, vertical: true)
             content()
@@ -189,21 +189,37 @@ struct OnboardingView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    private func field(_ placeholder: String, text: Binding<String>) -> some View {
-        TextField(placeholder, text: text)
-            .font(SR.font(20, .regular))
-            .padding(16)
-            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(SR.surface))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(SR.line, lineWidth: 0.8))
+    private func labeledField(_ label: String, placeholder: String, text: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(label)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(SR.ink)
+            TextField("", text: text, prompt: Text(placeholder).foregroundStyle(SR.mute))
+                .font(.title3)
+                .foregroundStyle(SR.ink)
+                .tint(SR.ink)
+                .padding(16)
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(SR.surface))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(SR.line, lineWidth: 0.8))
+                .accessibilityLabel(label)
+        }
     }
 
-    private func secure(_ placeholder: String, text: Binding<String>) -> some View {
-        SecureField(placeholder, text: text)
-            .font(SR.font(20, .regular))
-            .padding(16)
-            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(SR.surface))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(SR.line, lineWidth: 0.8))
-            .textContentType(.newPassword)
+    private func labeledSecure(_ label: String, placeholder: String, text: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(label)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(SR.ink)
+            TextField("", text: text, prompt: Text(placeholder).foregroundStyle(SR.mute))
+                .font(.title3)
+                .foregroundStyle(SR.ink)
+                .tint(SR.ink)
+                .padding(16)
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(SR.surface))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(SR.line, lineWidth: 0.8))
+                .autocorrectionDisabled()
+                .accessibilityLabel(label)
+        }
     }
 
     private func advance() {

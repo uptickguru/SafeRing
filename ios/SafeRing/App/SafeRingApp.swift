@@ -76,6 +76,8 @@ struct SafeRingApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
+                // Senior paper design is light-only: prevents dark-mode white
+                // text on light surfaces (build 198 readability bug).
                 if hasCompletedOnboarding && household.isConfigured {
                     ContentView()
                         .modelContainer(Self.sharedModelContainer)
@@ -90,6 +92,8 @@ struct SafeRingApp: App {
                     })
                 }
             }
+            .preferredColorScheme(.light)
+            .dynamicTypeSize(.large ... .accessibility2)
             .environmentObject(household)
             .onReceive(NotificationCenter.default.publisher(for: .saferingDidReset)) { _ in
                 hasCompletedOnboarding = false

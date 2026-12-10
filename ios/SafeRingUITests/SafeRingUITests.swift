@@ -191,4 +191,34 @@ final class ScammedNotSmokeUITests: XCTestCase {
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = "198-home-help"; shot.lifetime = .keepAlways; add(shot)
     }
+
+    func testOnboardingFieldsReadable() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-force-onboarding"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 8))
+        app.buttons["Continue"].tap()
+        let name = app.textFields["Name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap(); name.typeText("Helen")
+        snap(app, "199-name-filled")
+        app.buttons["Continue"].tap()
+        let person = app.textFields["Name"]
+        XCTAssertTrue(person.waitForExistence(timeout: 5))
+        person.tap(); person.typeText("Kevin")
+        let phone = app.textFields["Phone"]
+        phone.tap(); phone.typeText("2145550100")
+        snap(app, "199-person-filled")
+        app.buttons["Continue"].tap()
+        let q = app.textFields["Question"]
+        XCTAssertTrue(q.waitForExistence(timeout: 5))
+        q.tap(); q.typeText("bluebird")
+        let a = app.textFields["Answer"]
+        a.tap(); a.typeText("bluebird")
+        snap(app, "199-password-filled")
+    }
+    private func snap(_ app: XCUIApplication, _ name: String) {
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = name; shot.lifetime = .keepAlways; add(shot)
+    }
 }
