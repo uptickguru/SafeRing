@@ -49,7 +49,7 @@ enum BlocklistSync {
             for n in numbers {
                 if let d = CallDirectorySharedWriter.digitsOnly(n) {
                     FilterRulesStore.shared.addBlockedSender("+" + d)
-                    entries.append(.init(phoneDigits: d, block: true, label: "HumanAnswer block"))
+                    entries.append(.init(phoneDigits: d, block: true, label: "ScammedNot block"))
                 }
             }
             let count = CallDirectorySharedWriter.write(entries: entries + CallDirectorySharedWriter.readEntries())

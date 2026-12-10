@@ -370,7 +370,7 @@ struct ThreatActionView: View {
         case .doNotReply:
             return "This message has been flagged as a potential scam."
         case .looksOkStillVerify:
-            return "This call looks okay but SafeRing wants you to verify."
+            return "This call looks okay but ScammedNot wants you to verify."
         }
     }
 

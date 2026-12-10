@@ -23,7 +23,7 @@ struct ContentView: View {
         appearance.backgroundColor = barBG
         appearance.shadowColor = UIColor(white: 0, alpha: 0.08)
         let item = UITabBarItemAppearance()
-        let font = UIFont.systemFont(ofSize: 11, weight: .medium)
+        let font = UIFont.systemFont(ofSize: 13, weight: .medium)
         let muted = UIColor(red: 0.55, green: 0.53, blue: 0.50, alpha: 1)
         let selected = UIColor(red: 0.18, green: 0.17, blue: 0.16, alpha: 1)
         item.normal.iconColor = muted

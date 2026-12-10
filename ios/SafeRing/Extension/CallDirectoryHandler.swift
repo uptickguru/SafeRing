@@ -46,7 +46,7 @@ final class CallDirectoryHandler: CXCallDirectoryProvider {
             for scam in identified {
                 if let id = hashToIdentifier(scam.numberHash) {
                     let pct = Int(scam.riskScore * 100)
-                    let label = "SafeRing: \(scam.scamType) (\(pct)%)"
+                    let label = "ScammedNot: \(scam.scamType) (\(pct)%)"
                     context.addIdentificationEntry(withNextSequentialPhoneNumber: id, label: label)
                 }
             }

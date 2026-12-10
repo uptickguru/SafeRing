@@ -89,7 +89,7 @@ struct HomeView: View {
     private var header: some View {
         HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
-                Text("SAFERING")
+                Text("SCAMMEDNOT")
                     .font(SR.font(11, .semibold))
                     .tracking(3.0)
                     .foregroundStyle(SR.gold)

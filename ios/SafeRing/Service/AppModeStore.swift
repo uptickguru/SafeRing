@@ -1,7 +1,7 @@
 import Foundation
 import Combine
 
-/// App shell mode + free plan gates for HumanAnswer.
+/// App shell mode + free plan gates for ScammedNot.
 /// Free = Protect + filters; Personal/Trusted = + HELP person; Solo = screen-only, no trusted person.
 @MainActor
 final class AppModeStore: ObservableObject {

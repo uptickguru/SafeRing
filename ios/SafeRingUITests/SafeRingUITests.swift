@@ -168,3 +168,27 @@ final class SafeRingUITests: XCTestCase {
         XCTAssertTrue(reportButton.waitForExistence(timeout: 3))
     }
 }
+
+
+/// Build 198 smoke: launch fills screen, onboarding branded, HELP reachable.
+final class ScammedNotSmokeUITests: XCTestCase {
+    func testOnboardingBranding() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-force-onboarding"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["SCAMMEDNOT"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Continue"].exists)
+        XCTAssertFalse(app.staticTexts["SAFERING"].exists)
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "198-onboarding"; shot.lifetime = .keepAlways; add(shot)
+    }
+    func testHomeHelpReachable() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-hasCompletedOnboarding", "1"]
+        app.launch()
+        let help = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'HELP'")).firstMatch
+        XCTAssertTrue(help.waitForExistence(timeout: 8), "HELP button not reachable on Home")
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "198-home-help"; shot.lifetime = .keepAlways; add(shot)
+    }
+}

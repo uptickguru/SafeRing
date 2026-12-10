@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Wallet-sized printable card: what HumanAnswer watches + how to enable.
+/// Wallet-sized printable card: what ScammedNot watches + how to enable.
 /// Print via system printer dialog or Share → Print.
 struct PrintableProtectionCardView: View {
     @Environment(\.dismiss) private var dismiss
@@ -122,10 +122,10 @@ struct ProtectionCardContent: View {
                 .font(.system(size: 13, weight: .semibold))
 
             VStack(alignment: .leading, spacing: 4) {
-                step("1", "Settings → Apps → Messages → Unknown & Spam → Filter ON → HumanAnswer")
-                step("2", "Settings → Phone → Call Blocking → HumanAnswer ON")
-                step("3", "Settings → Phone → SMS/Call Reporting → HumanAnswer")
-                step("4", "Open HumanAnswer once after each update")
+                step("1", "Settings → Apps → Messages → Unknown & Spam → Filter ON → ScammedNot")
+                step("2", "Settings → Phone → Call Blocking → ScammedNot ON")
+                step("3", "Settings → Phone → SMS/Call Reporting → ScammedNot")
+                step("4", "Open ScammedNot once after each update")
             }
 
             HStack {
@@ -189,7 +189,7 @@ enum ProtectionCardPrinter {
             .background(Color(red: 0.97, green: 0.965, blue: 0.955))
         let renderer = ImageRenderer(content: view)
         renderer.scale = 2
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("HumanAnswer-protection-card.pdf")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("ScammedNot-protection-card.pdf")
         renderer.render { size, renderInContext in
             var box = CGRect(origin: .zero, size: cardSize)
             guard let pdf = CGContext(consumer: CGDataConsumer(url: url as CFURL)!, mediaBox: &box, nil) else { return }
@@ -240,7 +240,7 @@ enum ProtectionCardPrinter {
     @MainActor
     static func sharePDF() {
         let data = renderPDF()
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("HumanAnswer-card.pdf")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("ScammedNot-card.pdf")
         try? data.write(to: url)
         let ac = UIActivityViewController(activityItems: [url], applicationActivities: nil)
         guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,

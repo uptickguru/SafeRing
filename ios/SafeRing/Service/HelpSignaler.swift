@@ -73,7 +73,7 @@ final class HelpSignaler: ObservableObject {
         let name = household.ownerDisplayName
         let trusted = household.trustedContactName.isEmpty ? "there" : household.trustedContactName
         let body = """
-        SafeRing alert for \(trusted):
+        ScammedNot alert for \(trusted):
 
         \(name) — \(reason.shortLabel).
 

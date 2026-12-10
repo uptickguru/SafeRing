@@ -120,7 +120,7 @@ enum CallDirectorySharedWriter {
     static func seedDemoList() -> Int {
         let demo = [
             Entry(phoneDigits: "15555550100", block: false, label: "ScammedNot"),
-            Entry(phoneDigits: "15555550101", block: true, label: "HumanAnswer block"),
+            Entry(phoneDigits: "15555550101", block: true, label: "ScammedNot block"),
             Entry(phoneDigits: "15555550102", block: false, label: "ScammedNot"),
         ]
         var manual = loadManual()
@@ -139,7 +139,7 @@ enum CallDirectorySharedWriter {
         entries.append(contentsOf: loadManual())
         for s in FilterRulesStore.shared.blockedSenders {
             if let d = digitsOnly(s) {
-                entries.append(Entry(phoneDigits: d, block: true, label: "HumanAnswer block"))
+                entries.append(Entry(phoneDigits: d, block: true, label: "ScammedNot block"))
             }
         }
         return write(entries: entries)

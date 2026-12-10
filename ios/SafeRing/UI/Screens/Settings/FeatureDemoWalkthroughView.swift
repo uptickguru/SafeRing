@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// In-app demo: what each HumanAnswer feature watches and how to use it (senior-friendly).
+/// In-app demo: what each ScammedNot feature watches and how to use it (senior-friendly).
 struct FeatureDemoWalkthroughView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var page = 0
@@ -9,32 +9,32 @@ struct FeatureDemoWalkthroughView: View {
         DemoPage(
             title: "What Shield watches",
             icon: "shield.lefthalf.filled",
-            body: "HumanAnswer watches for scams on this phone — junk texts, bad callers, and moments when you ask for help. It does not replace the Phone app while it is ringing.",
+            body: "ScammedNot watches for scams on this phone — junk texts, bad callers, and moments when you ask for help. It does not replace the Phone app while it is ringing.",
             howTo: "Open the app once after every update so lists refresh."
         ),
         DemoPage(
             title: "Text Message Filter",
             icon: "message.badge.filled.fill",
             body: "Checks unknown SMS for block list, allow list, and scam keywords (gift cards, IRS, wire transfer, remote access…). Suspicious texts go to Junk — not a full inbox copy to the cloud.",
-            howTo: "Settings → Apps → Messages → Unknown & Spam → Filter Unknown Senders ON → HumanAnswer."
+            howTo: "Settings → Apps → Messages → Unknown & Spam → Filter Unknown Senders ON → ScammedNot."
         ),
         DemoPage(
             title: "Call Blocking & Labels",
             icon: "phone.down.circles.fill",
             body: "Feeds Apple a list of real phone numbers to block or label. Numbers come from reports, manual adds, and your block list — never fake hash-IDs.",
-            howTo: "Settings → Phone → Call Blocking & Identification → HumanAnswer ON. Open HumanAnswer once after changing the list."
+            howTo: "Settings → Phone → Call Blocking & Identification → ScammedNot ON. Open ScammedNot once after changing the list."
         ),
         DemoPage(
             title: "SMS/Call Reporting",
             icon: "exclamationmark.bubble.fill",
             body: "When you report a call or text (same list as Hiya/Savi), Shield can send the full message to your protection network and optionally block the sender.",
-            howTo: "Settings → Phone → SMS/Call Reporting → HumanAnswer. Then use Report on a junk thread."
+            howTo: "Settings → Phone → SMS/Call Reporting → ScammedNot. Then use Report on a junk thread."
         ),
         DemoPage(
             title: "After a call check-in",
             icon: "heart.text.square.fill",
             body: "After a connected call lasting about 8+ seconds ends, Shield can ask if you are OK — a quiet family tripwire, not a mid-ring popup.",
-            howTo: "Keep notifications allowed for HumanAnswer. Answer the sheet if something felt wrong."
+            howTo: "Keep notifications allowed for ScammedNot. Answer the sheet if something felt wrong."
         ),
         DemoPage(
             title: "HELP & Call person",

@@ -119,11 +119,11 @@ struct CallHistoryView: View {
     private var emptyMessage: String {
         switch selectedFilter {
         case .all:
-            return "Your call history will appear here. SafeRing automatically screens incoming calls for scam risks."
+            return "Your call history will appear here. ScammedNot automatically screens incoming calls for scam risks."
         case .suspicious:
-            return "Great news! No suspicious calls detected. SafeRing is working to keep you protected."
+            return "Great news! No suspicious calls detected. ScammedNot is working to keep you protected."
         case .blocked:
-            return "No calls have been blocked yet. SafeRing will automatically block known scam numbers."
+            return "No calls have been blocked yet. ScammedNot will automatically block known scam numbers."
         }
     }
 
