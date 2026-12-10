@@ -14,10 +14,14 @@
 		<dict>
 			<key>CFBundleIconFiles</key>
 			<array>
+				<string>icon-54x40</string>
+				<string>icon-81x60</string>
 				<string>icon-64x48</string>
 				<string>icon-96x72</string>
 				<string>icon-120x90</string>
 				<string>icon-180x135</string>
+				<string>icon-134x100</string>
+				<string>icon-148x110</string>
 			</array>
 			<key>CFBundleIconName</key>
 			<string>iMessage App Icon</string>
@@ -29,10 +33,14 @@
 		<dict>
 			<key>CFBundleIconFiles</key>
 			<array>
+				<string>icon-54x40</string>
+				<string>icon-81x60</string>
 				<string>icon-64x48</string>
 				<string>icon-96x72</string>
 				<string>icon-120x90</string>
 				<string>icon-180x135</string>
+				<string>icon-134x100</string>
+				<string>icon-148x110</string>
 			</array>
 			<key>CFBundleIconName</key>
 			<string>iMessage App Icon</string>
