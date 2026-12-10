@@ -3113,6 +3113,12 @@
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>CODE_SIGN_IDENTITY</key>
+				<string>Apple Distribution</string>
+				<key>CODE_SIGN_STYLE</key>
+				<string>Manual</string>
+				<key>DEVELOPMENT_TEAM</key>
+				<string>53DRV2V873</string>
 				<key>INFOPLIST_FILE</key>
 				<string>CallDirectoryHandler/Info.plist</string>
 				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
@@ -3127,6 +3133,8 @@
 				<string>online.db1k.safering.ios.CallDirectoryHandler</string>
 				<key>PRODUCT_NAME</key>
 				<string>CallDirectoryHandler</string>
+				<key>PROVISIONING_PROFILE_SPECIFIER</key>
+				<string>ScammedNot TF CallDirectory 20261210</string>
 				<key>SDKROOT</key>
 				<string>iphoneos</string>
 				<key>TARGETED_DEVICE_FAMILY</key>
@@ -3810,7 +3818,11 @@
 				<key>CODE_SIGN_ENTITLEMENTS</key>
 				<string>SafeRing/SafeRing.entitlements</string>
 				<key>CODE_SIGN_IDENTITY</key>
-				<string>iPhone Developer</string>
+				<string>Apple Distribution</string>
+				<key>CODE_SIGN_STYLE</key>
+				<string>Manual</string>
+				<key>DEVELOPMENT_TEAM</key>
+				<string>53DRV2V873</string>
 				<key>ENABLE_USER_SCRIPT_SANDBOXING</key>
 				<string>NO</string>
 				<key>INFOPLIST_FILE</key>
@@ -3824,6 +3836,8 @@
 				</array>
 				<key>PRODUCT_BUNDLE_IDENTIFIER</key>
 				<string>online.db1k.safering.ios</string>
+				<key>PROVISIONING_PROFILE_SPECIFIER</key>
+				<string>ScammedNot TF app 20261210</string>
 				<key>SDKROOT</key>
 				<string>iphoneos</string>
 				<key>TARGETED_DEVICE_FAMILY</key>
