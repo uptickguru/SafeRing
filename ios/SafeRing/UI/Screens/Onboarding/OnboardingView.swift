@@ -139,11 +139,18 @@ struct OnboardingView: View {
     private var personStep: some View {
         formShell(title: "Who we reach", hint: "Usually a child or spouse.") {
             VStack(spacing: 12) {
+                // No .textContentType here: AutoFill offers the phone OWNER's
+                // own name/number, which silently made HELP text the owner.
                 labeledField("Name", placeholder: "Their name", text: $household.trustedContactName)
-                    .textContentType(.name)
                 labeledField("Phone", placeholder: "Their phone number", text: $household.trustedContactNumber)
                     .keyboardType(.phonePad)
-                    .textContentType(.telephoneNumber)
+                if household.trustedContactNumber.filter(\.isNumber).count >= 10 {
+                    Text("HELP texts go to \(household.trustedContactName.isEmpty ? "your person" : household.trustedContactName) at \(household.displayNumber). Check this is THEIR number, not yours.")
+                        .font(SR.font(18, .bold))
+                        .foregroundStyle(SR.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel("HELP recipient \(household.helpRecipients.first ?? "")")
+                }
                 Button { showContacts = true } label: {
                     Text("Choose from Contacts")
                         .font(SR.font(18, .medium))
@@ -211,7 +218,7 @@ struct OnboardingView: View {
                 .font(.body.weight(.semibold))
                 .foregroundStyle(SR.ink)
             TextField("", text: text, prompt: Text(placeholder).foregroundStyle(SR.mute))
-                .font(.title3)
+                .font(.title2.weight(.bold))
                 .foregroundStyle(SR.ink)
                 .tint(SR.ink)
                 .padding(16)

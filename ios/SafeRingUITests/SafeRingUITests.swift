@@ -217,6 +217,36 @@ final class ScammedNotSmokeUITests: XCTestCase {
         a.tap(); a.typeText("bluebird")
         snap(app, "199-password-filled")
     }
+
+    func testHelpRecipientIsTrustedDigits() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest-seed", "1", "-uitest-trusted-number", "2145550100"]
+        app.launch()
+        let help = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'HELP'")).firstMatch
+        XCTAssertTrue(help.waitForExistence(timeout: 8))
+        XCTAssertEqual(help.value as? String, "+12145550100",
+                       "HELP recipient must be stored trusted digits normalized, never name/self")
+        snap(app, "200-home-help-recipient")
+    }
+    func testOnboardingShowsRecipientConfirmation() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-force-onboarding"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 8))
+        app.buttons["Continue"].tap()
+        let name = app.textFields["Name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap(); name.typeText("Helen")
+        app.buttons["Continue"].tap()
+        let person = app.textFields["Name"]
+        XCTAssertTrue(person.waitForExistence(timeout: 5))
+        person.tap(); person.typeText("Kevin")
+        let phone = app.textFields["Phone"]
+        phone.tap(); phone.typeText("2145550100")
+        let confirm = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'HELP recipient +12145550100'")).firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "recipient confirmation line missing")
+        snap(app, "200-onboarding-recipient-confirm")
+    }
     private func snap(_ app: XCUIApplication, _ name: String) {
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = name; shot.lifetime = .keepAlways; add(shot)

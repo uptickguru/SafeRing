@@ -123,6 +123,15 @@ final class HouseholdStore: ObservableObject {
         )
     }
 
+    /// HELP recipients: stored trusted digits only, normalized. Never a name lookup.
+    /// Empty when no usable trusted number — caller must prompt setup, not compose.
+    var helpRecipients: [String] { Self.helpRecipients(trustedNumber: trustedContactNumber) }
+
+    static func helpRecipients(trustedNumber: String) -> [String] {
+        let e164 = normalizeToE164(trustedNumber)
+        return e164.filter(\.isNumber).count >= 10 ? [e164] : []
+    }
+
     var e164Number: String {
         let n = Self.normalizeToE164(trustedContactNumber)
         if n.filter({ $0.isNumber }).count >= 10 {
@@ -229,7 +238,9 @@ final class HouseholdStore: ObservableObject {
         if trustedContactName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             trustedContactName = "Kevin"
         }
-        if trustedContactNumber.filter(\.isNumber).count < 10 {
+        if let i = args.firstIndex(of: "-uitest-trusted-number"), i + 1 < args.count {
+            trustedContactNumber = args[i + 1]
+        } else if trustedContactNumber.filter(\.isNumber).count < 10 {
             trustedContactNumber = "15551234567"
         }
         if !hasFamilyPassword {

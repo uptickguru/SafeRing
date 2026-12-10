@@ -69,7 +69,9 @@ final class HelpSignaler: ObservableObject {
     }
 
     func makeDraft(reason: HelpReason) throws -> HelpDraft {
-        guard household.isConfigured else { throw HelpSignalError.notConfigured }
+        guard household.isConfigured, !household.helpRecipients.isEmpty else {
+            throw HelpSignalError.notConfigured
+        }
         let name = household.ownerDisplayName
         let trusted = household.trustedContactName.isEmpty ? "there" : household.trustedContactName
         let body = """
@@ -82,7 +84,7 @@ final class HelpSignaler: ObservableObject {
         This is a redacted family alert. No caller ID or message content is included.
         """
         return HelpDraft(
-            recipients: [household.e164Number],
+            recipients: household.helpRecipients,
             body: body,
             reason: reason
         )

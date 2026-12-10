@@ -74,10 +74,33 @@ struct HomeView: View {
                 }
             )
         }
-        .alert("Family password", isPresented: $showPassword) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(passwordText)
+        .sheet(isPresented: $showPassword) {
+            VStack(spacing: 18) {
+                Text("Family password")
+                    .font(SR.font(24, .bold))
+                    .foregroundStyle(SR.ink)
+                Text("Ask them first. Yours is:")
+                    .font(SR.font(18, .regular))
+                    .foregroundStyle(SR.mute)
+                Text(household.familyPassword() ?? "No password yet. Add one in Settings.")
+                    .font(.system(size: 40, weight: .bold, design: .rounded))
+                    .foregroundStyle(SR.ink)
+                    .multilineTextAlignment(.center)
+                    .accessibilityLabel("Family password \(household.familyPassword() ?? "not set")")
+                Text("Hang up if they do not know it.")
+                    .font(SR.font(18, .semibold))
+                    .foregroundStyle(SR.help)
+                Button("Done") { showPassword = false }
+                    .font(SR.font(18, .semibold))
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 54)
+                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(SR.ink))
+                    .foregroundStyle(.white)
+            }
+            .padding(24)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(SR.canvas.ignoresSafeArea())
+            .presentationDetents([.medium])
         }
         .alert("Could not reach your person", isPresented: $viewModel.showError) {
             Button("OK", role: .cancel) {}
@@ -115,9 +138,9 @@ struct HomeView: View {
                     Text("HELP")
                         .font(SR.font(44, .bold))
                         .tracking(3)
-                    Text("Text \(person)")
-                        .font(SR.font(17, .regular))
-                        .opacity(0.9)
+                    Text(ready ? "Text \(person) · \(household.displayNumber)" : "Text \(person)")
+                        .font(SR.font(17, .semibold))
+                        .opacity(0.95)
                 }
                 .foregroundStyle(Color.white.opacity(0.96))
             }
@@ -126,6 +149,7 @@ struct HomeView: View {
         }
         .buttonStyle(PressSoft())
         .accessibilityLabel("Help. Texts \(person).")
+        .accessibilityValue(household.helpRecipients.joined(separator: ","))
     }
 
     private func secondaryButton(title: String, fill: Color, icon: String? = nil, action: @escaping () -> Void) -> some View {

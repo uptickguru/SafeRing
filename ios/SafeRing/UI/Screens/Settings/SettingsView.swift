@@ -38,9 +38,14 @@ struct SettingsView: View {
             Section {
                 TextField("Your name", text: $household.ownerDisplayName)
                 TextField("Trusted person name", text: $household.trustedContactName)
+                // No AutoFill: it offers the owner's own number (HELP texted self).
                 TextField("Trusted person number", text: $household.trustedContactNumber)
                     .keyboardType(.phonePad)
-                    .textContentType(.telephoneNumber)
+                    .font(.title3.weight(.semibold))
+                if household.trustedContactNumber.filter(\.isNumber).count >= 10 {
+                    Text("HELP texts go to \(household.trustedContactName.isEmpty ? "your person" : household.trustedContactName) at \(household.displayNumber). Check this is THEIR number, not yours.")
+                        .font(.body.weight(.bold))
+                }
                 Button("Pick from Contacts") { showContacts = true }
 
                 Picker("How to reach them", selection: $household.preferredChannel) {
@@ -58,7 +63,9 @@ struct SettingsView: View {
                         .foregroundColor(Color("secondaryText"))
                 }
 
-                SecureField("New family password", text: $newPassword)
+                TextField("New family password", text: $newPassword)
+                    .font(.title2.weight(.bold))
+                    .autocorrectionDisabled()
                 Button("Save family password on this phone") {
                     household.setFamilyPassword(newPassword)
                     newPassword = ""

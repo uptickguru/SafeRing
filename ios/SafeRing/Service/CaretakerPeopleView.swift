@@ -24,7 +24,6 @@ struct CaretakerPeopleView: View {
                 TextField("Trusted person name", text: $household.trustedContactName)
                 TextField("Trusted person number", text: $household.trustedContactNumber)
                     .keyboardType(.phonePad)
-                    .textContentType(.telephoneNumber)
             } header: {
                 Text("People (1 on Free)")
             } footer: {
