@@ -4,25 +4,29 @@
       "size": "60x45",
       "idiom": "iphone",
       "filename": "icon-120x90.png",
-      "scale": "2x"
+      "scale": "2x",
+      "platform": "ios"
     },
     {
       "size": "60x45",
       "idiom": "iphone",
       "filename": "icon-180x135.png",
-      "scale": "3x"
+      "scale": "3x",
+      "platform": "ios"
     },
     {
       "size": "67x50",
       "idiom": "ipad",
       "filename": "icon-134x100.png",
-      "scale": "2x"
+      "scale": "2x",
+      "platform": "ios"
     },
     {
       "size": "74x55",
       "idiom": "ipad",
       "filename": "icon-148x110.png",
-      "scale": "2x"
+      "scale": "2x",
+      "platform": "ios"
     },
     {
       "size": "27x20",
