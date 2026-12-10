@@ -2320,6 +2320,39 @@
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
+		<key>A1970303A83459684D649CD4</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>image.png</string>
+			<key>path</key>
+			<string>icon-120x90.png</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>A197035368CA4A764516B350</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>image.png</string>
+			<key>path</key>
+			<string>icon-64x48.png</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>A19752DAF04A4E6645F9B018</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>image.png</string>
+			<key>path</key>
+			<string>icon-96x72.png</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
 		<key>A19753DB7192CCB5415BA35E</key>
 		<dict>
 			<key>isa</key>
@@ -2328,6 +2361,28 @@
 			<string>folder.assetcatalog</string>
 			<key>path</key>
 			<string>Assets.xcassets</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>A197B151897B31F94550B1F3</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>image.png</string>
+			<key>path</key>
+			<string>icon-1024x768.png</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>A197C05D99306A4F417F8DCA</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>image.png</string>
+			<key>path</key>
+			<string>icon-180x135.png</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -2552,6 +2607,41 @@
 		<dict>
 			<key>fileRef</key>
 			<string>A19753DB7192CCB5415BA35E</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>B1976F29A5F204134C398647</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A197B151897B31F94550B1F3</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>B1977E5EF1427813403F8000</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A197C05D99306A4F417F8DCA</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>B1978572EA0060FE420899B1</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A19752DAF04A4E6645F9B018</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>B1979BDA32AFDF38458AB388</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A197035368CA4A764516B350</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>B197BC991B025A8149E78A17</key>
+		<dict>
+			<key>fileRef</key>
+			<string>A1970303A83459684D649CD4</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
@@ -2889,6 +2979,11 @@
 			<key>files</key>
 			<array>
 				<string>B1972B68F4E5CAC646868464</string>
+				<string>B1979BDA32AFDF38458AB388</string>
+				<string>B1978572EA0060FE420899B1</string>
+				<string>B197BC991B025A8149E78A17</string>
+				<string>B1977E5EF1427813403F8000</string>
+				<string>B1976F29A5F204134C398647</string>
 			</array>
 			<key>isa</key>
 			<string>PBXResourcesBuildPhase</string>
@@ -3505,6 +3600,11 @@
 				<string>E3C4D5E6F708192A3B4C5D6E</string>
 				<string>F4D5E6F708192A3B4C5D6E7F</string>
 				<string>A19753DB7192CCB5415BA35E</string>
+				<string>A197035368CA4A764516B350</string>
+				<string>A19752DAF04A4E6645F9B018</string>
+				<string>A1970303A83459684D649CD4</string>
+				<string>A197C05D99306A4F417F8DCA</string>
+				<string>A197B151897B31F94550B1F3</string>
 			</array>
 			<key>isa</key>
 			<string>PBXGroup</string>
