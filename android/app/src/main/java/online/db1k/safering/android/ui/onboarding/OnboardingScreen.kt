@@ -205,7 +205,7 @@ private fun WelcomePane() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("GMG Shield", fontSize = 40.sp, fontWeight = FontWeight.Black)
+        Text("ScammedNot", fontSize = 40.sp, fontWeight = FontWeight.Black)
         Spacer(Modifier.height(16.dp))
         Text(
             "Screens junk calls and texts.\nAdd a person only if you want HELP.",

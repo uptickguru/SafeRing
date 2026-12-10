@@ -51,10 +51,10 @@ fun SeniorSafetyScreen(onClose: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                "GMG Shield is for scams and getting your person. Falls use phone/watch tools Apple and Google already built.",
+                "ScammedNot is for scams and getting your person. Falls use phone/watch tools Apple and Google already built.",
                 style = MaterialTheme.typography.bodyLarge
             )
-            Tip("Apple Watch Fall Detection", "If the senior has an Apple Watch: Settings → SOS → Fall Detection. GMG Shield does not replace this.")
+            Tip("Apple Watch Fall Detection", "If the senior has an Apple Watch: Settings → SOS → Fall Detection. ScammedNot does not replace this.")
             Tip("iPhone Crash Detection / Emergency SOS", "Practice side-button SOS with family. Medical ID in Health app.")
             Tip("Android Medical info", "Settings → Safety & emergency → Medical information + emergency contacts.")
             Tip("Manual HELP", "Home screen giant HELP texts your person if you can reach the phone.")

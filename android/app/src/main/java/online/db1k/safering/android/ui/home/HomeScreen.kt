@@ -125,7 +125,7 @@ fun HomeScreen(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "GMG SHIELD",
+                    text = "SCAMMEDNOT",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 2.sp,
@@ -302,7 +302,7 @@ fun HomeScreen(
             if (!screeningOn) {
                 TextButton(onClick = {
                     roleLauncher.launch(PhoneRoles.requestCallScreeningIntent(context))
-                }) { Text("Make GMG Shield the spam app") }
+                }) { Text("Make ScammedNot the spam app") }
             }
             val needed = buildList {
                 if (!contactsOn) add(Manifest.permission.READ_CONTACTS)
