@@ -247,6 +247,83 @@ final class ScammedNotSmokeUITests: XCTestCase {
         XCTAssertTrue(confirm.waitForExistence(timeout: 5), "recipient confirmation line missing")
         snap(app, "200-onboarding-recipient-confirm")
     }
+    func testEveryPathRecipientIsTrustedDigits() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest-seed", "1", "-uitest-trusted-number", "2145550100"]
+        app.launch()
+        let expected = "+12145550100"
+        let help = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'HELP'")).firstMatch
+        XCTAssertTrue(help.waitForExistence(timeout: 8))
+        XCTAssertEqual(help.value as? String, expected, "HELP path recipient")
+        let notSure = app.buttons["Not sure \u{2014} still text them"]
+        XCTAssertTrue(notSure.waitForExistence(timeout: 5))
+        XCTAssertEqual(notSure.value as? String, expected, "Not-sure path recipient")
+        let call = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Call '")).firstMatch
+        XCTAssertTrue(call.exists)
+        XCTAssertEqual(call.value as? String, expected, "Call path recipient")
+        // Message tile -> Check this escalation
+        app.buttons["Message"].tap()
+        XCTAssertTrue(app.navigationBars["Check this"].waitForExistence(timeout: 5))
+        let editor = app.textViews["Message to check"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        editor.tap(); editor.typeText("You won a prize, send gift cards now")
+        app.buttons["Check this"].tap()
+        let getPerson = app.buttons["Get my person"]
+        let verify = app.buttons["Still verify with my person"]
+        XCTAssertTrue(getPerson.waitForExistence(timeout: 5) || verify.exists)
+        let escalation = getPerson.exists ? getPerson : verify
+        XCTAssertEqual(escalation.value as? String, expected, "Check-this escalation recipient")
+        snap(app, "201-every-path-recipient")
+    }
+    func testUnconfirmedTrustedForcesCheckSheet() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest-seed", "1", "-uitest-trusted-number", "2145550100",
+                               "-uitest-trusted-unconfirmed", "1"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Check your person"].waitForExistence(timeout: 8),
+                      "unconfirmed trusted number must force check sheet")
+        let yes = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Yes'")).firstMatch
+        XCTAssertTrue(yes.waitForExistence(timeout: 5))
+        snap(app, "201-trusted-confirm-sheet")
+        yes.tap()
+        let help = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'HELP'")).firstMatch
+        XCTAssertTrue(help.waitForExistence(timeout: 5))
+        XCTAssertEqual(help.value as? String, "+12145550100")
+    }
+    func testSettingsTrustedEditPersistsAcrossRelaunch() throws {
+        // Edit through the confirm sheet (Settings List fields leave the a11y
+        // tree under the keyboard); same HouseholdStore save path as Settings.
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest-seed", "1", "-uitest-trusted-number", "2145550100",
+                               "-uitest-trusted-unconfirmed", "1"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Check your person"].waitForExistence(timeout: 8))
+        let field = app.textFields["trustedConfirmNumberField"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        sleep(1)
+        snap(app, "201-confirm-sheet-edit")
+        for _ in 0..<10 {
+            let del = app.keys.matching(NSPredicate(format: "label CONTAINS[c] 'delete'")).firstMatch
+            if del.exists { del.tap() } else { break }
+        }
+        for ch in "2145550199" {
+            app.keys.matching(NSPredicate(format: "label BEGINSWITH %@", String(ch))).firstMatch.tap()
+        }
+        let save = app.buttons["Save this person"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.tap()
+        let help = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'HELP'")).firstMatch
+        XCTAssertTrue(help.waitForExistence(timeout: 8))
+        XCTAssertEqual(help.value as? String, "+12145550199", "edited trusted number must apply live")
+        app.terminate()
+        app.launchArguments = ["-uitest-seed", "1"]
+        app.launch()
+        let help2 = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'HELP'")).firstMatch
+        XCTAssertTrue(help2.waitForExistence(timeout: 8))
+        XCTAssertEqual(help2.value as? String, "+12145550199", "edited trusted number must persist across relaunch")
+        snap(app, "201-trusted-edit-persisted")
+    }
     private func snap(_ app: XCUIApplication, _ name: String) {
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = name; shot.lifetime = .keepAlways; add(shot)

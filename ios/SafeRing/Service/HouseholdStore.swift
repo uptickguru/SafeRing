@@ -58,6 +58,7 @@ final class HouseholdStore: ObservableObject {
         static let helpCount = "household.helpCount"
         static let lastHelpAt = "household.lastHelpAt"
         static let passwordAccount = "safering.family-password"
+        static let trustedConfirmed = "household.trustedConfirmedE164"
     }
 
     @Published var ownerDisplayName: String {
@@ -69,7 +70,20 @@ final class HouseholdStore: ObservableObject {
     }
 
     @Published var trustedContactNumber: String {
-        didSet { defaults.set(trustedContactNumber, forKey: Keys.trustedNumber) }
+        didSet {
+            defaults.set(trustedContactNumber, forKey: Keys.trustedNumber)
+            defaults.synchronize()
+        }
+    }
+
+    /// E164 the user explicitly confirmed as THEIR person's number (build 201).
+    /// Pre-201 installs may hold the owner's own number from AutoFill; those
+    /// values were never confirmed, so needsTrustedConfirmation forces a check.
+    @Published var trustedConfirmedE164: String {
+        didSet {
+            defaults.set(trustedConfirmedE164, forKey: Keys.trustedConfirmed)
+            defaults.synchronize()
+        }
     }
 
     @Published var preferredChannel: SignalChannel {
@@ -125,7 +139,30 @@ final class HouseholdStore: ObservableObject {
 
     /// HELP recipients: stored trusted digits only, normalized. Never a name lookup.
     /// Empty when no usable trusted number — caller must prompt setup, not compose.
-    var helpRecipients: [String] { Self.helpRecipients(trustedNumber: trustedContactNumber) }
+    /// Fresh read from defaults — single source of truth, never a stale copy.
+    var storedTrustedNumber: String {
+        defaults.string(forKey: Keys.trustedNumber) ?? trustedContactNumber
+    }
+
+    var needsTrustedConfirmation: Bool {
+        let e164 = Self.normalizeToE164(storedTrustedNumber)
+        return e164.filter(\.isNumber).count >= 10 && trustedConfirmedE164 != e164
+    }
+
+    func confirmTrustedContact() {
+        trustedConfirmedE164 = Self.normalizeToE164(storedTrustedNumber)
+    }
+
+    func saveTrustedContact(name: String, number: String) {
+        if !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            trustedContactName = name
+        }
+        trustedContactNumber = number
+        defaults.synchronize()
+        confirmTrustedContact()
+    }
+
+    var helpRecipients: [String] { Self.helpRecipients(trustedNumber: storedTrustedNumber) }
 
     static func helpRecipients(trustedNumber: String) -> [String] {
         let e164 = normalizeToE164(trustedNumber)
@@ -133,7 +170,7 @@ final class HouseholdStore: ObservableObject {
     }
 
     var e164Number: String {
-        let n = Self.normalizeToE164(trustedContactNumber)
+        let n = Self.normalizeToE164(storedTrustedNumber)
         if n.filter({ $0.isNumber }).count >= 10 {
             FilterRulesStore.shared.syncTrustedContactE164(n)
         }
@@ -141,7 +178,7 @@ final class HouseholdStore: ObservableObject {
     }
 
     var displayNumber: String {
-        let digits = trustedContactNumber.filter(\.isNumber)
+        let digits = storedTrustedNumber.filter(\.isNumber)
         if digits.count == 11, digits.hasPrefix("1") {
             let rest = digits.dropFirst()
             return "+1 (\(rest.prefix(3))) \(rest.dropFirst(3).prefix(3))-\(rest.suffix(4))"
@@ -149,7 +186,7 @@ final class HouseholdStore: ObservableObject {
         if digits.count == 10 {
             return "(\(digits.prefix(3))) \(digits.dropFirst(3).prefix(3))-\(digits.suffix(4))"
         }
-        return trustedContactNumber
+        return storedTrustedNumber
     }
 
     private let defaults: UserDefaults
@@ -159,6 +196,7 @@ final class HouseholdStore: ObservableObject {
         self.ownerDisplayName = defaults.string(forKey: Keys.ownerName) ?? ""
         self.trustedContactName = defaults.string(forKey: Keys.trustedName) ?? ""
         self.trustedContactNumber = defaults.string(forKey: Keys.trustedNumber) ?? ""
+        self.trustedConfirmedE164 = defaults.string(forKey: Keys.trustedConfirmed) ?? ""
         self.preferredChannel = SignalChannel(rawValue: defaults.string(forKey: Keys.channel) ?? "") ?? .sms
         self.silenceUnknownConfirmed = defaults.bool(forKey: Keys.silenceUnknown)
         self.filterUnknownSmsConfirmed = defaults.bool(forKey: Keys.filterUnknownSms)
@@ -197,6 +235,7 @@ final class HouseholdStore: ObservableObject {
         ownerDisplayName = ""
         trustedContactName = ""
         trustedContactNumber = ""
+        trustedConfirmedE164 = ""
         preferredChannel = .sms
         silenceUnknownConfirmed = false
         filterUnknownSmsConfirmed = false
@@ -242,6 +281,11 @@ final class HouseholdStore: ObservableObject {
             trustedContactNumber = args[i + 1]
         } else if trustedContactNumber.filter(\.isNumber).count < 10 {
             trustedContactNumber = "15551234567"
+        }
+        if args.contains("-uitest-trusted-unconfirmed") {
+            trustedConfirmedE164 = ""
+        } else {
+            confirmTrustedContact()
         }
         if !hasFamilyPassword {
             setFamilyPassword("rosebud")

@@ -78,7 +78,11 @@ struct SafeRingApp: App {
             Group {
                 // Senior paper design is light-only: prevents dark-mode white
                 // text on light surfaces (build 198 readability bug).
-                if hasCompletedOnboarding && household.isConfigured {
+                // Once onboarding is done, never bounce back to it: clearing digits
+                // while editing the trusted number in Settings/confirm sheet
+                // briefly un-configures the household and used to kick the
+                // user out mid-edit (build 201 root-cause fix).
+                if hasCompletedOnboarding {
                     ContentView()
                         .modelContainer(Self.sharedModelContainer)
                         .onChange(of: scenePhase) { _, newPhase in

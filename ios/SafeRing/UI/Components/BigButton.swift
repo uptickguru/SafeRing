@@ -42,12 +42,12 @@ struct BigButton: View {
             }
             .frame(maxWidth: .infinity)
             .frame(height: AppTheme.xlTouchTarget)
-            .foregroundColor(.white)
+            .foregroundColor(isDisabled ? Color(red: 0.25, green: 0.24, blue: 0.22) : .white)
             .background(
                 RoundedRectangle(cornerRadius: AppTheme.buttonCornerRadius)
-                    .fill(isDisabled ? Color("secondaryText") : color)
+                    .fill(isDisabled ? Color(red: 0.88, green: 0.86, blue: 0.82) : color)
             )
-            .opacity(isDisabled ? 0.5 : 1.0)
+            .opacity(1.0)
         }
         .buttonStyle(.plain)
         .disabled(isDisabled || isLoading)

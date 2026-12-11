@@ -39,12 +39,14 @@ struct HomeView: View {
                 secondaryButton(
                     title: "Not sure — still text them",
                     fill: SR.caution,
+                    recipient: household.helpRecipients.joined(separator: ","),
                     action: { viewModel.requestHelp(.help) }
                 )
                 secondaryButton(
                     title: "Call \(person)",
                     fill: SR.go,
                     icon: "phone.fill",
+                    recipient: household.helpRecipients.joined(separator: ","),
                     action: { viewModel.callPerson() }
                 )
 
@@ -152,7 +154,7 @@ struct HomeView: View {
         .accessibilityValue(household.helpRecipients.joined(separator: ","))
     }
 
-    private func secondaryButton(title: String, fill: Color, icon: String? = nil, action: @escaping () -> Void) -> some View {
+    private func secondaryButton(title: String, fill: Color, icon: String? = nil, recipient: String = "", action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 10) {
                 if let icon {
@@ -177,6 +179,7 @@ struct HomeView: View {
             )
         }
         .buttonStyle(PressSoft())
+        .accessibilityValue(recipient)
     }
 
     private func toolTile(_ title: String, _ icon: String, action: @escaping () -> Void) -> some View {

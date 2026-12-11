@@ -36,17 +36,33 @@ struct SettingsView: View {
     var body: some View {
         List {
             Section {
+                Button("Pick trusted person from Contacts (easiest)") { showContacts = true }
+                    .font(.body.weight(.bold))
+                Text("Or type them in — a contact is not required.")
+                    .font(.body)
                 TextField("Your name", text: $household.ownerDisplayName)
                 TextField("Trusted person name", text: $household.trustedContactName)
                 // No AutoFill: it offers the owner's own number (HELP texted self).
                 TextField("Trusted person number", text: $household.trustedContactNumber)
+                    .accessibilityIdentifier("trustedNumberField")
                     .keyboardType(.phonePad)
                     .font(.title3.weight(.semibold))
                 if household.trustedContactNumber.filter(\.isNumber).count >= 10 {
-                    Text("HELP texts go to \(household.trustedContactName.isEmpty ? "your person" : household.trustedContactName) at \(household.displayNumber). Check this is THEIR number, not yours.")
-                        .font(.body.weight(.bold))
+                    if household.needsTrustedConfirmation {
+                        Text("Not confirmed yet: HELP texts would go to \(household.trustedContactName.isEmpty ? "your person" : household.trustedContactName) at \(household.displayNumber). Check this is THEIR number, not yours, then confirm.")
+                            .font(.body.weight(.bold))
+                            .accessibilityValue(household.helpRecipients.joined(separator: ","))
+                        Button("Confirm this is their number") { household.confirmTrustedContact() }
+                            .font(.body.weight(.bold))
+                    } else {
+                        Text("Saved. HELP texts go to \(household.trustedContactName.isEmpty ? "your person" : household.trustedContactName) at \(household.displayNumber).")
+                            .font(.body.weight(.bold))
+                            .accessibilityValue(household.helpRecipients.joined(separator: ","))
+                    }
                 }
-                Button("Pick from Contacts") { showContacts = true }
+                if household.trustedContactNumber.filter(\.isNumber).count >= 10 {
+                    ContactMatchPrompt(household: household)
+                }
 
                 Picker("How to reach them", selection: $household.preferredChannel) {
                     ForEach(HouseholdStore.SignalChannel.allCases) { channel in
@@ -366,8 +382,7 @@ struct SettingsView: View {
         .sheet(isPresented: $showContacts) {
             ContactPicker(
                 onPick: { name, number in
-                    if !name.isEmpty { household.trustedContactName = name }
-                    household.trustedContactNumber = number
+                    household.saveTrustedContact(name: name, number: number)
                     showContacts = false
                 },
                 onCancel: { showContacts = false }

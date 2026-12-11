@@ -10,6 +10,7 @@ struct ContentView: View {
     @ObservedObject private var household = HouseholdStore.shared
 
     @State private var showCheckIn = false
+    @State private var showTrustedConfirm = false
 
     enum Tab: String {
         case home, history, settings
@@ -93,6 +94,14 @@ struct ContentView: View {
         .onChange(of: callObserver.pendingCheckIn) { _, newValue in
             showCheckIn = newValue != nil
         }
+        .sheet(isPresented: $showTrustedConfirm) {
+            TrustedConfirmView(household: household) { showTrustedConfirm = false }
+                .interactiveDismissDisabled(true)
+        }
+        .onAppear { showTrustedConfirm = household.needsTrustedConfirmation }
+        .onChange(of: household.needsTrustedConfirmation) { _, needs in
+            if needs { showTrustedConfirm = true }
+        }
     }
 }
 
@@ -131,5 +140,82 @@ private struct AfterCallCheckInView: View {
         }
         .padding(20)
         .background(SR.canvas)
+    }
+}
+
+/// Build 201 migration: pre-201 installs may hold the owner's own number
+/// (AutoFill) as the trusted contact. Force one explicit check.
+private struct TrustedConfirmView: View {
+    @ObservedObject var household: HouseholdStore
+    var onDone: () -> Void
+    @State private var showContacts = false
+
+    private var person: String {
+        household.trustedContactName.isEmpty ? "your person" : household.trustedContactName
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text("Check your person")
+                    .font(SR.font(30, .bold)).foregroundStyle(SR.ink)
+                Text("HELP texts go to the number below. Messages may show a different name from your address book — the number is what counts. Is this your trusted person's number?")
+                    .font(SR.font(19, .regular)).foregroundStyle(SR.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(person).font(SR.font(24, .bold)).foregroundStyle(SR.ink)
+                    Text(household.displayNumber)
+                        .font(.system(size: 30, weight: .bold, design: .rounded))
+                        .foregroundStyle(SR.ink)
+                        .accessibilityLabel("Trusted number \(household.helpRecipients.first ?? "")")
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
+                .background(RoundedRectangle(cornerRadius: 14).fill(SR.surface))
+                Button("Yes — this is \(person)'s number") {
+                    household.confirmTrustedContact(); onDone()
+                }
+                .font(SR.font(19, .bold))
+                .frame(maxWidth: .infinity).frame(height: 60)
+                .background(RoundedRectangle(cornerRadius: 14).fill(SR.go))
+                .foregroundStyle(.white)
+                Text("Wrong? Fix it here:")
+                    .font(SR.font(18, .semibold)).foregroundStyle(SR.ink)
+                Text("Their name").font(SR.font(17, .semibold)).foregroundStyle(SR.ink)
+                TextField("Their name", text: $household.trustedContactName)
+                    .font(.title3).foregroundStyle(SR.ink)
+                    .padding(12).background(RoundedRectangle(cornerRadius: 10).fill(SR.surface))
+                Text("Their phone number").font(SR.font(17, .semibold)).foregroundStyle(SR.ink)
+                TextField("Their phone number", text: $household.trustedContactNumber)
+                    .accessibilityIdentifier("trustedConfirmNumberField")
+                    .font(.title3.weight(.semibold)).foregroundStyle(SR.ink)
+                    .keyboardType(.phonePad)
+                    .padding(12).background(RoundedRectangle(cornerRadius: 10).fill(SR.surface))
+                Button("Pick from Contacts (easiest)") { showContacts = true }
+                    .font(SR.font(18, .bold))
+                ContactMatchPrompt(household: household)
+                Button("Save this person") {
+                    household.saveTrustedContact(name: household.trustedContactName,
+                                                 number: household.trustedContactNumber)
+                    onDone()
+                }
+                .font(SR.font(19, .bold))
+                .frame(maxWidth: .infinity).frame(height: 60)
+                .background(RoundedRectangle(cornerRadius: 14).fill(SR.ink))
+                .foregroundStyle(.white)
+                .disabled(household.helpRecipients.isEmpty)
+            }
+            .padding(24)
+        }
+        .background(SR.canvas)
+        .sheet(isPresented: $showContacts) {
+            ContactPicker(
+                onPick: { name, number in
+                    household.saveTrustedContact(name: name, number: number)
+                    showContacts = false; onDone()
+                },
+                onCancel: { showContacts = false }
+            ).ignoresSafeArea()
+        }
     }
 }

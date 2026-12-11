@@ -89,8 +89,7 @@ struct OnboardingView: View {
         .sheet(isPresented: $showContacts) {
             ContactPicker(
                 onPick: { name, number in
-                    if !name.isEmpty { household.trustedContactName = name }
-                    household.trustedContactNumber = number
+                    household.saveTrustedContact(name: name, number: number)
                     showContacts = false
                 },
                 onCancel: { showContacts = false }
@@ -139,6 +138,17 @@ struct OnboardingView: View {
     private var personStep: some View {
         formShell(title: "Who we reach", hint: "Usually a child or spouse.") {
             VStack(spacing: 12) {
+                Button { showContacts = true } label: {
+                    Text("Choose from Contacts (easiest)")
+                        .font(SR.font(18, .bold))
+                        .foregroundStyle(SR.ink)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 54)
+                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(SR.surface))
+                        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(SR.line, lineWidth: 0.8))
+                }
+                Text("Or type them in — a contact is not required.")
+                    .font(SR.font(17, .regular)).foregroundStyle(SR.ink)
                 // No .textContentType here: AutoFill offers the phone OWNER's
                 // own name/number, which silently made HELP text the owner.
                 labeledField("Name", placeholder: "Their name", text: $household.trustedContactName)
@@ -151,20 +161,8 @@ struct OnboardingView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityLabel("HELP recipient \(household.helpRecipients.first ?? "")")
                 }
-                Button { showContacts = true } label: {
-                    Text("Choose from Contacts")
-                        .font(SR.font(18, .medium))
-                        .foregroundStyle(SR.ink)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 50)
-                        .background(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(SR.surface)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .stroke(SR.line, lineWidth: 0.8)
-                        )
+                if household.trustedContactNumber.filter(\.isNumber).count >= 10 {
+                    ContactMatchPrompt(household: household)
                 }
             }
         }
