@@ -1,383 +1,57 @@
 import SwiftUI
 import UIKit
+import AVFoundation
 
-/// Settings screen for ScammedNot.
-///
-/// # Senior-Friendly Design
-/// - Large toggle switches
-/// - Clear, minimal options (no overwhelming settings)
-/// - One-tap "Make it smarter" for advanced settings
-/// - No login/signup required
-///
+/// Settings — five plain groups (build 202 regroup).
+/// My trusted person / Family password / Protection switches / Learn / About.
+/// Senior law: labels ≥17pt, rows ≥56pt, plain kitchen-table words,
+/// sending/destructive actions name the person + digits.
+/// Subscription stays OFF and invisible — no price on this phone.
 struct SettingsView: View {
-
-    // MARK: - App Storage
 
     @AppStorage("protectionEnabled") private var protectionEnabled = true
     @AppStorage("smsScanningEnabled") private var smsScanningEnabled = true
     @AppStorage("autoBlockScam") private var autoBlockScam = true
     @AppStorage("showSmsBody") private var showSmsBody = false
-    @AppStorage("showAdvancedSettings") private var showAdvancedSettings = false
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = true
-
-    // MARK: - State
-
-    @State private var showResetConfirmation = false
-    @State private var callDirectoryStatus = "Checking..."
-
-    // MARK: - Body
 
     @ObservedObject private var household = HouseholdStore.shared
     @State private var newPassword = ""
+    @State private var showContacts = false
+    @State private var showWalkthrough = false
+    @State private var showJunkExplainer = false
     @State private var showKeywordEditor = false
     @State private var showExceptionalReport = false
-    @State private var showContacts = false
+    @State private var showMoreProtection = false
+    @State private var showResetConfirmation = false
+    @State private var callDirectoryStatus = "Checking..."
+
+    private var personName: String {
+        household.trustedContactName.isEmpty ? "your person" : household.trustedContactName
+    }
+    private var hasTrustedNumber: Bool {
+        household.trustedContactNumber.filter(\.isNumber).count >= 10
+    }
 
     var body: some View {
         List {
-            Section {
-                Button("Pick trusted person from Contacts (easiest)") { showContacts = true }
-                    .font(.body.weight(.bold))
-                Text("Or type them in — a contact is not required.")
-                    .font(.body)
-                TextField("Your name", text: $household.ownerDisplayName)
-                TextField("Trusted person name", text: $household.trustedContactName)
-                // No AutoFill: it offers the owner's own number (HELP texted self).
-                TextField("Trusted person number", text: $household.trustedContactNumber)
-                    .accessibilityIdentifier("trustedNumberField")
-                    .keyboardType(.phonePad)
-                    .font(.title3.weight(.semibold))
-                if household.trustedContactNumber.filter(\.isNumber).count >= 10 {
-                    if household.needsTrustedConfirmation {
-                        Text("Not confirmed yet: HELP texts would go to \(household.trustedContactName.isEmpty ? "your person" : household.trustedContactName) at \(household.displayNumber). Check this is THEIR number, not yours, then confirm.")
-                            .font(.body.weight(.bold))
-                            .accessibilityValue(household.helpRecipients.joined(separator: ","))
-                        Button("Confirm this is their number") { household.confirmTrustedContact() }
-                            .font(.body.weight(.bold))
-                    } else {
-                        Text("Saved. HELP texts go to \(household.trustedContactName.isEmpty ? "your person" : household.trustedContactName) at \(household.displayNumber).")
-                            .font(.body.weight(.bold))
-                            .accessibilityValue(household.helpRecipients.joined(separator: ","))
-                    }
-                }
-                if household.trustedContactNumber.filter(\.isNumber).count >= 10 {
-                    ContactMatchPrompt(household: household)
-                }
-
-                Picker("How to reach them", selection: $household.preferredChannel) {
-                    ForEach(HouseholdStore.SignalChannel.allCases) { channel in
-                        Text(channel.title).tag(channel)
-                    }
-                }
-
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(household.preferredChannel.subtitle)
-                        .font(.captionText)
-                        .foregroundColor(Color("secondaryText"))
-                    Text("Text / iMessage is the only channel that reliably delivers a prefilled alert on iPhone. Signal has no send API. WhatsApp can prefill if it is installed. FaceTime is for a live check, not a text.")
-                        .font(.captionText)
-                        .foregroundColor(Color("secondaryText"))
-                }
-
-                TextField("New family password", text: $newPassword)
-                    .font(.title2.weight(.bold))
-                    .autocorrectionDisabled()
-                Button("Save family password on this phone") {
-                    household.setFamilyPassword(newPassword)
-                    newPassword = ""
-                }
-                .disabled(newPassword.trimmingCharacters(in: .whitespaces).count < 3)
-            } header: {
-                Text("Your person")
-                    .font(.sectionTitle)
-            } footer: {
-                Text("The number and password stay on this device. Help texts only go to this person.")
-                    .font(.captionText)
-            }
-
-            Section {
-                
-                Section {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("SMS filter (iPhone)")
-                            .font(.headline)
-                        Text("Turns scam texts into Junk using your word list. Apple requires this path — ScammedNot cannot read your inbox.")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                        Text("Settings → Messages → Unknown & Spam → SMS Filtering → ScammedNot")
-                            .font(.footnote)
-                        
-                        Button("Edit filter words") { showKeywordEditor = true }
-                        Toggle(isOn: Binding(
-                            get: { FilterRulesStore.shared.exceptionalCaptureEnabled },
-                            set: { FilterRulesStore.shared.exceptionalCaptureEnabled = $0 }
-                        )) {
-                            Text("Exceptional investigation mode")
-                                .font(.footnote)
-                        }
-                        if FilterRulesStore.shared.exceptionalCaptureEnabled {
-                            Button("Investigate a number (OSINT assist)") {
-                                showExceptionalReport = true
-                            }
-                        }
-
-                        Button("Open iOS Settings") {
-                            if let url = URL(string: UIApplication.openSettingsURLString) {
-                                UIApplication.shared.open(url)
-                            }
-                        }
-                        let kw = FilterRulesStore.shared.keywords.count
-                        let bl = FilterRulesStore.shared.blockedSenders.count
-                        Text("Keywords: \(kw) · Blocked senders: \(bl)")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        Toggle(isOn: Binding(
-                            get: { FilterRulesStore.shared.networkAssistEnabled },
-                            set: { FilterRulesStore.shared.networkAssistEnabled = $0 }
-                        )) {
-                            Text("Advanced network assist (exceptional clients)")
-                                .font(.footnote)
-                        }
-                    }
-                    .padding(.vertical, 4)
-                }
-
-                Toggle("Silence Unknown Callers is on", isOn: $household.silenceUnknownConfirmed)
-                Toggle("Filter Unknown Senders is on", isOn: $household.filterUnknownSmsConfirmed)
-                Toggle("Carrier scam block is on", isOn: $household.carrierProtectionConfirmed)
-                Button("Open iPhone Settings") {
-                    if let url = URL(string: UIApplication.openSettingsURLString) {
-                        UIApplication.shared.open(url)
-                    }
-                }
-            } header: {
-                Text("Give the iPhone permission")
-                    .font(.sectionTitle)
-            } footer: {
-                Text("1. Settings → Phone → Silence Unknown Callers.\n2. Settings → Apps → Messages → Unknown & Spam → Filter Unknown Senders.\n3. Contacts: allow ScammedNot when it asks, so you can pick your person.\n4. Carrier: T-Mobile Scam Shield, AT&T ActiveArmor, or Verizon Call Filter — turn Block on.\niPhone will not let ScammedNot become the system caller-ID app. Silence Unknown + carrier block do the intercept. ScammedNot is the family tripwire.")
-                    .font(.captionText)
-            }
-
-            // MARK: - Protection Section
-            Section {
-                Toggle(isOn: $protectionEnabled) {
-                    Label {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Call Protection")
-                                .font(.bodyText)
-                            Text("Screen incoming calls for scams")
-                                .font(.captionText)
-                                .foregroundColor(Color("secondaryText"))
-                        }
-                    } icon: {
-                        Image(systemName: "phone.badge.waveform.fill")
-                            .foregroundColor(Color("safeGreen"))
-                    }
-                }
-                .tint(AppTheme.accentColor)
-
-                Toggle(isOn: $smsScanningEnabled) {
-                    Label {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("SMS Scanning")
-                                .font(.bodyText)
-                            Text("Check text messages for scams")
-                                .font(.captionText)
-                                .foregroundColor(Color("secondaryText"))
-                        }
-                    } icon: {
-                        Image(systemName: "message.badge.fill")
-                            .foregroundColor(Color("warningYellow"))
-                    }
-                }
-                .tint(AppTheme.accentColor)
-
-                Toggle(isOn: $autoBlockScam) {
-                    Label {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Auto-Block Known Scams")
-                                .font(.bodyText)
-                            Text("Block confirmed scam callers automatically")
-                                .font(.captionText)
-                                .foregroundColor(Color("secondaryText"))
-                        }
-                    } icon: {
-                        Image(systemName: "nosign")
-                            .foregroundColor(Color("criticalRed"))
-                    }
-                }
-                .tint(AppTheme.accentColor)
-            } header: {
-                Text("Protection")
-                    .font(.sectionTitle)
-            }
-
-            // MARK: - Permissions Status
-            Section {
-                PermissionRow(
-                    icon: "bell.badge.fill",
-                    color: Color("warningYellow"),
-                    title: "Notifications",
-                    description: "Alerts for scam calls and SMS",
-                    settingsURL: UIApplication.openSettingsURLString
-                )
-                PermissionRow(
-                    icon: "phone.badge.waveform.fill",
-                    color: Color("safeGreen"),
-                    title: "Call Directory Extension",
-                    description: callDirectoryStatus,
-                    action: openCallDirectorySettings
-                )
-                PermissionRow(
-                    icon: "message.badge.fill",
-                    color: Color("warningYellow"),
-                    title: "SMS Access",
-                    description: "Scan messages for scam content",
-                    settingsURL: UIApplication.openSettingsURLString
-                )
-            } header: {
-                Text("Permissions")
-                    .font(.sectionTitle)
-            } footer: {
-                Text("ScammedNot needs these permissions to protect you. If any were denied during setup, tap Learn More to enable them in Settings.")
-                    .font(.captionText)
-            }
-
-            // MARK: - Extension Status
-            Section {
-                HStack {
-                    Label {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Call Screening Extension")
-                                .font(.bodyText)
-                            Text(callDirectoryStatus)
-                                .font(.captionText)
-                                .foregroundColor(Color("secondaryText"))
-                        }
-                    } icon: {
-                        Image(systemName: callDirectoryIcon)
-                            .foregroundColor(callDirectoryColor)
-                    }
-
-                    Spacer()
-
-                    Button("Settings") {
-                        openCallDirectorySettings()
-                    }
-                    .font(.buttonLabel)
-                    .foregroundColor(AppTheme.accentColor)
-                }
-            } header: {
-                Text("System Integration")
-                    .font(.sectionTitle)
-            }
-
-            // MARK: - Privacy Section
-            Section {
-                Toggle(isOn: $showSmsBody) {
-                    Label {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Save SMS Content")
-                                .font(.bodyText)
-                            Text("Store message text locally for review")
-                                .font(.captionText)
-                                .foregroundColor(Color("secondaryText"))
-                        }
-                    } icon: {
-                        Image(systemName: "doc.text.magnifyingglass")
-                            .foregroundColor(Color("secondaryText"))
-                    }
-                }
-                .tint(AppTheme.accentColor)
-
-                Button {
-                    showAdvancedSettings.toggle()
-                } label: {
-                    Label {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Advanced Settings")
-                                .font(.bodyText)
-                            Text("Model updates, cache, diagnostics")
-                                .font(.captionText)
-                                .foregroundColor(Color("secondaryText"))
-                        }
-                    } icon: {
-                        Image(systemName: "gearshape.2.fill")
-                            .foregroundColor(Color("secondaryText"))
-                    }
-                }
-
-                if showAdvancedSettings {
-                    advancedSettings
-                }
-            } header: {
-                Text("Privacy & Data")
-                    .font(.sectionTitle)
-            } footer: {
-                Text("ScammedNot never sends your personal data, phone numbers, or message content to any server. All SMS analysis is on-device.")
-                    .font(.captionText)
-            }
-
-            // MARK: - About Section
-            Section {
-                HStack {
-                    Text("Version")
-                        .font(.bodyText)
-                    Spacer()
-                    Text("1.0.0")
-                        .font(.bodyText)
-                        .foregroundColor(Color("secondaryText"))
-                }
-
-                Link(destination: URL(string: "https://safering.app/privacy")!) {
-                    HStack {
-                        Text("Privacy Policy")
-                            .font(.bodyText)
-                        Spacer()
-                        Image(systemName: "arrow.up.right")
-                            .font(.captionText)
-                    }
-                }
-                .foregroundColor(Color("primaryText"))
-
-                Link(destination: URL(string: "https://safering.app/support")!) {
-                    HStack {
-                        Text("Help & Support")
-                            .font(.bodyText)
-                        Spacer()
-                        Image(systemName: "arrow.up.right")
-                            .font(.captionText)
-                    }
-                }
-                .foregroundColor(Color("primaryText"))
-            } header: {
-                Text("About")
-                    .font(.sectionTitle)
-            }
-
-            // MARK: - Reset
-            Section {
-                Button(role: .destructive) {
-                    showResetConfirmation = true
-                } label: {
-                    Label("Start over — clear and onboard again", systemImage: "arrow.counterclockwise")
-                        .font(.buttonLabel)
-                }
-            }
+            trustedPersonSection
+            familyPasswordSection
+            protectionSection
+            learnSection
+            aboutSection
         }
         .listStyle(.insetGrouped)
         .background(Color("appBackground"))
         .navigationTitle("Settings")
-        .task {
-            await checkExtensionStatus()
-        }
-        .alert("Reset ScammedNot?", isPresented: $showResetConfirmation) {
-            Button("Cancel", role: .cancel) { }
-            Button("Reset", role: .destructive) {
+        .task { await checkExtensionStatus() }
+        .alert("Start over?", isPresented: $showResetConfirmation) {
+            Button("Keep everything", role: .cancel) { }
+            Button("Clear \(personName) (\(household.displayNumber)) and start over", role: .destructive) {
                 resetApp()
             }
         } message: {
-            Text("Clears your person, password, and settings on this phone. You will see the welcome setup again immediately.")
+            Text("This clears \(personName) at \(household.displayNumber), your family password, and your settings on this phone. You will see the welcome setup again right away.")
         }
         .sheet(isPresented: $showContacts) {
             ContactPicker(
@@ -389,43 +63,290 @@ struct SettingsView: View {
             )
             .ignoresSafeArea()
         }
+        .sheet(isPresented: $showWalkthrough) { ScammedNotWalkthroughView() }
+        .sheet(isPresented: $showJunkExplainer) { JunkDrawerExplainerView() }
+        .sheet(isPresented: $showKeywordEditor) { KeywordEditorView() }
+        .sheet(isPresented: $showExceptionalReport) { ExceptionalReportView() }
     }
 
-    // MARK: - Advanced Settings
+    // MARK: - 1. My trusted person
 
-    @ViewBuilder
-    private var advancedSettings: some View {
-        Button("Clear Scam Cache") {
-            clearCache()
+    private var trustedPersonSection: some View {
+        Section {
+            Button("Pick trusted person from Contacts (easiest)") { showContacts = true }
+                .font(.bodyTextEmphasized)
+                .frame(minHeight: 56)
+            Text("Or type them in — a contact is not required. Read the number out loud: names can fool you, digits don't lie.")
+                .font(.bodyText)
+            labeledField("Your name", text: $household.ownerDisplayName)
+            labeledField("Trusted person name", text: $household.trustedContactName)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Trusted person number").font(.bodyTextEmphasized)
+                // No AutoFill: it offers the owner's own number (HELP texted self).
+                TextField("Trusted person number", text: $household.trustedContactNumber)
+                    .accessibilityIdentifier("trustedNumberField")
+                    .keyboardType(.phonePad)
+                    .font(.title3.weight(.semibold))
+                    .frame(minHeight: 56)
+            }
+            if hasTrustedNumber {
+                if household.needsTrustedConfirmation {
+                    Text("Not confirmed yet: HELP texts would go to \(personName) at \(household.displayNumber). Check this is THEIR number, not yours, then confirm.")
+                        .font(.bodyTextEmphasized)
+                        .accessibilityValue(household.helpRecipients.joined(separator: ","))
+                    Button("Confirm \(household.displayNumber) is \(personName)'s number") {
+                        household.confirmTrustedContact()
+                    }
+                    .font(.bodyTextEmphasized)
+                    .frame(minHeight: 56)
+                } else {
+                    Text("Saved. HELP texts go to \(personName) at \(household.displayNumber).")
+                        .font(.bodyTextEmphasized)
+                        .accessibilityValue(household.helpRecipients.joined(separator: ","))
+                        .frame(minHeight: 56)
+                }
+                ContactMatchPrompt(household: household)
+            }
+            Picker("How to reach them", selection: $household.preferredChannel) {
+                ForEach(HouseholdStore.SignalChannel.allCases) { channel in
+                    Text(channel.title).tag(channel)
+                }
+            }
+            .font(.bodyText)
+            .frame(minHeight: 56)
+            Text(household.preferredChannel.subtitle)
+                .font(.bodyText)
+                .foregroundColor(Color("secondaryText"))
+        } header: {
+            Text("My trusted person").font(.sectionTitle)
+        } footer: {
+            Text("The number stays on this phone. HELP texts only go to this person.")
+                .font(.bodyText)
         }
-        .font(.bodyText)
-
-        Button("Force Data Sync") {
-            forceSync()
-        }
-        .font(.bodyText)
     }
 
-    // MARK: - Helpers
+    // MARK: - 2. Family password
 
-    private var callDirectoryIcon: String {
-        switch callDirectoryStatus {
-        case let s where s.contains("Active"): return "checkmark.circle.fill"
-        case let s where s.contains("Needs"): return "exclamationmark.circle.fill"
-        default: return "circle.dotted"
+    private var familyPasswordSection: some View {
+        Section {
+            if let current = household.familyPassword(), !current.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Your family password is").font(.bodyText)
+                    Text(current)
+                        .font(.system(size: 32, weight: .bold, design: .rounded))
+                        .accessibilityLabel("Family password \(current)")
+                }
+                .frame(minHeight: 56)
+            }
+            Text("If somebody calls claiming to be family and can't say this word, hang up and call \(personName) at \(household.displayNumber).")
+                .font(.bodyText)
+            TextField("New family password", text: $newPassword)
+                .font(.title2.weight(.bold))
+                .autocorrectionDisabled()
+                .frame(minHeight: 56)
+            Button("Save new family password on this phone") {
+                household.setFamilyPassword(newPassword)
+                newPassword = ""
+            }
+            .font(.bodyTextEmphasized)
+            .frame(minHeight: 56)
+            .disabled(newPassword.trimmingCharacters(in: .whitespaces).count < 3)
+            NavigationLink {
+                FridgeCardView()
+            } label: {
+                rowLabel(icon: "printer.fill", title: "Print the fridge card",
+                         detail: "Big words for the fridge door")
+            }
+            .frame(minHeight: 56)
+        } header: {
+            Text("Family password").font(.sectionTitle)
+        } footer: {
+            Text("Pick a word only your family knows. Not the dog's name, not a birthday.")
+                .font(.bodyText)
         }
     }
 
-    private var callDirectoryColor: Color {
-        switch callDirectoryStatus {
-        case let s where s.contains("Active"): return Color("safeGreen")
-        case let s where s.contains("Needs"): return Color("warningYellow")
-        default: return Color("secondaryText")
+    // MARK: - 3. Protection switches
+
+    private var protectionSection: some View {
+        Section {
+            switchRow(title: "Label bad calls",
+                      detail: "Known scam callers get labeled or blocked. \(callDirectoryStatus)",
+                      isOn: $protectionEnabled)
+            switchRow(title: "Sort junk texts",
+                      detail: "Junk from strangers goes to the junk drawer, not beside family",
+                      isOn: $smsScanningEnabled)
+            switchRow(title: "Block known scams",
+                      detail: "Block confirmed scam callers automatically",
+                      isOn: $autoBlockScam)
+
+            Text("Two switches live in your phone's Settings. This opens your phone's Settings. Come back here when done.")
+                .font(.bodyTextEmphasized)
+            Text("1. Settings → Phone → Call Blocking & Identification → ScammedNot ON\n2. Settings → Apps → Messages → Unknown & Spam → Filter Unknown Senders ON, then SMS Filtering → ScammedNot")
+                .font(.bodyText)
+            Button("Open my phone's Settings") { openPhoneSettings() }
+                .font(.bodyTextEmphasized)
+                .frame(minHeight: 56)
+
+            Toggle("I turned on Silence Unknown Callers", isOn: $household.silenceUnknownConfirmed)
+                .font(.bodyText).frame(minHeight: 56)
+            Toggle("I turned on Filter Unknown Senders", isOn: $household.filterUnknownSmsConfirmed)
+                .font(.bodyText).frame(minHeight: 56)
+            Toggle("I turned on my carrier's scam block", isOn: $household.carrierProtectionConfirmed)
+                .font(.bodyText).frame(minHeight: 56)
+            Text("Carrier block: T-Mobile Scam Shield, AT&T ActiveArmor, or Verizon Call Filter — turn Block on.")
+                .font(.bodyText)
+                .foregroundColor(Color("secondaryText"))
+
+            DisclosureGroup(isExpanded: $showMoreProtection) {
+                Button("Edit junk-text words") { showKeywordEditor = true }
+                    .font(.bodyText).frame(minHeight: 56)
+                Text("Junk words: \(FilterRulesStore.shared.keywords.count) · Blocked senders: \(FilterRulesStore.shared.blockedSenders.count)")
+                    .font(.bodyText)
+                switchRow(title: "Save junk message text",
+                          detail: "Keep the words of junk texts on this phone so you can review them",
+                          isOn: $showSmsBody)
+                Toggle(isOn: Binding(
+                    get: { FilterRulesStore.shared.exceptionalCaptureEnabled },
+                    set: { FilterRulesStore.shared.exceptionalCaptureEnabled = $0 }
+                )) {
+                    Text("Deep-check mode for hard cases").font(.bodyText)
+                }
+                .frame(minHeight: 56)
+                if FilterRulesStore.shared.exceptionalCaptureEnabled {
+                    Button("Deep-check a number") { showExceptionalReport = true }
+                        .font(.bodyText).frame(minHeight: 56)
+                }
+                Toggle(isOn: Binding(
+                    get: { FilterRulesStore.shared.networkAssistEnabled },
+                    set: { FilterRulesStore.shared.networkAssistEnabled = $0 }
+                )) {
+                    Text("Extra network help (only if Kevin set it up)").font(.bodyText)
+                }
+                .frame(minHeight: 56)
+            } label: {
+                Text("More protection choices").font(.bodyTextEmphasized)
+            }
+            .frame(minHeight: 56)
+        } header: {
+            Text("Protection switches").font(.sectionTitle)
+        } footer: {
+            Text("A real bank can wait ten minutes. A scammer can't. That's how you tell them apart.")
+                .font(.bodyText)
         }
     }
 
-    private func openCallDirectorySettings() {
-        CallDirectoryManager.shared.openSettings()
+    // MARK: - 4. Learn
+
+    private var learnSection: some View {
+        Section {
+            Button { showWalkthrough = true } label: {
+                rowLabel(icon: "play.circle.fill", title: "Replay the walkthrough",
+                         detail: "Six short steps, big words, captions on")
+            }
+            .frame(minHeight: 56)
+            Button { showJunkExplainer = true } label: {
+                rowLabel(icon: "tray.full.fill", title: "Where junk texts go",
+                         detail: "Find a missing code or appointment text")
+            }
+            .frame(minHeight: 56)
+            NavigationLink { LessonsView() } label: {
+                rowLabel(icon: "book.fill", title: "Scam lessons",
+                         detail: "Short lessons, plain words")
+            }
+            .frame(minHeight: 56)
+            Link(destination: URL(string: "https://kevinasbury.com/list.html?src=app")!) {
+                rowLabel(icon: "envelope.fill", title: "Get Scam Watch by email",
+                         detail: "Free warnings. Only if you want them")
+            }
+            .frame(minHeight: 56)
+        } header: {
+            Text("Learn").font(.sectionTitle)
+        }
+    }
+
+    // MARK: - 5. About
+
+    private var aboutSection: some View {
+        Section {
+            HStack {
+                Text("Scammed? Not.").font(.bodyTextEmphasized)
+                Spacer()
+                Text("Version \(appVersion)").font(.bodyText)
+                    .foregroundColor(Color("secondaryText"))
+            }
+            .frame(minHeight: 56)
+            Text("A real person answers. No AI, period. HELP is not Emergency SOS — emergency means call 911.")
+                .font(.bodyText)
+            Link(destination: URL(string: "https://kevinasbury.com/privacy.html")!) {
+                rowLabel(icon: "lock.fill", title: "Privacy promise",
+                         detail: "What stays on this phone")
+            }
+            .frame(minHeight: 56)
+            Link(destination: URL(string: "https://kevinasbury.com")!) {
+                rowLabel(icon: "person.fill", title: "Help from Kevin",
+                         detail: "kevinasbury.com")
+            }
+            .frame(minHeight: 56)
+            Button(role: .destructive) { showResetConfirmation = true } label: {
+                Label("Start over — clear \(personName) (\(household.displayNumber))",
+                      systemImage: "arrow.counterclockwise")
+                    .font(.bodyTextEmphasized)
+            }
+            .frame(minHeight: 56)
+        } header: {
+            Text("About").font(.sectionTitle)
+        } footer: {
+            Text("By Death By A Thousand. Your person, password, and messages stay on this phone.")
+                .font(.bodyText)
+        }
+    }
+
+    // MARK: - Pieces
+
+    private var appVersion: String {
+        let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+        let b = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
+        return b.isEmpty ? v : "\(v) (\(b))"
+    }
+
+    private func labeledField(_ label: String, text: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(label).font(.bodyTextEmphasized)
+            TextField(label, text: text)
+                .font(.title3)
+                .frame(minHeight: 56)
+        }
+    }
+
+    private func rowLabel(icon: String, title: String, detail: String) -> some View {
+        Label {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(.bodyText)
+                Text(detail).font(.bodyText)
+                    .foregroundColor(Color("secondaryText"))
+            }
+        } icon: {
+            Image(systemName: icon).foregroundColor(AppTheme.accentColor)
+        }
+    }
+
+    private func switchRow(title: String, detail: String, isOn: Binding<Bool>) -> some View {
+        Toggle(isOn: isOn) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(.bodyText)
+                Text(detail).font(.bodyText)
+                    .foregroundColor(Color("secondaryText"))
+            }
+        }
+        .tint(AppTheme.accentColor)
+        .frame(minHeight: 56)
+    }
+
+    private func openPhoneSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
+        }
     }
 
     private func checkExtensionStatus() async {
@@ -433,82 +354,225 @@ struct SettingsView: View {
         callDirectoryStatus = CallDirectoryManager.shared.statusDescription(for: status)
     }
 
-    private func clearCache() {
-        Task {
-            let context = SafeRingApp.sharedModelContainer.mainContext
-            let store = ScamStore(modelContext: context)
-            store.clearAll()
-        }
-    }
-
-    private func forceSync() {
-        Task {
-            let context = SafeRingApp.sharedModelContainer.mainContext
-            let repo = ScamRepository(
-                apiClient: ApiClient(),
-                scamStore: ScamStore(modelContext: context)
-            )
-            let sync = SyncScamDataUseCase(repository: repo)
-            try? await sync.execute()
-        }
-    }
-
     private func resetApp() {
-        // Full wipe → onboarding on next paint (works without killing the app)
         HouseholdStore.shared.resetForOnboarding()
         hasCompletedOnboarding = false
-        clearCache()
+        Task {
+            let context = SafeRingApp.sharedModelContainer.mainContext
+            ScamStore(modelContext: context).clearAll()
+        }
     }
 }
 
-// MARK: - Permission Row Component
-
-private struct PermissionRow: View {
-    let icon: String
-    let color: Color
-    let title: String
-    let description: String
-    var settingsURL: String?
-    var action: (() -> Void)?
-
+/// One-screen explainer: where filtered texts land.
+struct JunkDrawerExplainerView: View {
+    @Environment(\.dismiss) private var dismiss
     var body: some View {
-        HStack {
-            Label {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title)
-                        .font(.bodyText)
-                    Text(description)
-                        .font(.captionText)
-                        .foregroundColor(Color("secondaryText"))
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text("Junk texts go in the junk drawer")
+                        .font(.screenTitle)
+                    Text("When junk-text sorting is on, texts from strangers are put aside so they don't sit beside messages from your family.")
+                        .font(.largeBody)
+                    Text("Looking for a delivery code or appointment text?")
+                        .font(.bodyTextEmphasized)
+                    Text("1. Open Messages.\n2. Tap Filters at the top.\n3. Look in Unknown Senders and Junk.")
+                        .font(.largeBody)
+                    Text("Found it there? It was sorted, not lost. Nothing is deleted by ScammedNot.")
+                        .font(.largeBody)
+                    Button("Got it") { dismiss() }
+                        .font(.largeButtonLabel)
+                        .frame(maxWidth: .infinity, minHeight: 60)
                 }
-            } icon: {
-                Image(systemName: icon)
-                    .foregroundColor(color)
+                .padding(24)
             }
-
-            Spacer()
-
-            if let action = action {
-                Button("Settings") {
-                    action()
+            .navigationTitle("Junk drawer")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }.font(.bodyTextEmphasized)
                 }
-                .font(.buttonLabel)
-                .foregroundColor(AppTheme.accentColor)
-            } else if let url = settingsURL {
-                Link(destination: URL(string: url)!) {
-                    Label("Learn More", systemImage: "arrow.up.right")
-                        .font(.captionText)
-                }
-                .foregroundColor(AppTheme.accentColor)
             }
         }
     }
 }
 
-// MARK: - Preview
-
 #Preview {
-    NavigationStack {
-        SettingsView()
+    NavigationStack { SettingsView() }
+}
+
+// MARK: - Six-step walkthrough (inlined: file not in target membership)
+struct ScammedNotWalkthroughView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var page = 0
+    @State private var muted = false
+    @State private var speaker = AVSpeechSynthesizer()
+
+    private struct Step {
+        let headline: String
+        let icon: String
+        let caption: String   // verbatim voice line, ≥18pt on screen
+    }
+
+    private let steps: [Step] = [
+        Step(headline: "Scammed? Not.", icon: "hand.raised.fill",
+             caption: "Hi, I'm Kevin Asbury. I built ScammedNot so a scammer never gets the last word on your phone. No AI, period — a real person answers."),
+        Step(headline: "Who do we reach?", icon: "person.fill.checkmark",
+             caption: "First, pick the one person you trust most — your son, your daughter, a good friend. When something feels wrong, this app reaches them, nobody else. Read the number out loud: names can fool you, digits don't lie."),
+        Step(headline: "Your family password", icon: "key.fill",
+             caption: "Now pick a family password — a word only your family knows. If somebody calls claiming to be family and can't say it, you hang up. Simple as that."),
+        Step(headline: "Two switches", icon: "switch.2",
+             caption: "Two switches in your phone's Settings let ScammedNot label bad calls and sort junk texts into the junk drawer. I'll walk you right to them."),
+        Step(headline: "One big button", icon: "sos.circle.fill",
+             caption: "This is the whole app, right here. Something feels off? Tap HELP. It texts your trusted person to call you. Not sure? Still text them. That's what it's for."),
+        Step(headline: "You're protected", icon: "checkmark.shield.fill",
+             caption: "That's it — you're protected. HELP isn't 911; emergency means call 911. And if you ever want to hear this again, it's in Settings, under Learn. Scammed? Not."),
+    ]
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                HStack {
+                    Button(muted ? "Voice off" : "Voice on") {
+                        muted.toggle()
+                        if muted { speaker.stopSpeaking(at: .immediate) }
+                        else { speakCurrent() }
+                    }
+                    .font(.bodyTextEmphasized)
+                    .frame(minHeight: 56)
+                    .accessibilityLabel(muted ? "Turn walkthrough voice on" : "Mute walkthrough voice")
+                    Spacer()
+                    Button("Skip") { finish() }
+                        .font(.bodyTextEmphasized)
+                        .frame(minHeight: 56)
+                        .accessibilityIdentifier("walkthroughSkip")
+                }
+                .padding(.horizontal)
+
+                TabView(selection: $page) {
+                    ForEach(Array(steps.enumerated()), id: \.offset) { i, step in
+                        stepView(step, index: i).tag(i)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                .onChange(of: page) { _, _ in speakCurrent() }
+
+                // Progress dots (words too, never color alone)
+                VStack(spacing: 6) {
+                    HStack(spacing: 10) {
+                        ForEach(steps.indices, id: \.self) { i in
+                            Circle()
+                                .fill(i == page ? Color(red: 0.62, green: 0.52, blue: 0.34)
+                                                : Color.gray.opacity(0.35))
+                                .frame(width: 14, height: 14)
+                        }
+                    }
+                    Text("Step \(page + 1) of \(steps.count)")
+                        .font(.bodyText)
+                        .accessibilityLabel("Step \(page + 1) of \(steps.count)")
+                }
+                .padding(.top, 8)
+
+                HStack(spacing: 12) {
+                    if page > 0 {
+                        Button("Back") { withAnimation { page -= 1 } }
+                            .font(.largeButtonLabel)
+                            .frame(minWidth: 110, minHeight: 60)
+                            .buttonStyle(.bordered)
+                    }
+                    Spacer()
+                    if page < steps.count - 1 {
+                        Button("Next") { withAnimation { page += 1 } }
+                            .font(.largeButtonLabel)
+                            .frame(minWidth: 140, minHeight: 60)
+                            .buttonStyle(.borderedProminent)
+                            .tint(Color(red: 0.16, green: 0.15, blue: 0.14))
+                    } else {
+                        Button("Done") { finish() }
+                            .font(.largeButtonLabel)
+                            .frame(minWidth: 140, minHeight: 60)
+                            .buttonStyle(.borderedProminent)
+                            .tint(Color(red: 0.28, green: 0.40, blue: 0.36))
+                    }
+                }
+                .padding()
+            }
+            .background(Color(red: 0.97, green: 0.965, blue: 0.955))
+            .navigationTitle("Walkthrough")
+            .navigationBarTitleDisplayMode(.inline)
+            .onAppear { speakCurrent() }
+            .onDisappear { speaker.stopSpeaking(at: .immediate) }
+        }
+    }
+
+    private func stepView(_ step: Step, index: Int) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Image(systemName: step.icon)
+                    .font(.system(size: 56))
+                    .foregroundStyle(Color(red: 0.62, green: 0.52, blue: 0.34))
+                    .accessibilityHidden(true)
+                Text(step.headline)
+                    .font(.system(size: 34, weight: .bold))
+                    .foregroundStyle(Color(red: 0.16, green: 0.15, blue: 0.14))
+                    .fixedSize(horizontal: false, vertical: true)
+                // Caption: verbatim voice line, 20pt, always on
+                Text(step.caption)
+                    .font(.system(size: 20))
+                    .lineSpacing(6)
+                    .foregroundStyle(Color(red: 0.20, green: 0.19, blue: 0.18))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("walkthroughCaption\(index)")
+                if index == 0 {
+                    Text("Preview voice for now — Kevin's own recording is coming.")
+                        .font(.bodyText)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(28)
+        }
+    }
+
+    private func speakCurrent() {
+        speaker.stopSpeaking(at: .immediate)
+        guard !muted else { return }
+        let utterance = AVSpeechUtterance(string: steps[page].caption)
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.92
+        speaker.speak(utterance)
+    }
+
+    private func finish() {
+        speaker.stopSpeaking(at: .immediate)
+        dismiss()
+    }
+}
+
+// MARK: - Fridge card (inlined)
+struct FridgeCardView: View {
+    @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var household = HouseholdStore.shared
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text("SCAMMED? NOT.").font(.system(size: 34, weight: .bold))
+                Text("Strange call or text asking for money?").font(.largeBody)
+                Text("1. STOP. Don't tap links. Don't read out codes.\n2. HANG UP. A real bank can wait.\n3. TAP HELP in ScammedNot.\n4. WAIT for your trusted person to call.")
+                    .font(.system(size: 20)).lineSpacing(8)
+                Text("My trusted person: \(household.trustedContactName.isEmpty ? "________" : household.trustedContactName)")
+                    .font(.largeBody)
+                Text("Their number: \(household.displayNumber)").font(.largeBody)
+                Text("Family password: \(household.familyPassword() ?? "________")")
+                    .font(.system(size: 24, weight: .bold))
+                Text("No secrecy. No gift cards. No wire. No codes.").font(.bodyTextEmphasized)
+                Text("Emergency? Call 911. HELP is not Emergency SOS.").font(.bodyText)
+                Text("Screenshot this and print it, or keep it on the fridge.")
+                    .font(.bodyText).foregroundColor(Color("secondaryText"))
+            }
+            .padding(28)
+        }
+        .navigationTitle("Fridge card")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

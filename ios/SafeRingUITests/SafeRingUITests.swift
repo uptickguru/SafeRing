@@ -329,3 +329,53 @@ final class ScammedNotSmokeUITests: XCTestCase {
         shot.name = name; shot.lifetime = .keepAlways; add(shot)
     }
 }
+
+/// Build 202: five plain Settings groups + six-step walkthrough replay.
+final class ScammedNotSettingsWalkthroughUITests: XCTestCase {
+    func testSettingsGroupsAndWalkthroughReplay() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest-seed", "1", "-uitest-trusted-number", "2145550100"]
+        app.launch()
+        let help = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'HELP'")).firstMatch
+        XCTAssertTrue(help.waitForExistence(timeout: 8))
+        XCTAssertEqual(help.value as? String, "+12145550100", "digits before Settings")
+        app.buttons["Settings"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        for group in ["My trusted person"] {
+            let el = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", group)).firstMatch
+            XCTAssertTrue(el.waitForExistence(timeout: 5), "missing group \(group)")
+        }
+        snap(app, "202-settings-top")
+        // Scroll until Learn / Replay visible
+        let replay = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Replay the walkthrough'")).firstMatch
+        var swipes = 0
+        while !replay.isHittable && swipes < 12 {
+            app.swipeUp(); swipes += 1; sleep(1)
+        }
+        XCTAssertTrue(swipes > 0, "settings should scroll through groups")
+        snap(app, "202-settings-learn")
+        XCTAssertTrue(replay.waitForExistence(timeout: 5), "Replay walkthrough not found")
+        replay.tap()
+        XCTAssertTrue(app.staticTexts["Scammed? Not."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Skip"].exists, "Skip must always be visible")
+        XCTAssertTrue(app.staticTexts["Step 1 of 6"].exists)
+        snap(app, "202-walkthrough-step1")
+        app.buttons["Next"].tap()
+        XCTAssertTrue(app.staticTexts["Who do we reach?"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Step 2 of 6"].exists)
+        snap(app, "202-walkthrough-step2")
+        app.buttons["Skip"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5), "Skip must land back safely")
+        // Digits unchanged after Settings + walkthrough
+        app.buttons["Home"].tap()
+        let help2 = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'HELP'")).firstMatch
+        XCTAssertTrue(help2.waitForExistence(timeout: 5))
+        XCTAssertEqual(help2.value as? String, "+12145550100", "trusted digits preserved")
+        XCTAssertFalse(app.staticTexts["HumanAnswer"].exists)
+        XCTAssertFalse(app.staticTexts["SafeRing"].exists)
+    }
+    private func snap(_ app: XCUIApplication, _ name: String) {
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = name; shot.lifetime = .keepAlways; add(shot)
+    }
+}
