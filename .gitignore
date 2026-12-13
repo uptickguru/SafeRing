@@ -47,3 +47,8 @@ keystore.properties
 android/keystore.properties
 android/.release-env.sh
 .release-env.sh
+CREDENTIALS.md
+ios/ci_keys/
+*.p8
+.asc_issuer
+ios/build/.asc_issuer

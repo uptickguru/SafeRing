@@ -12,3 +12,10 @@ echo "SafeRing: Running post-clone setup..."
 # pod install
 
 echo "SafeRing: Post-clone setup complete."
+
+# Guardrail: shared scheme required for Xcode Cloud.
+ROOT="${CI_PRIMARY_REPOSITORY_PATH:-.}"
+if ! find "$ROOT" -path "*xcshareddata/xcschemes/*.xcscheme" | grep -q .; then
+  echo "ERROR: no shared scheme found" >&2; exit 1
+fi
+echo "Shared scheme found."
